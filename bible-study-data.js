@@ -135,10 +135,10 @@ window.BOL_STUDY_AGENDA = `
     if(approved&&approved.length){
       const questions=make("ol","");
       approved.slice(0,2).forEach(item=>{
-        const li=make("li",""),qtext=make("p","",item.question),hint=make("button","study-hint-button","Show a study hint");
+        const li=make("li",""),qtext=make("p","",item.question),hint=make("button","study-hint-button","💡 Hint");
         hint.type="button";hint.setAttribute("aria-expanded","false");
         const body=make("div","study-hint-text",item.hint);body.hidden=true;
-        hint.onclick=()=>{body.hidden=!body.hidden;hint.textContent=body.hidden?"Show a study hint":"Hide study hint";hint.setAttribute("aria-expanded",String(!body.hidden))};
+        hint.onclick=()=>{body.hidden=!body.hidden;hint.textContent=body.hidden?"💡 Hint":"💡 Hide hint";hint.setAttribute("aria-expanded",String(!body.hidden))};
         li.append(qtext,hint,body);questions.append(li);
       });
       discussion.append(questions);
