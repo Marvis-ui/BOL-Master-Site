@@ -1,0 +1,136 @@
+/* BOL Christmas Bible Challenge — three-stage live experience, 2026.
+   A faithful, responsive adaptation of the approved scroll / identity / veil mockups. */
+:root{--xc-ink:#0b303a;--xc-navy:#071c31;--xc-teal:#064c46;--xc-gold:#d8a852;--xc-parchment:#fff0c9}
+html{scroll-behavior:smooth}
+body.challenge-experience{background:radial-gradient(circle at 92% 26%,#16475b 0%,transparent 45%),linear-gradient(165deg,#071827,#092c37 60%,#071b29);color:#102e3e}
+.challenge-experience .site-header{background:#06252f;border-bottom:1px solid #caa45e;color:#fff2d6}
+.challenge-experience .site-header .logo-name,.challenge-experience .site-header a{color:#fff5df}
+.challenge-experience .site-header .theme-btn{border-color:#b99559;color:#f5dbab}
+.challenge-experience #main.container{max-width:1440px;padding-left:clamp(1rem,3vw,3rem);padding-right:clamp(1rem,11vw,10rem)}
+.challenge-experience .challenge-intro{min-height:250px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;margin:1.1rem 0 1.7rem;padding:clamp(1.5rem,4vw,3rem);border:1px solid #b99354;border-radius:22px;color:#fff8e9;background-image:url("images/challenge-nativity.svg"),radial-gradient(circle at 77% 22%,#20506a 0%,transparent 41%),radial-gradient(circle at 15% 3%,#0b3c4d 0%,transparent 45%),linear-gradient(120deg,#051929,#0e334b 70%,#071722);background-position:100% 60%,center,center,center;background-size:auto 115%,cover,cover,cover;background-repeat:no-repeat;box-shadow:0 20px 45px #020d1f4d}
+.challenge-experience .challenge-intro:before{opacity:.38;pointer-events:none}
+.challenge-experience .challenge-intro:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff2c6 .8px,transparent 1px);background-size:62px 59px;opacity:.20}
+.challenge-experience .challenge-kicker{position:relative;z-index:1;color:#e5bc75;letter-spacing:.23em;font-size:.9rem}
+.challenge-experience .challenge-intro h1{position:relative;z-index:1;font:700 clamp(2.2rem,5.4vw,4.3rem)/1.13 Georgia,serif;color:#f8edd8;max-width:16ch;text-shadow:0 2px 8px #0009;margin:.7rem 0}
+.challenge-experience .challenge-intro h1 em{color:#f0d19a;font-style:normal}
+.challenge-experience .challenge-subtitle{position:relative;z-index:1;color:#f1d8ac;font-size:clamp(1rem,2vw,1.35rem);font-style:italic}
+.challenge-experience .challenge-lede{position:relative;z-index:1;color:#f5ecda!important;font-size:1.02rem;max-width:52ch}
+.challenge-experience .challenge-meta span{background:#fff7e010;border-color:#d3ac6c;color:#f8e5c4}
+.challenge-experience .challenge-panel,.challenge-experience .challenge-rules,.challenge-experience .challenge-leaderboard{border:2px solid #d9bb86;background:#fffaf0;color:#1a3441;box-shadow:0 12px 35px #0715203b;border-radius:25px;margin:1.5rem 0;padding:clamp(1.25rem,3.5vw,2.6rem)}
+.challenge-experience .challenge-heading{align-items:flex-start}
+.challenge-experience .challenge-heading h2{font:700 clamp(2.1rem,4.1vw,3.65rem)/1.1 Georgia,serif;letter-spacing:-.035em;color:#092e38;margin:.35rem 0}
+.challenge-experience .challenge-heading .eyebrow{color:#9b702e;letter-spacing:.17em}
+.challenge-experience .challenge-heading p{color:#765529;font-size:.88rem}
+.challenge-experience .challenge-doors{gap:clamp(.5rem,1vw,.9rem)}
+.challenge-experience .challenge-door{border:1.5px solid #b69b65;border-radius:12px;background:linear-gradient(155deg,#203e5a,#0b1e35);color:#f8d89d;box-shadow:inset 0 2px 3px #ffffff25,0 5px 9px #18314725;font:800 clamp(1.4rem,2.5vw,2rem) Georgia,serif;min-height:95px;transition:transform .18s ease,box-shadow .18s ease}
+.challenge-experience .challenge-door-practice{background:linear-gradient(145deg,#15665c,#04433f)!important;border-color:#c7ad6d!important}
+.challenge-experience .challenge-door:hover{transform:translateY(-3px);box-shadow:0 7px 15px #18314750}
+.challenge-experience .challenge-door[aria-pressed=true]{outline:3px solid #c3922c;outline-offset:2px;background:linear-gradient(145deg,#245d58,#0a3a3a)}
+.challenge-experience .challenge-door small{font-size:.62rem;color:#f1e1bd}
+.challenge-experience .challenge-case{border-color:#b78b48;background:#f4ecdc}
+.challenge-experience .challenge-leaderboard h2,.challenge-experience .challenge-rules h2{color:#102f3b}
+.challenge-experience .challenge-rules .challenge-rule-grid article{background:#fff5e4;border-color:#d7c19c}
+.challenge-experience .challenge-back a{color:#e4bf7f;font-weight:700}
+.challenge-experience .challenge-account{background:#fff6e6;border:1px solid #c59c59;box-shadow:none;margin:0;padding:1.2rem 0 0}
+.challenge-experience #challenge-identity-modal .challenge-account{border:0;background:transparent;border-radius:0;padding:0;display:block}
+.challenge-experience .challenge-account-header{display:none}
+.challenge-experience .challenge-account-form input{color:#132f39;background:#fffdf8;border-color:#bc9a64}
+.challenge-experience .challenge-account-form button,.challenge-experience #challenge-code-continue{background:#03443e;border:1px solid #d2a759}
+.challenge-experience .challenge-account-note{font-size:.79rem;line-height:1.55;margin:1rem 0 .2rem}
+.challenge-experience .challenge-account p{color:#3e5358}
+.challenge-experience .challenge-account-error{background:#fff0e9}
+.challenge-experience .challenge-account [hidden],.challenge-scroll-dialog [hidden],.challenge-floating-nav [hidden]{display:none!important}
+
+/* Always-visible, vertically following navigation. */
+.challenge-floating-nav{position:fixed;z-index:350;right:clamp(8px,1.25vw,24px);top:50%;transform:translateY(-50%);display:grid;gap:10px;width:135px;filter:drop-shadow(0 9px 22px #0006)}
+.challenge-floating-nav a,.challenge-floating-nav button{display:flex;gap:.55rem;align-items:center;justify-content:flex-start;text-decoration:none;min-height:44px;border:1.5px solid #cdaa64;border-radius:99px;background:#073632;color:#fff3da;padding:0 12px;font:750 .83rem/1.15 system-ui;cursor:pointer;white-space:nowrap;transition:transform .15s,background .15s}
+.challenge-floating-nav a span,.challenge-floating-nav button span{font-size:1.1rem;color:#eacb81}
+.challenge-floating-nav a:hover,.challenge-floating-nav button:hover,.challenge-floating-nav :focus-visible{transform:translateX(-4px);background:#0c5650;outline-offset:3px}
+.challenge-floating-nav .active{background:linear-gradient(#ffdf8d,#d4a14c);color:#122e38;border-color:#f4d996}
+.challenge-floating-nav .active span{color:#122e38}
+
+/* Animated parchment scroll windows. */
+.challenge-scroll-dialog{inset:0;position:fixed;width:min(840px,calc(100vw - 65px));max-width:none;max-height:calc(95dvh - 20px);padding:0;overflow:visible;border:0;background:transparent;color:#18313b;box-shadow:none}
+.challenge-scroll-dialog::backdrop{background:#061221c9;backdrop-filter:blur(6px)}
+.challenge-scroll-dialog[open] .challenge-scroll-sheet{animation:xc-unfurl .84s cubic-bezier(.14,.82,.22,1) both}
+.challenge-scroll-dialog[open] .challenge-scroll-inner{animation:xc-ink .55s .38s backwards}
+.challenge-scroll-sheet{position:relative;display:flex;flex-direction:column;max-height:calc(95dvh - 28px);background:#f9e3b6 url("images/challenge-parchment.svg") center/100% 100% no-repeat;padding:clamp(1.1rem,3vw,2.3rem) clamp(2.3rem,7vw,5.4rem);border:2px solid #c18e4b;border-radius:8px;box-shadow:inset 0 0 25px #bc874d60,0 22px 70px #0009;isolation:isolate}
+.challenge-scroll-sheet:after{position:absolute;content:"";inset:6px 20px;pointer-events:none;border:1px solid #e2bb7a44;border-radius:12px;z-index:-1}
+.challenge-scroll-post{position:absolute;top:-24px;bottom:-24px;width:33px;border-radius:16px;background:linear-gradient(90deg,#522a12 0%,#a46527 13%,#e3b368 31%,#fbe3ab 53%,#ac6d34 73%,#4d280e 100%);box-shadow:inset -6px 0 12px #5d2c1a80,2px 0 7px #3c22158c;z-index:3}
+.challenge-scroll-post.left{left:-19px}
+.challenge-scroll-post.right{right:-19px}
+.challenge-scroll-post:before,.challenge-scroll-post:after{content:"";position:absolute;left:-9px;width:50px;height:21px;border-radius:50%;background:linear-gradient(#e3af64,#8a5427 40%,#583015 75%,#30190e);box-shadow:0 3px 4px #42220d7c}
+.challenge-scroll-post:before{top:-5px}
+.challenge-scroll-post:after{bottom:-5px;transform:scaleY(-1)}
+.challenge-scroll-post .finial{position:absolute;left:7px;width:19px;height:35px;border-radius:45% 45% 30% 30%;background:linear-gradient(90deg,#58290d,#d8a15d 50%,#693515);box-shadow:1px 1px 4px #30100e7d}
+.challenge-scroll-post .finial.top{top:-32px}
+.challenge-scroll-post .finial.bottom{bottom:-32px;transform:rotate(180deg)}
+.challenge-scroll-inner{overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#bc9a63 #f7e6c9;scrollbar-width:thin;min-height:0;flex:1}
+.challenge-scroll-dialog .challenge-scroll-heading{padding:0 0 1rem;text-align:center;border-bottom:1px solid #cea96d}
+.challenge-scroll-dialog .challenge-scroll-heading h2{margin:.35rem auto;color:#072f39;font:700 clamp(2rem,4vw,3.1rem)/1.11 Georgia,serif}
+.challenge-scroll-dialog .challenge-scroll-heading p{font:italic clamp(1rem,1.75vw,1.18rem)/1.55 Georgia,serif;color:#3d4543}
+.challenge-scroll-dialog .challenge-scroll-heading .eyebrow{font:800 .75rem system-ui;letter-spacing:.2em;color:#91652b}
+.challenge-scroll-emblem{display:block;font:700 2.1rem Georgia,serif;color:#b6863a;text-align:center;line-height:1.1}
+.challenge-scroll-emblem:after{content:"✦";display:block;font-size:.7rem;letter-spacing:.3em;margin:.22rem auto}
+.challenge-scroll-dialog .challenge-scroll-actions{position:relative;bottom:auto;left:auto;right:auto;display:grid;gap:.85rem;text-align:center;padding:1.1rem 0 .1rem;background:transparent;border:0;min-height:0}
+.challenge-scroll-dialog button.xc-primary{width:fit-content;max-width:100%;min-height:53px;justify-self:center;display:inline-flex;align-items:center;justify-content:center;border-radius:100px;border:2px solid #daa849;background:linear-gradient(110deg,#005047,#092f3b);color:#fff9e6;box-shadow:0 3px 0 #936b2b,0 7px 17px #85623454;padding:.75rem clamp(1rem,3vw,2rem);font:800 clamp(.98rem,2vw,1.25rem) Georgia,serif;cursor:pointer;white-space:normal}
+.challenge-scroll-dialog button.xc-primary:disabled{background:#aca595;color:#554f40;box-shadow:none;cursor:not-allowed}
+.challenge-scroll-dialog button.xc-primary:hover:not(:disabled){filter:brightness(1.14)}
+.challenge-scroll-dialog button.xc-close{position:absolute;right:42px;top:22px;z-index:5;width:42px;height:42px;border-radius:50%;background:#fff1d1;color:#774e1d;border:1px solid #bf9149;font-size:1.5rem;cursor:pointer}
+.challenge-scroll-dialog .challenge-scroll-safety{font-size:.87rem;line-height:1.6;margin:.6rem 0;color:#4f4a39;padding:.65rem;border:1px solid #d8c29b;background:#f1e5cc}
+.challenge-scroll-dialog .challenge-scroll-safety strong{color:#7d562d}
+.challenge-scroll-dialog .challenge-scroll-steps{margin:1.2rem 0 0;padding:0;display:grid;gap:.6rem;list-style:none}
+.challenge-scroll-dialog .challenge-scroll-steps li{display:grid;grid-template-columns:38px 48px 1fr;gap:.6rem;align-items:center;border:1px solid #d6b177;border-radius:12px;background:#fff8e2b8;padding:.65rem .75rem;font-size:1rem;line-height:1.45}
+.challenge-scroll-dialog .challenge-scroll-steps li .xc-step-no{display:grid;place-items:center;background:linear-gradient(#eac36d,#a66e24);color:white;border-radius:100%;height:31px;width:31px;font:800 1rem Georgia,serif}
+.challenge-scroll-dialog .challenge-scroll-steps li .xc-step-icon{font-size:1.7rem;color:#92601b;text-align:center}
+.challenge-scroll-dialog .challenge-scroll-steps li strong{display:block;color:#092f3c;font:800 clamp(1rem,1.6vw,1.17rem) Georgia,serif}
+.challenge-scroll-dialog .challenge-scroll-steps li p{color:#304047;font:italic clamp(.92rem,1.25vw,1.03rem)/1.4 Georgia,serif;margin:.12rem 0}
+.challenge-scroll-dialog .challenge-scroll-actions label{display:flex;align-items:center;gap:.8rem;padding:.65rem .8rem;border:1px solid #98b797;border-radius:10px;background:#e6f1d8;color:#092c34;text-align:left;font-size:clamp(.92rem,1.3vw,1.05rem);font-weight:800}
+.challenge-scroll-dialog .challenge-scroll-actions input{width:23px;height:23px;accent-color:#086e5b;flex:none}
+.challenge-scroll-dialog #challenge-scroll-hint{font-size:.78rem;color:#815e2b;letter-spacing:0}
+.challenge-scroll-dialog .challenge-deadline{font-size:.77rem;color:#665139;line-height:1.5;font-style:italic}
+.challenge-scroll-dialog .challenge-scroll-bottom{color:#9a6c29;padding:.7rem 0 0;font-size:.75rem}
+.challenge-scroll-dialog .challenge-scroll-body{height:auto;max-height:none;min-height:0;overflow-y:auto;padding:0}
+.challenge-scroll-dialog .challenge-scroll-top,.challenge-scroll-dialog .challenge-scroll-bottom-rail{display:none}
+
+/* Welcome overlay. */
+#challenge-welcome-scroll{width:min(750px,calc(100vw - 70px))}
+#challenge-welcome-scroll .challenge-scroll-sheet{min-height:min(720px,90dvh);justify-content:center}
+.xc-welcome{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;padding:.4rem}
+.xc-welcome .xc-nativity{display:block;width:min(310px,75%);height:150px;object-fit:contain;filter:sepia(.45) saturate(.8)}
+.xc-welcome .xc-flourish{font-size:1.8rem;letter-spacing:.5em;color:#b28742}
+.xc-welcome h2{font:italic 500 clamp(1.8rem,4vw,2.6rem)/1.2 Georgia,serif;color:#0d3038;margin:.35rem 0}
+.xc-welcome h2 strong{display:block;font:700 clamp(2.4rem,6vw,4rem)/1.05 Georgia,serif;color:#093442}
+.xc-welcome p{font:italic clamp(1.05rem,2vw,1.28rem)/1.5 Georgia,serif;max-width:37ch;color:#25414a;margin:.4rem 0 1rem}
+.xc-welcome .xc-device-note{font:italic .88rem Georgia,serif;color:#5d4b32;margin:.4rem 0}
+.xc-glimmer{position:absolute;inset:-15px;pointer-events:none;z-index:4;background:radial-gradient(circle at 5% 36%,#fff4bbdd 0 2px,transparent 3px),radial-gradient(circle at 91% 72%,#fff4bbdd 0 3px,transparent 4px),radial-gradient(circle at 56% 2%,#fff3d4 0 2px,transparent 3px);animation:xc-glint 3s ease-in-out infinite}
+
+/* Identity scroll, with existing secure signup/recovery controls mounted inside. */
+#challenge-identity-modal{width:min(700px,calc(100vw - 70px))}
+#challenge-identity-modal .challenge-scroll-sheet{max-height:min(94dvh,920px)}
+#challenge-identity-modal .challenge-scroll-inner{padding:0 .35rem;max-height:75dvh;overflow:auto}
+#challenge-identity-modal .challenge-scroll-heading{padding-bottom:.75rem}
+#challenge-identity-modal .challenge-scroll-heading h2{font-size:clamp(1.8rem,3.5vw,2.7rem)}
+#challenge-identity-summary{display:grid;gap:.65rem;margin:1.2rem 0 0}
+.xc-identity-field{display:grid;grid-template-columns:40px 1fr;gap:.6rem;align-items:center;border:1px solid #e0bf8e;border-radius:12px;background:#fff9e9b0;padding:.7rem 1rem}
+.xc-identity-field .xc-field-icon{color:#946a29;font-size:1.5rem}
+.xc-identity-field small{display:block;color:#594429;font:800 .7rem system-ui;letter-spacing:.12em}
+.xc-identity-field strong{font:700 clamp(1rem,1.8vw,1.3rem) Georgia,serif;color:#15313b}
+.xc-identity-success{display:flex;align-items:center;gap:.6rem;background:#e4efda;border:1px solid #8fac88;border-radius:10px;color:#13533a;padding:.8rem;font-size:.93rem;font-weight:750}
+#challenge-identity-modal #challenge-welcome{padding:.1rem 0}
+#challenge-identity-modal #challenge-welcome h3{display:none}
+#challenge-identity-modal #challenge-welcome p{font-size:.9rem;margin:.4rem 0}
+#challenge-identity-modal #challenge-identity-continue{margin-top:.5rem}
+#challenge-identity-modal #challenge-identity-error{color:#772a1e;font-weight:750}
+#challenge-identity-modal .challenge-code-display{font-size:clamp(.9rem,2.3vw,1.4rem);line-height:1.3}
+#challenge-identity-modal .challenge-account-form button{min-height:48px}
+
+/* Focus and motion preferences. */
+.challenge-experience :focus-visible{outline:3px solid #e2ad43;outline-offset:3px}
+@keyframes xc-unfurl{0%{opacity:.45;transform:scaleX(.12) scaleY(.88);filter:brightness(1.4)}60%{transform:scaleX(1.035) scaleY(1.01);opacity:1}100%{transform:scaleX(1) scaleY(1);filter:none;opacity:1}}
+@keyframes xc-ink{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes xc-glint{0%,100%{opacity:.28}50%{opacity:.85}}
+@media (max-width:1160px){.challenge-experience #main.container{padding-right:clamp(1rem,3vw,2.5rem)}.challenge-floating-nav{right:8px;width:112px}.challenge-floating-nav a,.challenge-floating-nav button{font-size:.72rem;min-height:41px;padding:0 8px}}
+@media (max-width:800px){.challenge-experience #main.container{padding-left:1rem;padding-right:1rem}.challenge-floating-nav{top:auto;bottom:0;left:0;right:0;width:auto;transform:none;display:flex;justify-content:space-around;gap:3px;padding:.45rem;background:#082d34ee;backdrop-filter:blur(9px);z-index:450}.challenge-floating-nav a,.challenge-floating-nav button{display:grid;justify-items:center;gap:1px;font-size:.63rem;text-align:center;flex:1;min-width:0;line-height:1.1;padding:.35rem .1rem;border-radius:12px}.challenge-floating-nav a span,.challenge-floating-nav button span{font-size:1rem}.challenge-floating-nav a:hover{transform:none}.challenge-experience #main{padding-bottom:5rem}.challenge-experience .challenge-intro{background-size:auto 78%,cover,cover,cover;background-position:120% top,center,center,center;min-height:270px}.challenge-experience .challenge-intro h1{max-width:13ch}.challenge-scroll-dialog{width:calc(100vw - 44px)}.challenge-scroll-sheet{padding:1.3rem 2rem}.challenge-scroll-post{width:24px;top:-12px;bottom:-12px}.challenge-scroll-post.left{left:-12px}.challenge-scroll-post.right{right:-12px}.challenge-scroll-post:before,.challenge-scroll-post:after{width:38px;left:-7px;height:14px}.challenge-scroll-post .finial{left:4px;width:16px;height:22px}.challenge-scroll-post .finial.top{top:-21px}.challenge-scroll-post .finial.bottom{bottom:-21px}.challenge-scroll-dialog button.xc-close{right:20px;top:10px}}
+@media (max-width:580px){.challenge-experience .challenge-intro{min-height:275px;padding:1.2rem;background-size:auto 68%,cover,cover,cover;background-position:150% top,center,center,center}.challenge-experience .challenge-intro h1{font-size:2rem}.challenge-experience .challenge-meta{gap:.3rem}.challenge-experience .challenge-meta span{font-size:.58rem}.challenge-experience .challenge-panel{padding:1.1rem}.challenge-experience .challenge-door{min-height:68px}.challenge-scroll-dialog,#challenge-welcome-scroll,#challenge-identity-modal{width:calc(100vw - 32px);max-height:calc(97dvh - 16px)}.challenge-scroll-sheet,#challenge-welcome-scroll .challenge-scroll-sheet{padding:1rem 1.3rem;max-height:calc(97dvh - 16px);min-height:0}.challenge-scroll-dialog .challenge-scroll-heading h2{font-size:1.65rem;padding-right:15px}.challenge-scroll-dialog .challenge-scroll-steps li{grid-template-columns:28px 1fr;gap:.4rem;padding:.5rem}.challenge-scroll-dialog .challenge-scroll-steps .xc-step-icon{display:none}.challenge-scroll-dialog .challenge-scroll-steps li strong{font-size:.95rem}.challenge-scroll-dialog .challenge-scroll-steps li p{font-size:.85rem;line-height:1.34}.challenge-scroll-dialog .challenge-scroll-actions label{font-size:.83rem;padding:.5rem}.challenge-scroll-dialog button.xc-primary{font-size:1rem;min-height:48px}.xc-welcome .xc-nativity{height:110px}.xc-welcome h2 strong{font-size:2.4rem}.xc-welcome p{font-size:1rem}.challenge-scroll-dialog button.xc-close{top:4px;right:15px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.challenge-scroll-dialog[open] .challenge-scroll-sheet,.challenge-scroll-dialog[open] .challenge-scroll-inner,.xc-glimmer{animation:none!important}.challenge-experience .challenge-door,.challenge-floating-nav a{transition:none!important}}
