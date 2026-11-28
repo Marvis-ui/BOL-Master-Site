@@ -1,12 +1,13 @@
-/* BOL homepage: Vienna-weather-controlled visual snow and frost.
+/* BOL website-wide: Vienna-weather-controlled visual snow and frost.
  * Open-Meteo current conditions, central Vienna (48.2082 N, 16.3738 E).
  * No geolocation, API key, tracking, configurator or third-party snow script.
- * Fail closed: if current data is unavailable, show the normal homepage.
+ * Fail closed: if current data is unavailable, keep each page in its normal theme.
  */
 (() => {
   "use strict";
-  const stage = document.querySelector(".bol-welcome-stage");
-  if (!stage) return; // Homepage only.
+  if (window.__BOL_VIENNA_WEATHER_ACTIVE) return;
+  window.__BOL_VIENNA_WEATHER_ACTIVE = true;
+  const stage = document.querySelector(".bol-welcome-stage, .page-header.photo-banner, .challenge-intro, .curiosity-hero, .page-header, .hero, .site-header") || document.querySelector("main");
   const WEATHER_URL = "https://api.open-meteo.com/v1/forecast?latitude=48.2082&longitude=16.3738&current=temperature_2m%2Cweather_code%2Csnowfall&timezone=Europe%2FVienna&forecast_days=1";
   const REFRESH_MS = 15 * 60 * 1000;
   const STALE_MS = 30 * 60 * 1000;
@@ -14,7 +15,7 @@
   const stageIce = document.createElement("div");
   stageIce.className = "bol-weather-ice";
   stageIce.setAttribute("aria-hidden", "true");
-  stage.appendChild(stageIce);
+  if (stage) { stage.classList.add("bol-weather-anchor"); stage.appendChild(stageIce); }
   const snowfall = document.createElement("div");
   snowfall.className = "bol-weather-snowfall";
   snowfall.setAttribute("aria-hidden", "true");
