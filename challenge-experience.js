@@ -46,7 +46,7 @@
     storageWrite(WELCOME_SEEN_KEY,"yes");
     storageWrite(WELCOME_DAY_KEY,viennaTime().day);
     closeDialog(welcome);
-    if(rulesRequired())openRules(false);
+    if(rulesRequired())openRules(true);
     else scrollChallenge();
   }
   welcomeEnter?.addEventListener("click",onWelcomeEnter);
