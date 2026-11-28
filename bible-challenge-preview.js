@@ -18,7 +18,7 @@ if(location.protocol!=="https:"&&!["localhost","127.0.0.1"].includes(location.ho
  return;
 }
 
-let accessToken="",participant=null,submitted=new Set(),pendingCode="",pendingName="",busy=false;
+let accessToken="",participant=null,submitted=new Set(),pendingCode="",pendingName="",busy=false,rehearsal=false;
 const panels=[signup,recover,newCode,welcome];
 function panel(target){panels.forEach(el=>el.hidden=el!==target);loading.hidden=true}
 function notice(message){error.hidden=!message;error.textContent=message||""}
@@ -82,27 +82,34 @@ function focusInto(element){const v=element.querySelector("button:not([hidden]),
 function closePractice(){practice.hidden=true;document.body.classList.remove("challenge-focus");door.setAttribute("aria-pressed","false");door.focus()}
 function showThanks(){
  form.hidden=true;confirmBox.hidden=true;feedback.hidden=false;feedback.replaceChildren();
- const title=document.createElement("strong");title.textContent="Thank you for participating!";
- const text=document.createElement("p");text.textContent="Your answer is locked. You're doing well—return tomorrow for another Bible mystery!";
+ const title=document.createElement("strong");title.textContent=rehearsal?"Practice rehearsal complete — nothing was resubmitted.":"Thank you for participating!";
+ const text=document.createElement("p");text.textContent="Your original Day 0 answer remains locked. Check the challenge calendar for the next available case.";
  const line=document.createElement("p");line.textContent="Day 0 is practice only. Your answer and its correctness will not be revealed here.";
  const leave=document.createElement("button");leave.type="button";leave.className="day-zero-submit";leave.textContent="Return to the calendar";leave.onclick=closePractice;
- feedback.append(title,text,line,leave);focusInto(feedback);
+ feedback.append(title,text,line);
+ if(submitted.has(0)){
+   const replay=document.createElement("button");replay.type="button";replay.className="day-zero-submit";replay.textContent="Rehearse Day 0 again (no submission)";
+   replay.onclick=()=>{rehearsal=true;form.reset();form.hidden=false;confirmBox.hidden=true;feedback.hidden=true;focusInto(form)};
+   feedback.append(replay);
+ }
+ feedback.append(leave);focusInto(feedback);
 }
 async function openPractice(){
+ rehearsal=false;
  if(!participant||!accessToken){notice("Please create or recover your participant pass before opening Day 0.");by("challenge-account-title").scrollIntoView({behavior:"smooth"});return}
  doors.querySelectorAll(".challenge-door").forEach(b=>b.setAttribute("aria-pressed",String(b===door)));
  practice.hidden=false;document.body.classList.add("challenge-focus");
  practice.classList.remove("is-revealing");void practice.offsetWidth;practice.classList.add("is-revealing");
  by("day-zero-player").textContent="Playing as "+participant.name;
  try{await refreshStatus()}catch(e){notice(friendly(e));closePractice();return}
- if(submitted.has(0)){showThanks();return}
+ if(submitted.has(0)&&!rehearsal){showThanks();return}
  form.hidden=false;confirmBox.hidden=true;feedback.hidden=true;focusInto(form);
 }
 door.onclick=openPractice;
 form.onsubmit=e=>{
  e.preventDefault();const selected=form.querySelector('input[name="practice-answer"]:checked');
  if(!selected){form.reportValidity();return}
- if(submitted.has(0)){showThanks();return}
+ if(submitted.has(0)&&!rehearsal){showThanks();return}
  const question=practice.querySelector("#day-zero-title + p");
  const chosen=selected.closest("label")?.querySelector("span");
  by("day-zero-review-question").textContent=question?.textContent?.trim()||"Please review the question above.";
@@ -118,6 +125,7 @@ form.onsubmit=e=>{
 by("day-zero-review").onclick=()=>{confirmBox.hidden=true;form.hidden=false;focusInto(form)};
 by("day-zero-final").onclick=async()=>{
  if(busy)return;const selected=form.querySelector('input[name="practice-answer"]:checked');if(!selected){confirmBox.hidden=true;form.hidden=false;return}
+ if(rehearsal){form.reset();showThanks();return;}
  const button=by("day-zero-final");busy=true;button.disabled=true;button.textContent="Locking your answer…";notice("");
  try{await request("submit",{token:accessToken,day:0,option:selected.value});submitted.add(0);form.reset();showThanks()}
  catch(e){if(e.status===409){submitted.add(0);form.reset();showThanks()}else{const p=by("day-zero-confirm-error");p.hidden=false;p.textContent=friendly(e)+" Your choice is not confirmed yet. Please retry.";}}
