@@ -85,20 +85,26 @@ window.BOL_UNMATCHED_ALBUM_LINKS = [
   function element(tag,text,cls) { const e=document.createElement(tag); if(text)e.textContent=text; if(cls)e.className=cls;return e; }
   const chooser=document.getElementById("gallery-album-chooser"),chooserTitle=document.getElementById("gallery-chooser-title"),chooserLinks=document.getElementById("gallery-chooser-links");
   function openAlbumChooser(album){
-    if(!chooser||!chooserTitle||!chooserLinks)return;
+    if(!chooser||!chooserTitle||!chooserLinks)return false;
     chooserTitle.textContent=album.title;
     chooserLinks.replaceChildren();
     window.BOL_UNMATCHED_ALBUM_LINKS.forEach((raw,i)=>{
       const url=safeAlbumUrl(raw);if(!url)return;
       const a=element("a","Open shared collection "+(i+1)+" ↗","album-shared-link");a.href=url;a.target="_blank";a.rel="noopener noreferrer";chooserLinks.append(a);
     });
-    if(typeof chooser.showModal==="function")chooser.showModal();else chooser.hidden=false;
+    // Only open a true modal where supported; otherwise the card's anchor goes to the shared links below.
+    if(typeof chooser.showModal!=="function")return false;
+    try { if(!chooser.open)chooser.showModal(); return true; } catch { return false; }
   }
   function render(category) {
     grid.replaceChildren();
     albums.filter(a=>category==="All" || a.category===category).forEach(album=>{
-      const url=safeAlbumUrl(album.url), card=element(url?"a":"button",null,"photo-card"+(url?"":" album-chooser"));
-      if(url){card.href=url;card.target="_blank";card.rel="noopener noreferrer";}else{card.type="button";card.setAttribute("aria-label","Browse available Google Photos collections for "+album.title);card.addEventListener("click",()=>openAlbumChooser(album));}
+      // Every album is a real link, even before its individual Google Photos URL is verified.
+      // Unmatched albums open a chooser; older browsers fall back to the shared-photo links on this page.
+      const url=safeAlbumUrl(album.url), card=element("a",null,"photo-card"+(url?"":" album-chooser"));
+      card.href=url||"#unmatched-photo-links";
+      if(url){card.target="_blank";card.rel="noopener noreferrer";}
+      else{card.setAttribute("aria-label","Choose a shared Google Photos collection for "+album.title);card.addEventListener("click",event=>{if(openAlbumChooser(album))event.preventDefault();});}
       const frame=element("div",null,"photo-frame album-date-cover");
       frame.append(element("span",album.year,"album-year-text"),element("span",album.category,"album-category-text"));
       const info=element("div",null,"photo-info");
@@ -114,11 +120,11 @@ window.BOL_UNMATCHED_ALBUM_LINKS = [
   render("All");
   const host=document.getElementById("unmatched-photo-links");
   if(host){
-    window.BOL_UNMATCHED_ALBUM_LINKS.forEach(url=>{
+    window.BOL_UNMATCHED_ALBUM_LINKS.forEach((url,i)=>{
       if(!safeAlbumUrl(url))return;
-      const a=element("a","Browse shared photos ↗","album-shared-link");
+      const a=element("a","Shared photo collection "+(i+1)+" ↗","album-shared-link");
       a.href=url;a.target="_blank";a.rel="noopener noreferrer";
-      a.setAttribute("aria-label","Open shared Google Photos collection");
+      a.setAttribute("aria-label","Open shared Google Photos collection "+(i+1));
       host.append(a);
     });
   }
