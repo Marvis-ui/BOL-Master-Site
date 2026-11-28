@@ -56,9 +56,13 @@ function renderWeek(){
   const item=list[k],card=h("article","curiosity-week-card");if(k===selected)card.classList.add("is-selected");
   const top=h("div","curiosity-card-top");top.append(h("span","curiosity-track",friendlyTracks[item.type]||item.type),h("span","curiosity-cost",item.budget));
   const title=h("h3","",item.title),desc=h("p","",item.description);
+  const details=h("details","curiosity-card-details"),detailSummary=h("summary","","See the activity & Sunday question");
+  const detailContent=h("div","curiosity-card-details-body");
   const prompt=h("p","curiosity-prompt");prompt.append(h("strong","",item.type==="Out & About"?"Sunday reflection: ":"Your task: "),document.createTextNode(item.task));
-  card.append(top,title,desc,prompt);
-  if(item.share){const share=h("p","");share.append(h("strong","","On Sunday: "),document.createTextNode(item.share));card.append(share)}
+  detailContent.append(desc,prompt);
+  if(item.share){const share=h("p","");share.append(h("strong","","On Sunday: "),document.createTextNode(item.share));detailContent.append(share)}
+  details.append(detailSummary,detailContent);
+  card.append(top,title,details);
   const actions=h("div","curiosity-card-actions");
   const btn=h("button","choose-button",k===selected?"✓ Chosen for this week":"Choose this activity");
   btn.type="button";btn.setAttribute("aria-pressed",String(k===selected));
@@ -86,14 +90,24 @@ function renderEvents(){
  const today=iso(viennaDate()),future=iso(new Date(viennaDate().getTime()+28*MS_DAY));
  const events=data.events.filter(e=>e.end>=today&&e.start<=future).sort((a,b)=>a.start.localeCompare(b.start)).slice(0,8);
  const wrap=$("current-events-list");wrap.replaceChildren();
- if(events.length===0)wrap.append(h("p","curiosity-empty","No individually verified dated events currently listed. Choose one of the official live calendars below for this week's programme."));
- else events.forEach(e=>wrap.append(createEvent(e)));
+ if(events.length===0)wrap.append(h("p","curiosity-empty","No individually verified dated events currently listed. Choose an official event calendar below."));
+ else {
+   const more=events.length>3;
+   const cards=events.map(createEvent);
+   cards.forEach((card,i)=>{if(i>=3)card.hidden=true;wrap.append(card)});
+   if(more){const button=h("button","club-show-more","Show all "+events.length+" events");button.type="button";
+     button.addEventListener("click",()=>{const expand=button.getAttribute("aria-expanded")!=="true";cards.forEach((card,i)=>{if(i>=3)card.hidden=!expand});button.setAttribute("aria-expanded",String(expand));button.textContent=expand?"Show fewer events":"Show all "+events.length+" events"});
+     button.setAttribute("aria-expanded","false");wrap.after(button);
+   }
+ }
  $("events-updated").textContent="Individual examples last verified "+data.lastReviewed+". Dates are automatically hidden after an event ends; new listings require an editorial refresh. Always confirm current costs, booking and access on the organiser's website.";
 }
 function renderPlaces(filter){
  const wrap=$("places-list");wrap.replaceChildren();
+ const oldMore=$("places-more");if(oldMore)oldMore.remove();
  const places=data.venues.filter(p=>filter==="all"||filter==="free"&&p.costTier==="free"||filter==="seated"&&p.seated||filter==="courses"&&p.courses||filter==="daytrip"&&p.daytrip);
  if(!places.length){wrap.append(h("p","curiosity-empty","No experiences match this filter yet."));return}
+ const cards=[];
  for(const place of places){
   const card=h("article","curiosity-place-card");
   card.append(h("span","curiosity-place-sub",place.category.toUpperCase()),h("h3","",place.title),h("p","",place.description));
@@ -102,7 +116,33 @@ function renderPlaces(filter){
   if(place.address)card.append(h("p","",place.address));
   card.append(link("View official information ↗",place.source));
   if(place.address){const url="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(place.address);card.append(link("View on the map ↗",url))}
-  wrap.append(card);
+  if(cards.length>=4)card.hidden=true;
+  cards.push(card);wrap.append(card);
+ }
+ if(cards.length>4){const more=h("button","club-show-more","Show all "+cards.length+" places");more.id="places-more";more.type="button";more.setAttribute("aria-expanded","false");
+   more.addEventListener("click",()=>{const expanded=more.getAttribute("aria-expanded")!=="true";cards.forEach((card,i)=>{if(i>=4)card.hidden=!expanded});more.setAttribute("aria-expanded",String(expanded));more.textContent=expanded?"Show fewer places":"Show all "+cards.length+" places"});
+   wrap.after(more);
+ }
+}
+function renderVideos(category="all"){
+ const wrap=$("wonder-video-list");if(!wrap)return;
+ const items=(window.BOL_CURIOSITY_VIDEOS||[]).filter(v=>category==="all"||v.category===category);
+ wrap.replaceChildren();
+ const btn=$("wonder-videos-more");
+ if(!items.length){wrap.append(h("p","curiosity-empty","No videos in this category yet."));if(btn)btn.hidden=true;return}
+ const cards=[];
+ items.forEach((v,i)=>{
+   const card=h("article","club-video-card");
+   const top=h("div","club-video-top");top.append(h("span","club-video-icon",v.icon),h("span","club-video-category",v.category));
+   card.append(top,h("h3","",v.title),h("p","club-video-description",v.description));
+   const info=h("p","club-video-creator",v.creator+" · "+v.length);
+   const question=h("p","club-video-question","For Sunday: "+v.question);
+   card.append(info,question,link("▶ Watch the explanation on YouTube ↗",v.url,"club-video-link"));
+   if(i>=3)card.hidden=true;
+   cards.push(card);wrap.append(card);
+ });
+ if(btn){btn.hidden=items.length<=3;btn.setAttribute("aria-expanded","false");btn.textContent="See all "+items.length+" explanations";
+   btn.onclick=()=>{const expanded=btn.getAttribute("aria-expanded")!=="true";cards.forEach((card,i)=>{if(i>=3)card.hidden=!expanded});btn.setAttribute("aria-expanded",String(expanded));btn.textContent=expanded?"Show fewer explanations":"See all "+items.length+" explanations";};
  }
 }
 function record(i){
@@ -178,6 +218,10 @@ function prepareQuicklinks(){
  if(location.hash.length>1)reveal(decodeURIComponent(location.hash.slice(1)),false);
 }
 
-renderWeek();renderEvents();renderPlaces("all");renderHistory();
+document.querySelectorAll("[data-video-filter]").forEach(button=>button.addEventListener("click",()=>{
+ document.querySelectorAll("[data-video-filter]").forEach(b=>{const active=b===button;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});
+ renderVideos(button.dataset.videoFilter);
+}));
+renderWeek();renderEvents();renderPlaces("all");renderVideos();renderHistory();
 renderQuote();prepareQuicklinks();
 })();
