@@ -83,16 +83,27 @@ window.BOL_UNMATCHED_ALBUM_LINKS = [
     } catch {return "";}
   }
   function element(tag,text,cls) { const e=document.createElement(tag); if(text)e.textContent=text; if(cls)e.className=cls;return e; }
+  const chooser=document.getElementById("gallery-album-chooser"),chooserTitle=document.getElementById("gallery-chooser-title"),chooserLinks=document.getElementById("gallery-chooser-links");
+  function openAlbumChooser(album){
+    if(!chooser||!chooserTitle||!chooserLinks)return;
+    chooserTitle.textContent=album.title;
+    chooserLinks.replaceChildren();
+    window.BOL_UNMATCHED_ALBUM_LINKS.forEach((raw,i)=>{
+      const url=safeAlbumUrl(raw);if(!url)return;
+      const a=element("a","Open shared collection "+(i+1)+" ↗","album-shared-link");a.href=url;a.target="_blank";a.rel="noopener noreferrer";chooserLinks.append(a);
+    });
+    if(typeof chooser.showModal==="function")chooser.showModal();else chooser.hidden=false;
+  }
   function render(category) {
     grid.replaceChildren();
     albums.filter(a=>category==="All" || a.category===category).forEach(album=>{
-      const url=safeAlbumUrl(album.url), card=element(url?"a":"article",null,"photo-card"+(url?"":" album-pending"));
-      if(url){card.href=url;card.target="_blank";card.rel="noopener noreferrer";}
+      const url=safeAlbumUrl(album.url), card=element(url?"a":"button",null,"photo-card"+(url?"":" album-chooser"));
+      if(url){card.href=url;card.target="_blank";card.rel="noopener noreferrer";}else{card.type="button";card.setAttribute("aria-label","Browse available Google Photos collections for "+album.title);card.addEventListener("click",()=>openAlbumChooser(album));}
       const frame=element("div",null,"photo-frame album-date-cover");
       frame.append(element("span",album.year,"album-year-text"),element("span",album.category,"album-category-text"));
       const info=element("div",null,"photo-info");
       info.append(element("h3",album.title),element("p",album.description));
-      if(url) info.append(element("span","View Google Photos album ↗","album-status"));
+      info.append(element("span",url?"View Google Photos album ↗":"Browse shared photos ↗","album-status"));
       card.append(frame,info);grid.append(card);
     });
   }

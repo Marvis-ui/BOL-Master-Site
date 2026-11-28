@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="bolwebstyle.css">
     <script src="bolsite.js" defer></script>
     <script src="bible-challenge-preview.js" defer></script>
+    <script src="challenge-rules-scroll.js" defer></script>
 <style>
 .challenge-intro{position:relative;isolation:isolate;overflow:hidden;border:2px solid #c6a063;border-radius:25px;background:radial-gradient(circle at 82% 20%,#3b5d8285,transparent 50%),linear-gradient(120deg,#0c203b,#0d3152 55%,#07162c);padding:clamp(2rem,6vw,5rem);color:#fff;box-shadow:0 20px 50px #102b412a}
 .challenge-intro:before{position:absolute;content:"";inset:-40%;z-index:-1;background:conic-gradient(from 0deg,transparent 0deg,#e7c88420 15deg,transparent 35deg,transparent 180deg,#d1a75c1f 200deg,transparent 225deg);animation:challengeSweep 20s linear infinite}
@@ -158,6 +159,31 @@ body.challenge-focus{overflow:hidden}
 .challenge-secure-link{display:inline-block;margin-top:1rem;background:#144c44;color:#fff!important;padding:.75rem 1.25rem;border-radius:999px;font-size:1rem;text-decoration:none}
 .challenge-door:disabled{cursor:not-allowed;opacity:.6}
 .challenge-account-note a{font-weight:700;color:var(--green)}
+</style><style>
+.challenge-rules-scroll{inset:0;width:min(950px,100vw);max-width:min(970px,100vw);height:min(95dvh,980px);max-height:95dvh;border:0;border-radius:22px;padding:0;background:#f7f0e0;color:#173343;box-shadow:0 35px 130px #020b1caa;overflow:hidden}
+.challenge-rules-scroll::backdrop{background:#051222d9;backdrop-filter:blur(8px)}
+.challenge-scroll-top,.challenge-scroll-bottom-rail{height:18px;background:linear-gradient(180deg,#c9a16b,#eee3ce 38%,#7b654b 70%,#c3a06c);box-shadow:0 3px 11px #3f312955}
+.challenge-scroll-bottom-rail{position:absolute;bottom:0;left:0;right:0;transform:rotate(180deg)}
+.challenge-scroll-body{height:calc(100% - 210px);overflow-y:auto;overscroll-behavior:contain;padding:clamp(1.3rem,4vw,3rem) clamp(1.1rem,6vw,4.5rem);scrollbar-width:thin}
+.challenge-scroll-heading{text-align:center;border-bottom:1px solid #c7ad7d;padding-bottom:1.5rem}
+.challenge-scroll-heading span{font-size:.84rem;font-weight:850;color:#8c5d24;letter-spacing:.11em}
+.challenge-scroll-heading h2{color:#163343;font:700 clamp(2rem,5vw,3.7rem)/1.15 Georgia,serif;margin:1rem auto}
+.challenge-scroll-heading p{font-size:clamp(1.1rem,2vw,1.3rem);line-height:1.7}
+.challenge-scroll-steps{display:grid;gap:1.1rem;margin:2rem 0;padding-left:clamp(1.5rem,3vw,2.1rem)}
+.challenge-scroll-steps li{padding:.6rem 0 .8rem .5rem;border-bottom:1px solid #d6c5a6;font-size:clamp(1.12rem,2.3vw,1.42rem);line-height:1.6}
+.challenge-scroll-steps li::marker{font-weight:900;color:#956523}
+.challenge-scroll-steps li strong{font-weight:900;color:#123d35}
+.challenge-scroll-steps li p{font-size:clamp(1.04rem,1.8vw,1.2rem);line-height:1.72;margin:.45rem 0;color:#30474b}
+.challenge-scroll-safety{font-size:1.08rem;line-height:1.7;padding:1rem;background:#e5f0e9;border-left:4px solid #276452}
+.challenge-scroll-bottom{text-align:center;color:#8a672b;font-size:.82rem;letter-spacing:.1em;font-weight:900;padding:1rem 0}
+.challenge-scroll-actions{position:absolute;left:0;right:0;bottom:18px;min-height:165px;padding:1.1rem clamp(1rem,5vw,3rem);background:#f7f1e4;border-top:2px solid #d3b781;display:grid;gap:.6rem;align-content:center}
+.challenge-scroll-actions span{font-size:.9rem;font-weight:800;color:#80612d}
+.challenge-scroll-actions label{display:flex;gap:.8rem;align-items:start;font-size:clamp(.97rem,1.8vw,1.1rem);font-weight:750;line-height:1.5}
+.challenge-scroll-actions input{width:21px;height:21px;flex-shrink:0;margin-top:.2rem;accent-color:#185f4b}
+.challenge-scroll-actions button{justify-self:start;border:0;border-radius:999px;background:#175c4f;color:#fff;font:800 clamp(1rem,2vw,1.15rem) system-ui;padding:.85rem 1.4rem;cursor:pointer}
+.challenge-scroll-actions button:disabled{background:#bcb6a6;color:#454842;cursor:not-allowed}
+@media(max-width:600px){.challenge-rules-scroll{height:100dvh;max-height:100dvh;border-radius:0}.challenge-scroll-body{height:calc(100% - 230px)}.challenge-scroll-actions{min-height:190px}.challenge-scroll-actions button{width:100%}}
+@media(prefers-reduced-motion:reduce){.challenge-rules-scroll{scroll-behavior:auto}}
 </style></head>
 <body data-theme="midnight">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -333,5 +359,31 @@ detail.append(msg);
 })();
 </script>
     <footer>© <span class="current-year">2026</span> Beacon of Light Christian Fellowship Center Vienna</footer>
+<dialog id="challenge-rules-scroll" class="challenge-rules-scroll" aria-labelledby="rules-scroll-title" aria-describedby="rules-scroll-desc">
+  <div class="challenge-scroll-top" aria-hidden="true"></div>
+  <div class="challenge-scroll-body" id="challenge-scroll-body" tabindex="0">
+    <div class="challenge-scroll-heading">
+      <span>BEACON OF LIGHT · DECEMBER 2026</span>
+      <h2 id="rules-scroll-title">Before You Open the First Door</h2>
+      <p id="rules-scroll-desc">Your Bible Challenge guide. Please read the rules carefully before continuing.</p>
+    </div>
+    <ol class="challenge-scroll-steps">
+      <li><strong>First, create your Challenge Identity.</strong><p>Enter your name once. The system gives you a unique private recovery code. Write it down and keep it somewhere safe. You will be recognised automatically on the same device when you return.</p></li>
+      <li><strong>Choose a numbered door.</strong><p>Day 0 is an open practice question. The competition runs from 1–24 December, with new doors scheduled for 7:00 AM Vienna time. The official questions are activated only when the protected question and scoring system is ready.</p></li>
+      <li><strong>Read the Scripture tip and investigate.</strong><p>Research the Bible passage before selecting the one statement you believe is fully supported by Scripture. Take your time; the hint points you towards the text, not the answer.</p></li>
+      <li><strong>Review your full question and answer.</strong><p>On the final-choice screen, you can reconsider and change your selection. When you confirm, the submission becomes final.</p></li>
+      <li><strong>One answer per participant per day.</strong><p>Even on another device, a confirmed answer cannot be changed or resubmitted. No correct answer is shown immediately; please do not share answers or recovery codes.</p></li>
+      <li><strong>Return for the next mystery.</strong><p>The planned window is 72 hours per question, subject to the Christmas Day cutoff. The live leaderboard and official grading will appear once activated. Day 0 does not earn points.</p></li>
+    </ol>
+    <p class="challenge-scroll-safety">Participants under 14 should register with a parent or guardian. You may use a name and surname initial rather than your full name.</p>
+    <p class="challenge-scroll-bottom">✦ YOU HAVE REACHED THE END OF THE RULES ✦</p>
+  </div>
+  <div class="challenge-scroll-actions">
+    <span id="challenge-scroll-hint" role="status">Scroll through the guide to continue.</span>
+    <label><input type="checkbox" id="challenge-rules-ack" disabled> I have read the rules and understand that submitted answers are final.</label>
+    <button id="challenge-rules-continue" type="button" disabled>I'm ready — continue to Challenge Identity →</button>
+  </div>
+  <div class="challenge-scroll-bottom-rail" aria-hidden="true"></div>
+</dialog>
 </body>
 </html>
