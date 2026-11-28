@@ -178,3 +178,116 @@
  .curiosity-page details.curiosity-collapse .club-summary-title{font-size:clamp(24px,5vw,33px)}
 }
 @media(prefers-reduced-motion:reduce){.curiosity-page .club-summary-action span{transition:none!important}}
+
+
+/* 2026-11-29: soft editorial colour system, one pastel identity per accordion. 
+   Intentionally neutral text contrast in both Midnight & Gold and Olive & Clay. */
+.curiosity-page #main .curiosity-collapse{
+  --club-bg:#f9f1e3;
+  --club-stripe:#b89a66;
+  --club-wash:#fffaf1;
+  --club-chip:#f3e4c8;
+  border:1.5px solid var(--club-stripe)!important;
+  border-left:6px solid var(--club-stripe)!important;
+  box-shadow:0 6px 18px #213d4720!important;
+  background:var(--club-wash)!important;
+  margin:1.3rem 0!important;
+}
+.curiosity-page #main #this-week{--club-bg:#ecf4f0;--club-stripe:#438d7c;--club-wash:#f8fcfa;--club-chip:#d5e9e2}
+.curiosity-page #main #live-events{--club-bg:#fdf2e3;--club-stripe:#c68f53;--club-wash:#fffaf3;--club-chip:#fae6c8}
+.curiosity-page #main #places{--club-bg:#eaf1f9;--club-stripe:#6f94bb;--club-wash:#f8fbff;--club-chip:#dbe8f4}
+.curiosity-page #main #wonder-videos{--club-bg:#f3ebf6;--club-stripe:#a084b9;--club-wash:#fdfaff;--club-chip:#e9def2}
+.curiosity-page #main #mind-games{--club-bg:#fbf4e4;--club-stripe:#be9a53;--club-wash:#fffcf4;--club-chip:#f1e6c8}
+.curiosity-page #main #health{--club-bg:#e9f3e8;--club-stripe:#75a27b;--club-wash:#f8fcf7;--club-chip:#dcebd9}
+.curiosity-page #main #archive{--club-bg:#eeeff8;--club-stripe:#888bb7;--club-wash:#fbfbff;--club-chip:#e1e3f4}
+.curiosity-page #main #sunday-share{--club-bg:#fbede6;--club-stripe:#b88c77;--club-wash:#fffaf7;--club-chip:#f5e1d6}
+.curiosity-page #main details.curiosity-collapse summary.club-collapse-summary,
+.curiosity-page #main details.curiosity-collapse[open] summary.club-collapse-summary{
+  background:var(--club-bg)!important;
+  border-bottom-color:var(--club-stripe)!important;
+  min-height:86px!important;
+  padding-top:17px;
+  padding-bottom:17px;
+}
+.curiosity-page #main details.curiosity-collapse summary.club-collapse-summary:hover,
+.curiosity-page #main details.curiosity-collapse summary.club-collapse-summary:focus-visible{background:var(--club-chip)!important}
+.curiosity-page #main .curiosity-collapse .club-summary-marker{color:#244a4d!important;letter-spacing:.05em!important}
+.curiosity-page #main .curiosity-collapse .club-summary-title{color:#122f3d!important;font-size:clamp(26px,2.7vw,34px);line-height:1.18!important}
+.curiosity-page #main .curiosity-collapse .club-summary-action{color:#374c53!important}
+.curiosity-page #main .curiosity-collapse .club-summary-action >span{background:#fffdf9!important;color:#1c3c43!important;border-color:var(--club-stripe)!important}
+.curiosity-page #main details.curiosity-collapse>.curiosity-collapse-content{
+  background:var(--club-wash)!important;
+  color:#243940;
+  padding:clamp(17px,2.2vw,29px)!important;
+}
+.curiosity-page #main .curiosity-collapse p{line-height:1.5}
+.curiosity-page #main .curiosity-week-card,
+.curiosity-page #main .curiosity-event-card,
+.curiosity-page #main .curiosity-place-card,
+.curiosity-page #main .club-resource-card,
+.curiosity-page #main .curiosity-history-card,
+.curiosity-page #main .club-video-card{
+  background:#fffefb;
+  border:1px solid #d8d9d5;
+  box-shadow:0 4px 13px #1e405016;
+  padding:clamp(17px,2vw,23px);
+  gap:.5rem;
+  border-radius:16px;
+}
+.curiosity-page #main .curiosity-week-card:nth-child(4n+1){background:#edf6f2;border-color:#a4c9bc}
+.curiosity-page #main .curiosity-week-card:nth-child(4n+2){background:#eef4fc;border-color:#b0c7e2}
+.curiosity-page #main .curiosity-week-card:nth-child(4n+3){background:#faf3e5;border-color:#d8c69c}
+.curiosity-page #main .curiosity-week-card:nth-child(4n){background:#f6eef8;border-color:#d5bddd}
+.curiosity-page #main .curiosity-week-card .curiosity-track{background:#ffffffc9;color:#174743;border:1px solid #b4cbbf}
+.curiosity-page #main .curiosity-week-card h3,
+.curiosity-page #main .curiosity-event-card h3,
+.curiosity-page #main .curiosity-place-card h3,
+.curiosity-page #main .club-video-card h3{color:#142f3d!important;font-size:clamp(23px,2.1vw,28px)}
+.curiosity-page #main .curiosity-week-card p,
+.curiosity-page #main .curiosity-event-card p,
+.curiosity-page #main .curiosity-place-card p,
+.curiosity-page #main .club-video-card p{color:#384a4e!important}
+.curiosity-page #main .curiosity-week-card.is-selected{outline:3px solid #c6a261;outline-offset:1px}
+.curiosity-page #main details.curiosity-card-details{margin:.5rem 0;border-top:1px solid #afc3bf}
+.curiosity-page #main details.curiosity-card-details summary{display:list-item;cursor:pointer;padding:.75rem .15rem;font-size:20px;font-weight:850;color:#17574d;text-underline-offset:4px}
+.curiosity-page #main details.curiosity-card-details .curiosity-card-details-body{display:grid;gap:.65rem;padding:.3rem 0 .7rem}
+.curiosity-page #main .curiosity-card-actions{padding-top:.1rem}
+.curiosity-page #main .curiosity-event-card:nth-child(3n+1){background:#fff4e5;border-color:#e5ceb1}
+.curiosity-page #main .curiosity-event-card:nth-child(3n+2){background:#f0f6f3;border-color:#bed7c9}
+.curiosity-page #main .curiosity-event-card:nth-child(3n){background:#eef3fa;border-color:#c2d0e4}
+.curiosity-page #main .curiosity-place-card:nth-child(3n+1){background:#f0f6fc;border-color:#c3d8e9}
+.curiosity-page #main .curiosity-place-card:nth-child(3n+2){background:#f5f2ea;border-color:#d8ccba}
+.curiosity-page #main .curiosity-place-card:nth-child(3n){background:#f2f7ef;border-color:#c7d9c0}
+.curiosity-page #main .club-resource-card:nth-child(3n+1){background:#f6f6ee;border-color:#d2d9bb}
+.curiosity-page #main .club-resource-card:nth-child(3n+2){background:#f4f0fa;border-color:#d9c8e5}
+.curiosity-page #main .club-resource-card:nth-child(3n){background:#f1f6f8;border-color:#c1d5df}
+.curiosity-page #main .club-resource-card h3,
+.curiosity-page #main .curiosity-history-card h3{color:#163c46!important}
+.curiosity-page #main .club-resource-card p,
+.curiosity-page #main .curiosity-history-card p{color:#3d4f51!important}
+.curiosity-page #main .club-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.curiosity-page #main .club-video-card{display:flex;flex-direction:column;gap:.55rem;background:#fffdfb}
+.curiosity-page #main .club-video-card:nth-child(4n+1){background:#f5eef9;border-color:#d6c3e2}
+.curiosity-page #main .club-video-card:nth-child(4n+2){background:#eef4fb;border-color:#bed1e2}
+.curiosity-page #main .club-video-card:nth-child(4n+3){background:#eef7f0;border-color:#bbd4c4}
+.curiosity-page #main .club-video-card:nth-child(4n){background:#fbf4e8;border-color:#dfcfa9}
+.curiosity-page #main .club-video-top{display:flex;justify-content:space-between;align-items:center;gap:.65rem}
+.curiosity-page #main .club-video-icon{font-size:32px;line-height:1.1}
+.curiosity-page #main .club-video-category{background:#ffffffc9;color:#273f4b;border:1px solid #c4c8ce;border-radius:100px;padding:.15rem .7rem;font-size:18px;font-weight:850;text-transform:capitalize}
+.curiosity-page #main .club-video-description{font-size:19px;line-height:1.5}
+.curiosity-page #main .club-video-creator{font-size:18px;font-weight:750}
+.curiosity-page #main .club-video-question{font-size:19px;padding:.65rem .8rem;background:#ffffff9a;border-radius:9px}
+.curiosity-page #main .club-video-link{display:inline-flex;align-items:center;min-height:48px;color:#175b54;font-size:20px;font-weight:850;margin-top:auto;text-underline-offset:4px}
+.curiosity-page #main .club-show-more{display:inline-flex;margin-top:1rem;padding:.7rem 1.15rem;min-height:48px;border:2px solid #638d86;border-radius:99px;background:#fffdf7;color:#123b40;font-size:20px;font-weight:850;cursor:pointer}
+.curiosity-page #main [hidden]{display:none!important}
+.curiosity-page #main .curiosity-history-card{background:#faf7ef}
+.curiosity-page #main details.curiosity-sunday-section .curiosity-collapse-content{background:#fff7f0!important;color:#263e46!important;display:grid}
+.curiosity-page #main details.curiosity-sunday-section .curiosity-collapse-content p{color:#34474d!important}
+.curiosity-page #main .curiosity-sunday-flow span{color:#123c45;background:#f4e7d4;border-color:#d0b390}
+.curiosity-page #main .curiosity-sunday-flow strong{background:#dfc493;color:#19383f}
+.curiosity-page .club-quicklinks-list a span[aria-hidden="true"]{font-size:22px;margin-right:5px;flex:none}
+.curiosity-page .club-quicklinks-list a{font-size:18px;min-height:50px}
+@media(max-width:850px){
+ .curiosity-page #main .club-video-grid{grid-template-columns:minmax(0,1fr)}
+ .curiosity-page #main details.curiosity-collapse summary.club-collapse-summary{min-height:85px}
+}
