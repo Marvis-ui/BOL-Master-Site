@@ -120,6 +120,24 @@
   });
   dismiss.addEventListener("click",()=>{setDialog(false);openCase=null});
   dialog.addEventListener("cancel",()=>{document.body.classList.remove("challenge-official-active");openCase=null});
+  let solutionsShown=false;
+  async function refreshSolutions(){
+    if(solutionsShown||!schedule||Date.parse(schedule.server_time)<Date.parse(schedule.finale_at))return;
+    const host=by("challenge-solutions"),list=by("challenge-solutions-list");
+    if(!host||!list)return;
+    try{
+      const data=await request("solutions");
+      if(!data.released||!Array.isArray(data.solutions)||data.solutions.length!==24)return;
+      list.replaceChildren();
+      for(const item of data.solutions){
+        const details=document.createElement("details");details.className="official-solution";
+        const summary=document.createElement("summary");summary.textContent="Day "+item.day+" · "+item.title+" — "+item.correct_option;
+        const note=document.createElement("p");note.textContent=item.verification_note;
+        details.append(summary,note);list.append(details);
+      }
+      host.hidden=false;solutionsShown=true;
+    }catch(_error){/* Keep answers private if the server declines the reveal. */}
+  }
   async function refreshCalendar(){
     try{
       const data=await request("schedule");schedule=data;
@@ -133,6 +151,7 @@
         cap.textContent=submissions.has(day)?"SUBMITTED":row.status==="open"?"OPEN":row.status==="closed"?"CLOSED":"LOCKED";
         door.setAttribute("aria-label","Day "+day+" — "+(submissions.has(day)?"submitted":row.status==="open"?"open for submission":row.status==="closed"?"submissions closed":"not yet open"));
       });
+      refreshSolutions();
       const nowOpen=data.days.filter(x=>x.status==="open").map(x=>x.day);
       status.textContent=nowOpen.length?"Open for investigation: "+nowOpen.map(x=>"Day "+x).join(", ")+". New challenges at 7:00 AM Vienna time.":"New cases open daily at 7:00 AM Vienna time, 1–24 December 2026.";
     }catch(e){status.textContent="Live calendar unavailable. Refresh to check the official challenge opening times."}
