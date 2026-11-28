@@ -96,3 +96,22 @@
 @media(max-width:1050px){.curiosity-page .curiosity-event-grid,.curiosity-page .curiosity-place-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.curiosity-hero-mark{display:none}}
 @media(max-width:720px){.curiosity-page .curiosity-hero{grid-template-columns:minmax(0,1fr);padding:26px 20px}.curiosity-page .curiosity-card-grid,.curiosity-page .curiosity-history-grid,.curiosity-page .curiosity-event-grid,.curiosity-page .curiosity-place-grid,.curiosity-sunday-section{grid-template-columns:minmax(0,1fr)}.curiosity-page .curiosity-hero-actions a{width:100%}.curiosity-page .curiosity-section{margin:1.65rem 0}.curiosity-page .curiosity-overline{font-size:15px}.curiosity-page .curiosity-week-pill{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.curiosity-page *, .curiosity-page *:before,.curiosity-page *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Minimum 19 CSS px (~14.25pt) for metadata and every actionable control. */
+.curiosity-page #main .curiosity-overline,
+.curiosity-page #main .curiosity-track,
+.curiosity-page #main .curiosity-cost,
+.curiosity-page #main .curiosity-event-date,
+.curiosity-page #main .curiosity-event-meta,
+.curiosity-page #main .curiosity-place-sub,
+.curiosity-page #main .curiosity-place-tags span,
+.curiosity-page #main .curiosity-note,
+.curiosity-page #main .curiosity-reflection-actions span,
+.curiosity-page #main .curiosity-choice-status {font-size:19px}
+.curiosity-page #main .curiosity-card-actions button,
+.curiosity-page #main .curiosity-card-actions a,
+.curiosity-page #main .curiosity-event-card a,
+.curiosity-page #main .curiosity-place-card a,
+.curiosity-page #main .curiosity-resource-links a,
+.curiosity-page #main .curiosity-history-card summary,
+.curiosity-page #main .curiosity-filter-row button {font-size:19px}
