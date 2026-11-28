@@ -10,11 +10,12 @@
   const identitySummary=by("challenge-identity-summary"),identityName=by("challenge-identity-name"),account=by("challenge-account-title")?.closest(".challenge-account");
   const doors=by("challenge-doors"),reviewRules=by("challenge-review-rules");
   if(!welcome||!rules||!identity||!account||!doors||!rulesBody||!rulesAck||!rulesContinue)return;
-  const WELCOME_DAY_KEY="bol-challenge-welcome-last-date-2026-v1";
   const WELCOME_SEEN_KEY="bol-challenge-welcome-seen-2026-v1";
   const RULES_KEY="bol-challenge-rules-read-2026-v1";
   const RULES_CUTOFF="2026-12-02 00:00"; // After Tuesday 1 December 2026, 23:59 Vienna time.
   let chosenVeil=null,passThrough=false,mustAcknowledge=false,reachedEnd=false,returnFocus=null;
+  // The challenge owns one fixed, high-contrast theme. Do not overwrite the visitor’s site-wide preference.
+  document.body.setAttribute("data-theme","midnight");
 
   function storageRead(key){try{return localStorage.getItem(key)||""}catch{return ""}}
   function storageWrite(key,val){try{localStorage.setItem(key,val)}catch{}}
@@ -44,7 +45,6 @@
   }
   function onWelcomeEnter(){
     storageWrite(WELCOME_SEEN_KEY,"yes");
-    storageWrite(WELCOME_DAY_KEY,viennaTime().day);
     closeDialog(welcome);
     if(rulesRequired())openRules(true);
     else scrollChallenge();
@@ -52,7 +52,7 @@
   welcomeEnter?.addEventListener("click",onWelcomeEnter);
   const seen=storageRead(WELCOME_SEEN_KEY)==="yes";
   const welcomeNote=by("challenge-welcome-remember");
-  if(seen&&welcomeNote)welcomeNote.textContent="✓ This browser remembers your previous visit and any saved consent.";
+  if(seen&&welcomeNote)welcomeNote.textContent="✓ Welcome appears on every visit; your identity and consent remain remembered.";
   function checkEnd(){
     if(!mustAcknowledge||reachedEnd)return;
     const end=rulesBody.scrollTop+rulesBody.clientHeight>=rulesBody.scrollHeight-28;
@@ -96,6 +96,26 @@
     return Boolean(ready&&!ready.hidden&&by("challenge-welcome-name")?.textContent?.trim());
   }
   function isAwaitingRecoveryCode(){const code=by("challenge-new-code");return Boolean(code&&!code.hidden)}
+  function refreshCurrentVeil(registered){
+    const today=viennaTime().day;
+    // The official calendar runs 1–24 December. Before launch, preview Day 1 as UP NEXT,
+    // but never claim the official question or scoring system is active.
+    const during=today>="2026-12-01"&&today<="2026-12-24";
+    const upcoming=today<"2026-12-01";
+    const target=during?Number(today.slice(-2)):(upcoming?1:0);
+    doors.querySelectorAll(".challenge-door").forEach(card=>{
+      const cardDay=Number(card.querySelector("span")?.textContent||"-1");
+      const active=Boolean(registered&&target>0&&cardDay===target);
+      card.classList.toggle("challenge-day-glow",active);
+      if(active){
+        card.dataset.veilMarker=during?"TODAY":"UP NEXT";
+        card.setAttribute("aria-description",during?"Today's numbered veil; availability depends on the secure challenge system.":"Day 1 begins on 1 December; practice is available on Day 0.");
+      }else{
+        card.removeAttribute("data-veil-marker");
+        card.removeAttribute("aria-description");
+      }
+    });
+  }
   function refreshIdentity(){
     const registered=isRegistered()&&!isAwaitingRecoveryCode();
     const line=by("challenge-welcome-name")?.textContent||"";
@@ -103,6 +123,7 @@
     identitySummary.hidden=!registered;
     if(registered){identityName.textContent=displayName;by("challenge-identity-device").textContent="Yes — this browser is recognised";}
     identityContinue.hidden=!registered;
+    refreshCurrentVeil(registered);
     if(registered){const target=chosenVeil?.querySelector("span")?.textContent||"";
       identityContinue.textContent=chosenVeil?"✓ Continue to Veil "+target+" →":"✓ Continue to the Challenge →";
     }
@@ -142,12 +163,12 @@
   // Links stay in the page, and the dock follows vertical scrolling.
   const nav=by("challenge-panel")&&document.querySelector(".challenge-floating-nav");
   nav?.querySelectorAll("a[href^='#']").forEach(a=>a.addEventListener("click",()=>nav.querySelectorAll("a").forEach(x=>x.classList.toggle("active",x===a))));
-  // Once per Vienna calendar day, not once per reload. Consent stays remembered across sessions.
-  const today=viennaTime().day;
-  if(storageRead(WELCOME_DAY_KEY)!==today){
-    showDialog(welcome,welcomeEnter);
-  }else if(rulesRequired()){
-    openRules(true);
-  }
+  // Always present the welcome for every page load and refresh. Only the consent is remembered.
+  // A returning visitor enters directly after the welcome without repeating previously approved rules.
+  by("challenge-nav-welcome")?.addEventListener("click",()=>showDialog(welcome,welcomeEnter));
+  showDialog(welcome,welcomeEnter);
+  window.addEventListener("pageshow",event=>{
+    if(event.persisted&&!welcome.open&&!rules.open&&!identity.open)showDialog(welcome,welcomeEnter);
+  });
   window.BOLChallengeExperience={openIdentity:()=>openIdentity(null),showWelcome:()=>showDialog(welcome,welcomeEnter)};
 })();
