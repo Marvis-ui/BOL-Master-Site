@@ -1,0 +1,68 @@
+/* BOL Contact redesign — approved Visit & Connect / Prayer Request layout.
+ * Uses existing entrance photograph and global BOL themes. */
+.contact-experience #main{max-width:1200px;margin:2.1rem auto 3.3rem}
+.contact-experience #main .banner-contact{
+  min-height:275px;padding:clamp(1.5rem,4vw,3.4rem);--banner-position:center 60%;
+  border:1.5px solid #cba870;border-radius:21px;
+  box-shadow:0 16px 34px #163c4540;display:flex;flex-direction:column;justify-content:center
+}
+.contact-experience .banner-contact .entrance-banner-kicker{font-size:clamp(.93rem,1.25vw,1.13rem)!important;letter-spacing:.07em!important}
+.contact-experience #main .banner-contact h1{font-size:clamp(2.4rem,4.2vw,4.2rem);max-width:22ch;line-height:1.1;letter-spacing:-.02em}
+.contact-experience #main .banner-contact p{font-size:clamp(1.05rem,1.45vw,1.25rem);line-height:1.65;max-width:59ch}
+.contact-experience .contact-grid{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:clamp(1.1rem,2.3vw,2rem);align-items:start;margin-top:1.6rem}
+.contact-experience .info-card{background:linear-gradient(145deg,#0b403d,#06352f 74%,#092e30);border:1px solid #c9aa75;color:#f9f3e4;border-radius:21px;padding:clamp(1.25rem,2.5vw,2rem);box-shadow:0 14px 27px #0d323b36}
+.contact-experience .contact-left-head{display:flex;align-items:center;gap:16px;margin-bottom:1.3rem}
+.contact-experience .contact-left-head svg{width:43px;height:43px;color:#efd59c;flex:none}
+.contact-experience .contact-left-head h2{color:#fff5e5;font:700 clamp(2rem,2.6vw,2.7rem)/1.12 Georgia,serif;margin:0 0 .25rem}
+.contact-experience .contact-left-head p{color:#e3e7d5;font-size:1rem;line-height:1.45;margin:0;font-weight:700;letter-spacing:.035em}
+.contact-experience .contact-accordion{display:grid;gap:.65rem}
+.contact-experience .contact-disclosure{background:transparent;border:1.5px solid #c2d6c3;border-radius:12px;overflow:hidden}
+.contact-experience .contact-disclosure[open]{background:#f9f1df;color:#1a3a3d;border-color:#e7c88b;box-shadow:0 4px 12px #03272555}
+.contact-experience .contact-disclosure summary{cursor:pointer;display:flex;align-items:center;gap:14px;padding:.75rem 1rem;color:#f6f5e7;font:700 clamp(1.05rem,1.45vw,1.25rem)/1.4 Georgia,serif;list-style:none;min-height:55px}
+.contact-experience .contact-disclosure summary::-webkit-details-marker{display:none}
+.contact-experience .contact-disclosure[open]>summary{background:#f5e8d0;color:#173a3a}
+.contact-experience .contact-disclosure summary:hover,.contact-experience .contact-disclosure summary:focus-visible{background:#1c6359}
+.contact-experience .contact-disclosure[open] summary:hover,.contact-experience .contact-disclosure[open] summary:focus-visible{background:#efdbbb;color:#12393a}
+.contact-experience .contact-disclosure .contact-line-icon{display:inline-grid;place-items:center;width:24px;flex:none;color:#efd18c}
+.contact-experience .contact-disclosure[open] .contact-line-icon{color:#6f692f}
+.contact-experience .contact-disclosure .contact-chevron{margin-left:auto;font:800 1.4rem system-ui;transition:transform .2s}
+.contact-experience .contact-disclosure[open] .contact-chevron{transform:rotate(180deg)}
+.contact-experience .contact-disclosure-content{padding:1rem 1.25rem 1.3rem;color:#243e41;font-size:clamp(1.01rem,1.3vw,1.14rem);line-height:1.6}
+.contact-experience .contact-disclosure-content p{margin:0 0 .8rem;color:#243e41}
+.contact-experience .contact-disclosure-content p:last-child{margin-bottom:0}
+.contact-experience .contact-disclosure-content a{color:#075c56;text-underline-offset:3px;font-weight:750;overflow-wrap:anywhere}
+.contact-experience .contact-disclosure-content .contact-highlight-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:.8rem 0 0;padding-top:.8rem;border-top:1px solid #dcc8a8}
+.contact-experience .contact-highlight-row span{font-size:.98rem;line-height:1.4}
+.contact-experience .contact-highlight-row strong{display:block;color:#173a3d;font-size:1.03rem}
+.contact-experience .contact-accordion .visit-map-frame{margin-top:.7rem;min-height:260px}
+.contact-experience .contact-accordion .visit-map-frame iframe{min-height:260px}
+.contact-experience .contact-accordion .map-directions-link{margin:.7rem 0;color:#fff!important}
+.contact-experience .form-card{border:1px solid #e4d7bd;background:#fffdf9;border-radius:21px;padding:clamp(1.4rem,2.6vw,2.3rem);box-shadow:0 14px 28px #0d333222;color:#18383c}
+.contact-experience .form-card h2{color:#17343a!important;font:700 clamp(2rem,2.6vw,2.65rem)/1.13 Georgia,serif!important;margin:0 0 .7rem!important}
+.contact-experience .form-card h2:after{content:"";display:block;width:62px;border-top:3px solid #cb993e;margin-top:12px}
+.contact-experience .form-card .form-intro{color:#435659;font-size:clamp(1.03rem,1.25vw,1.1rem);line-height:1.6;margin:0 0 1.25rem}
+.contact-experience .contact-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:0 0 1.3rem}
+.contact-experience .contact-topic{display:flex;flex-direction:column;align-items:start;text-align:left;gap:.4rem;cursor:pointer;min-height:138px;padding:1rem .75rem;border-radius:12px;border:1.5px solid #d6c9af;background:#f8f3e9;color:#1d3940}
+.contact-experience .contact-topic:hover,.contact-experience .contact-topic:focus-visible{border-color:#1b6957}
+.contact-experience .contact-topic[aria-pressed="true"]{border:2px solid #0b5c50;background:#eaf3e9;box-shadow:0 0 0 2px #95c0ac35}
+.contact-experience .contact-topic svg{width:28px;height:28px;color:#8b7940}
+.contact-experience .contact-topic strong{font:700 clamp(1.06rem,1.1vw,1.2rem)/1.24 Georgia,serif}
+.contact-experience .contact-topic small{font:500 .9rem/1.4 system-ui;color:#4c595b}
+.contact-experience .contact-form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.contact-experience .form-group{margin-bottom:1rem}
+.contact-experience .form-group label{display:block;color:#1c3a3d;font-size:1.04rem;font-weight:750;margin-bottom:.35rem}
+.contact-experience .form-group input,.contact-experience .form-group select,.contact-experience .form-group textarea{width:100%;min-height:46px;padding:11px 13px;border-radius:9px;border:1.5px solid #c5bfae;background:#fffdfa;color:#18383c;font-size:1.02rem;line-height:1.4}
+.contact-experience .form-group select{background:#e5efe6}
+.contact-experience .form-group textarea{min-height:130px;resize:vertical}
+.contact-experience .form-group input:focus,.contact-experience .form-group select:focus,.contact-experience .form-group textarea:focus{outline:3px solid #b2cfc1;outline-offset:1px}
+.contact-experience .contact-form-actions{display:grid;grid-template-columns:minmax(175px,1fr) 1.05fr;align-items:center;gap:1rem}
+.contact-experience .contact-form-actions .submit-btn{padding:14px 15px;min-height:53px;border-radius:10px;background:#0a4c43;color:#fffaf0;font-size:1.08rem;font-weight:850}
+.contact-experience .contact-form-actions .submit-btn:hover{background:#176857}
+.contact-experience .contact-email-disclaimer{font-size:.89rem;line-height:1.45;color:#576164;border-left:1px solid #cbbfaa;padding-left:1rem;margin:0}
+.contact-experience #contact-success{margin-top:1rem;color:#153d3b;font-size:1rem;line-height:1.5}
+.contact-experience .contact-request-help{font-size:.9rem;color:#526267;margin:.8rem 0 0}
+.contact-experience .contact-request-help a{color:#0a5b53;font-weight:750}
+.contact-experience .visit-map-section{display:none} /* Map moved into the left accordion */
+@media(max-width:900px){.contact-experience .contact-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.contact-experience .contact-form-row{grid-template-columns:minmax(0,1fr)}.contact-experience .contact-topics{grid-template-columns:1fr}.contact-experience .contact-topic{min-height:90px}.contact-experience .contact-form-actions{grid-template-columns:1fr}.contact-experience .contact-email-disclaimer{border:0;border-top:1px solid #cbbfaa;padding:1rem 0 0}.contact-experience .contact-highlight-row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.contact-experience .contact-disclosure .contact-chevron{transition:none}}
