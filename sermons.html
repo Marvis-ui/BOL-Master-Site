@@ -417,7 +417,10 @@
         function safePdfUrl(raw) {
             try {
                 const u = new URL(String(raw || ""));
-                if(u.protocol !== "https:" || !["drive.google.com","docs.google.com"].includes(u.hostname)) return "";
+                if(u.protocol !== "https:") return "";
+                const isDrive = ["drive.google.com","docs.google.com"].includes(u.hostname);
+                const isLocalSermon = u.origin === "https://bolchristianfellowship.eu" && /^\/sermon-pdfs\/[a-z0-9-]+\.pdf$/.test(u.pathname);
+                if(!isDrive && !isLocalSermon) return "";
                 return u.href;
             } catch { return ""; }
         }
