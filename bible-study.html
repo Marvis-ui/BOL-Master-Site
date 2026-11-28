@@ -7,9 +7,23 @@
     <title>Bible Study 2026–2027 | Beacon of Light Vienna</title>
     <link rel="icon" href="images/bol-logo.jpg" type="image/jpeg">
     <link rel="stylesheet" href="bolwebstyle.css">
-    <script src="bolsite.js" defer></script><script src="bible-study-data.js" defer></script>
+    <script src="bolsite.js" defer></script><script src="bible-study-questions.js" defer></script><script src="bible-study-data.js" defer></script>
     <link rel="stylesheet" href="page-banners.css">
-</head>
+<style>
+/* Comfortable Bible Study reading size for older participants: >14pt (at standard 96 dpi). */
+.study-book-page,.study-book-page p,.study-book-page h3,.study-book-page li,.study-book-page button,.study-book-page .study-scripture{font-size:clamp(20px,1.5vw,23px)!important;line-height:1.65!important}
+.study-book-page h2{font-size:clamp(26px,2.6vw,36px)!important;line-height:1.25!important}
+.study-date-card{font-size:20px!important;line-height:1.45!important;min-height:64px;padding:.85rem!important}
+.planner-control,.study-search-area input,.study-search-area label{font-size:20px!important;min-height:48px}
+.study-discussion{margin-top:1.4rem;border-top:2px solid #d9b977;padding-top:1.4rem}
+.study-discussion h3{font-size:clamp(24px,2.2vw,31px)!important;color:var(--ink)}
+.study-discussion ol{padding-left:1.5rem;display:grid;gap:1.5rem}
+.study-discussion li{color:var(--ink)}
+.study-hint-button{display:inline-block;margin:.55rem 0;border:1px solid #ad8b4d;border-radius:100px;background:var(--surface-raised);color:var(--green);font:750 20px system-ui;min-height:48px;padding:.65rem 1.1rem;cursor:pointer}
+.study-hint-text{display:block;margin:.45rem 0 0;padding:1rem 1.15rem;border-left:4px solid #b58d45;background:var(--green-soft);color:var(--ink);font-size:20px;line-height:1.65}
+.study-approval-note{font-size:20px;line-height:1.7;color:var(--muted)}
+@media(max-width:750px){.study-date-grid{grid-template-columns:1fr 1fr}}
+</style></head>
 <body data-theme="midnight">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">

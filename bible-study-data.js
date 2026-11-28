@@ -130,6 +130,22 @@ window.BOL_STUDY_AGENDA = `
     if(!list.length){root.append(make("p","","No studies match your search."));return;}
     const book=make("div","study-book planner-cover"),left=make("section","study-book-page"),right=make("section","study-book-page"),spine=make("div","study-book-binding");spine.setAttribute("aria-hidden","true");for(let i=0;i<5;i++)spine.append(make("i"));
     const e=list.find(x=>x.date===selected);left.append(make("p","eyebrow","Selected reading"),make("h2","",e.theme||"Revision"),make("p","",fmt.format(new Date(e.date+"T12:00:00Z"))),make("h3","","Scripture"),make("p","study-scripture",e.scriptures),make("h3","","Remark"),make("p","",e.remark||"—"));
+    const discussion=make("section","study-discussion");discussion.append(make("h3","","Theological Questions"));
+    const approved=(window.BOL_STUDY_APPROVED_QUESTIONS||{})[e.date];
+    if(approved&&approved.length){
+      const questions=make("ol","");
+      approved.slice(0,2).forEach(item=>{
+        const li=make("li",""),qtext=make("p","",item.question),hint=make("button","study-hint-button","Show a study hint");
+        hint.type="button";hint.setAttribute("aria-expanded","false");
+        const body=make("div","study-hint-text",item.hint);body.hidden=true;
+        hint.onclick=()=>{body.hidden=!body.hidden;hint.textContent=body.hidden?"Show a study hint":"Hide study hint";hint.setAttribute("aria-expanded",String(!body.hidden))};
+        li.append(qtext,hint,body);questions.append(li);
+      });
+      discussion.append(questions);
+    }else{
+      discussion.append(make("p","study-approval-note","Discussion questions for this reading are being prepared and require pastoral approval before publication."));
+    }
+    left.append(discussion);
     right.append(make("h2","","Quarter "+(page%4+1)+" · "+(2026+Math.floor(page/4))));
     for(let m=(page%4)*3;m<(page%4)*3+3;m++){const group=make("div","study-month");group.append(make("h3","",monthNames[m]));const cards=make("div","study-date-grid");list.filter(e=>Number(e.date.slice(5,7))===m+1).forEach(e=>{const b=make("button","study-date-card tone-"+(m%3),fmt.format(new Date(e.date+"T12:00:00Z")));b.type="button";b.setAttribute("aria-pressed",String(e.date===selected));b.onclick=()=>{selected=e.date;render();root.querySelector('[aria-pressed="true"]')?.focus();};cards.append(b);});group.append(cards);right.append(group);}
     book.append(left,spine,right);root.append(book);
