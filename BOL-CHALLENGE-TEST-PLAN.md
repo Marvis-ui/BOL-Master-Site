@@ -31,5 +31,4 @@
 - Resolve submission-window discrepancy. The website labels **72 hours** as a *proposal*; a draft WhatsApp reminder said *up to seven days*. Neither is an active backend rule. Avoid broadcasting an unapproved duration.
 - Approve launch after tests; do not automatically activate an incomplete competition just because a calendar date begins.
 
-## Private practice reference for organiser only
-The Day 0 practice source is 2 Kings 6:1–7. Organiser answer is **B** (Elisha cut a stick, threw it in, and the iron floated). This fact is already apparent from the passage. This file is public, so **do not extend it with official Day 1–24 answer keys**.
+**Confidentiality:** Keep all correct answers, including Day 0, out of public files until the agreed reveal. Share any editorial keys only in a private document.
