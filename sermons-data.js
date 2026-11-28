@@ -213,5 +213,29 @@ window.BOL_SERMONS = [
     "pdfUrl": "https://bolchristianfellowship.eu/sermon-pdfs/2026-09-06-you-have-everything-you-need.pdf",
     "body": "",
     "pdfPublic": true
+  },
+  {
+    "id": "cecilia-2026-11-08",
+    "title": "Your Miracle Is Still Coming",
+    "speaker": "Pastor Cecilia Fayefunmi",
+    "date": "2026-11-08",
+    "category": "Sermon",
+    "scripture": "Ecclesiastes 7:8",
+    "summary": "",
+    "pdfUrl": "https://bolchristianfellowship.eu/sermon-pdfs/2026-11-08-your-miracle-is-still-coming.pdf",
+    "body": "",
+    "pdfPublic": true
+  },
+  {
+    "id": "cecilia-2026-11-28",
+    "title": "The Audacity of Hope in Waiting",
+    "speaker": "Pastor Cecilia Fayefunmi",
+    "date": "2026-11-28",
+    "category": "Sermon",
+    "scripture": "Psalm 130:5–6",
+    "summary": "",
+    "pdfUrl": "https://bolchristianfellowship.eu/sermon-pdfs/2026-11-28-the-audacity-of-hope-in-waiting.pdf",
+    "body": "",
+    "pdfPublic": true
   }
 ];
