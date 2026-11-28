@@ -19,8 +19,10 @@
 .study-discussion h3{font-size:clamp(24px,2.2vw,31px)!important;color:var(--ink)}
 .study-discussion ol{padding-left:1.5rem;display:grid;gap:1.5rem}
 .study-discussion li{color:var(--ink)}
-.study-hint-button{display:inline-block;margin:.55rem 0;border:1px solid #ad8b4d;border-radius:100px;background:var(--surface-raised);color:var(--green);font:750 20px system-ui;min-height:48px;padding:.65rem 1.1rem;cursor:pointer}
-.study-hint-text{display:block;margin:.45rem 0 0;padding:1rem 1.15rem;border-left:4px solid #b58d45;background:var(--green-soft);color:var(--ink);font-size:20px;line-height:1.65}
+.study-hint-button{display:inline-flex;align-items:center;gap:.5rem;margin:.55rem 0;border:2px solid #b45309;border-radius:100px;background:#fef08a;color:#78350f;font:800 20px system-ui;min-height:50px;padding:.65rem 1.2rem;cursor:pointer;box-shadow:0 3px 0 #b4530940;transition:background .15s ease,box-shadow .15s ease}
+.study-hint-button:hover,.study-hint-button:focus-visible{background:#fde68a;box-shadow:0 0 0 3px #f59e0b40;outline-offset:3px}
+.study-hint-text{display:block;margin:.45rem 0 0;padding:1rem 1.15rem;border-left:5px solid #d97706;background:#fffbeb;color:#422006;font-size:20px;line-height:1.65}
+.study-hint-text::before{content:"💡 Hint";display:block;font-weight:850;font-size:21px;color:#9a3412;margin-bottom:.35rem}
 /* Author CSS must not override the [hidden] attribute; hints reveal only on click. */
 .study-hint-text[hidden]{display:none!important}
 #main .page-hero p,#main .curriculum-bottom p,#main .curriculum-bottom a{font-size:20px!important;line-height:1.65!important}
