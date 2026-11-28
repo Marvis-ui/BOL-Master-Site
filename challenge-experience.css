@@ -50,7 +50,7 @@ body.challenge-experience{background:radial-gradient(circle at 92% 26%,#16475b 0
 .challenge-floating-nav .active span{color:#122e38}
 
 /* Animated parchment scroll windows. */
-.challenge-scroll-dialog{inset:0;position:fixed;width:min(840px,calc(100vw - 65px));max-width:none;max-height:calc(95dvh - 20px);padding:0;overflow:visible;border:0;background:transparent;color:#18313b;box-shadow:none}
+.challenge-scroll-dialog{inset:0;position:fixed;width:min(840px,calc(100vw - 65px));max-width:none;height:auto;max-height:calc(95dvh - 20px);padding:0;overflow:visible;border:0;background:transparent;color:#18313b;box-shadow:none}
 .challenge-scroll-dialog::backdrop{background:#061221c9;backdrop-filter:blur(6px)}
 .challenge-scroll-dialog[open] .challenge-scroll-sheet{animation:xc-unfurl .84s cubic-bezier(.14,.82,.22,1) both}
 .challenge-scroll-dialog[open] .challenge-scroll-inner{animation:xc-ink .55s .38s backwards}
