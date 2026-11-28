@@ -6,6 +6,18 @@ const by=id=>document.getElementById(id);
 const signup=by("challenge-signup"),recover=by("challenge-recover"),newCode=by("challenge-new-code"),welcome=by("challenge-welcome"),loading=by("challenge-account-loading"),error=by("challenge-account-error");
 const practice=by("challenge-day-zero"),door=by("challenge-practice-door"),doors=by("challenge-doors"),form=by("day-zero-form"),confirmBox=by("day-zero-confirm"),summary=by("day-zero-confirm-summary"),feedback=by("day-zero-feedback");
 if(!signup||!practice||!form)return;
+/* Never solicit participant access codes over an insecure custom domain. */
+if(location.protocol!=="https:"&&!["localhost","127.0.0.1"].includes(location.hostname)){
+ const warning=document.getElementById("challenge-account-loading");
+ warning.textContent="Secure registration is temporarily unavailable on this address because HTTPS is not active. Do not enter your name or recovery code here. Use the secure BOL preview website until the new domain is verified.";
+ warning.setAttribute("role","alert");
+ const link=document.createElement("a");link.href="https://bol-master-site.vercel.app/bible-challenge.html";link.textContent="Open the secure Bible Challenge →";link.className="challenge-secure-link";warning.append(document.createElement("br"),link);
+ [signup,recover,newCode,welcome].forEach(el=>el.hidden=true);
+ const practiceDoor=document.getElementById("challenge-practice-door");
+ if(practiceDoor){practiceDoor.disabled=true;practiceDoor.setAttribute("aria-label","Day 0 practice unavailable without HTTPS");}
+ return;
+}
+
 let accessToken="",participant=null,submitted=new Set(),pendingCode="",pendingName="",busy=false;
 const panels=[signup,recover,newCode,welcome];
 function panel(target){panels.forEach(el=>el.hidden=el!==target);loading.hidden=true}
