@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="paper" x1="0" x2="1"><stop stop-color="#cc9760"/><stop offset=".06" stop-color="#f4d6a0"/><stop offset=".18" stop-color="#fdf0d0"/><stop offset=".5" stop-color="#fff1cd"/><stop offset=".82" stop-color="#f3d4a0"/><stop offset=".94" stop-color="#ebc38b"/><stop offset="1" stop-color="#ba8453"/></linearGradient>
+ <radialGradient id="middle"><stop stop-color="#fff8e8" stop-opacity=".72"/><stop offset="1" stop-color="#b9874c" stop-opacity="0"/></radialGradient>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" seed="11" stitchTiles="stitch" result="noise"/><feColorMatrix in="noise" type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".13"/></feComponentTransfer></filter>
+ <clipPath id="torn"><path d="M0 23l25 1 15-12 12 14 36-5 18 14 39-15 15 3 11-11 15 16 29-8 23 11 31-12 21 8 39-13 15 15 28-6 34 8 39-15 21 15 38-4 28 8 35-13 29 14 29-11 43 12 33-17 28 11 28-4 27 13 36-10 19 11 46-14 30 15 31-8 28 11 34-15 26 16 32-12 23 7 28-12 36 15 30-6 21 12 38-17 26 12 22-5 28 19 20-12 19 9 0 835-20 5-21-16-32 12-28-12-20 11-36-7-29 15-30-11-27 6-28-11-30 19-34-14-25 7-39-14-29 12-35-12-34 16-29-10-25 8-40-11-23 12-45-15-27 10-28-7-34 13-31-13-29 10-30-14-27 15-32-9-35 13-29-7-38 8-18-15-36 14-25-7-26 10-24-13-26 13-27-14-30 15-34-12-26 10-19-13-32 10-25-12-30 12-17-9z"/></clipPath>
+</defs>
+<g clip-path="url(#torn)">
+<rect width="1200" height="900" fill="url(#paper)"/>
+<rect width="1200" height="900" fill="url(#middle)"/>
+<rect width="1200" height="900" filter="url(#grain)" opacity=".72"/>
+<path d="M0 100Q600 55 1200 100M0 807Q600 834 1200 806" stroke="#b77e40" stroke-width="3" fill="none" opacity=".18"/>
+<rect x="13" y="39" width="1174" height="825" rx="28" stroke="#b78948" stroke-width="3" fill="none" opacity=".17"/>
+</g>
+</svg>
