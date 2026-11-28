@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="BOL Curiosity & Fellowship — choose a weekly discovery, enjoy Vienna outings, learn a skill and share your story on Sunday.">
+<meta name="theme-color" content="#123a3f">
+<title>Curiosity & Fellowship | Beacon of Light Vienna</title>
+<link rel="icon" href="images/bol-logo.jpg" type="image/jpeg">
+<link rel="stylesheet" href="bolwebstyle.css">
+<link rel="stylesheet" href="senior-activities.css?v=20261128">
+<script src="bolsite.js" defer></script>
+<script src="senior-activities-data.js?v=20261128" defer></script>
+<script src="senior-activities.js?v=20261128" defer></script>
+</head>
+<body data-theme="midnight" class="curiosity-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="logo" href="index.html" aria-label="Beacon of Light home"><img src="images/bol-logo.jpg" alt=""><span class="logo-name">BEACON OF LIGHT<span>CHRISTIAN FELLOWSHIP CENTER · VIENNA</span></span></a>
+<nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="calendar.html">Activities</a><a href="contact.html">Contact</a></nav>
+<div class="theme-switch" role="group" aria-label="Choose a color theme"><span class="theme-switch-label">Theme</span><button class="theme-btn" data-theme-choice="midnight" aria-pressed="true" type="button">Midnight &amp; Gold</button><button class="theme-btn" data-theme-choice="olive" aria-pressed="false" type="button">Olive &amp; Clay</button></div>
+</header>
+<main id="main" class="container curiosity-container">
+<section class="curiosity-hero" aria-labelledby="curiosity-heading">
+ <div class="curiosity-hero-copy">
+   <p class="curiosity-overline">BEACON OF LIGHT · COMMUNITY DISCOVERY</p>
+   <h1 id="curiosity-heading">Curiosity <em>&amp;</em> Fellowship</h1>
+   <p class="curiosity-lead">Discover something new. Enjoy the experience. Share your story.</p>
+   <p>For our experienced and curious community members: Vienna outings, meaningful learning, creative projects, culture, wellbeing and new friendships — all at your own pace.</p>
+   <div class="curiosity-hero-actions"><a href="#this-week" class="curiosity-primary">Choose this week's activity</a><a href="#live-events" class="curiosity-secondary">Explore Vienna</a></div>
+ </div>
+ <div class="curiosity-hero-mark" aria-hidden="true"><div class="curiosity-orbit"><span>DISCOVER</span><b>✦</b><span>SHARE</span></div><div class="curiosity-mark-caption">ONE WEEK<br>ONE NEW<br>DISCOVERY</div></div>
+</section>
+<div class="curiosity-toolbar" role="group" aria-label="Reading and page controls"><span id="current-week-label" aria-live="polite">Current Vienna week</span><button type="button" id="text-toggle" aria-pressed="false">A+ Larger text</button><a href="#sunday-share">Sunday sharing</a></div>
+<section class="curiosity-section" id="this-week" aria-labelledby="this-week-heading">
+ <div class="curiosity-section-head"><div><p class="curiosity-overline">01 · YOUR WEEKLY CHOICE</p><h2 id="this-week-heading">Your curiosity for this week</h2><p>Choose any one of four ideas, or explore more than one. Every activity has a simple Sunday sharing question.</p></div><span class="curiosity-week-pill" id="this-week-dates">Loading dates…</span></div>
+ <div id="week-cards" class="curiosity-card-grid" aria-live="polite"></div>
+ <div class="curiosity-choice-status" role="status" id="choice-status">Your choice is saved privately in this browser. Nothing is submitted publicly.</div>
+ <div class="curiosity-reflection">
+  <div><h3>Your Sunday notes</h3><p>Write a few sentences or speak them into your phone. Your notes stay on this device unless you choose to share them.</p></div>
+  <label for="weekly-notes">What did you discover, enjoy, or question?</label>
+  <textarea id="weekly-notes" rows="4" placeholder="This week I discovered…"></textarea>
+  <div class="curiosity-reflection-actions"><button type="button" id="copy-notes">Copy my Sunday notes</button><span id="notes-feedback" role="status" aria-live="polite">Saved on this device only.</span></div>
+ </div>
+</section>
+<section class="curiosity-section" id="live-events" aria-labelledby="events-heading">
+ <div class="curiosity-section-head"><div><p class="curiosity-overline">02 · VIENNA HAPPENINGS</p><h2 id="events-heading">Upcoming outings &amp; events</h2><p>Events independently checked on 28 November 2026. Dated items disappear once they finish; confirm bookings, accessibility and current prices with the organiser.</p></div></div>
+ <div id="current-events-list" class="curiosity-event-grid"></div>
+ <h3 class="curiosity-mini-title">Always useful: official live event calendars</h3>
+ <div class="curiosity-resource-links">
+  <a href="https://www.wien.gv.at/veranstaltungen/" target="_blank" rel="noopener noreferrer">City of Vienna events ↗</a>
+  <a href="https://www.wienmuseum.at/kalender" target="_blank" rel="noopener noreferrer">Wien Museum programme ↗</a>
+  <a href="https://www.vhs.at/" target="_blank" rel="noopener noreferrer">Vienna adult education (VHS) ↗</a>
+  <a href="https://buechereien.wien.gv.at/" target="_blank" rel="noopener noreferrer">Vienna Libraries events ↗</a>
+  <a href="https://www.wien.info/en/now-on/events" target="_blank" rel="noopener noreferrer">Vienna tourist board ↗</a>
+ </div>
+ <p class="curiosity-note" id="events-updated">This page displays dated verified examples, not an automatic ticket-availability feed.</p>
+</section>
+<section class="curiosity-section" id="places" aria-labelledby="places-heading">
+ <div class="curiosity-section-head"><div><p class="curiosity-overline">03 · GO OUT &amp; DISCOVER</p><h2 id="places-heading">Places, courses &amp; experiences</h2><p>Affordable ideas with different levels of activity — from step-free museums and lectures to waterside relaxation and out-of-town discoveries.</p></div></div>
+ <div class="curiosity-filter-row" role="group" aria-label="Filter experiences">
+  <button type="button" class="active" data-places-filter="all" aria-pressed="true">All ideas</button>
+  <button type="button" data-places-filter="free" aria-pressed="false">Free &amp; low cost</button>
+  <button type="button" data-places-filter="seated" aria-pressed="false">Relaxed / seated</button>
+  <button type="button" data-places-filter="courses" aria-pressed="false">Courses &amp; hobbies</button>
+  <button type="button" data-places-filter="daytrip" aria-pressed="false">Beyond Vienna</button>
+ </div>
+ <div id="places-list" class="curiosity-place-grid"></div>
+</section>
+<section class="curiosity-section" id="four-weeks" aria-labelledby="four-weeks-heading">
+ <div class="curiosity-section-head"><div><p class="curiosity-overline">04 · CATCH UP ANYTIME</p><h2 id="four-weeks-heading">The previous four weeks</h2><p>Missed a Sunday? You can still try an earlier activity and share it another time.</p></div></div>
+ <div id="previous-weeks" class="curiosity-history-grid"></div>
+</section>
+<section class="curiosity-section" id="archive" aria-labelledby="archive-heading">
+ <div class="curiosity-section-head"><div><p class="curiosity-overline">05 · YOUR DISCOVERY LIBRARY</p><h2 id="archive-heading">Past weekly activities</h2><p>As weeks pass, tasks older than four weeks move here automatically. You can revisit any topic.</p></div></div>
+ <label class="curiosity-search-label" for="archive-search">Search past activities</label>
+ <input id="archive-search" type="search" placeholder="Search a week or topic…">
+ <div id="archive-list" class="curiosity-history-grid"></div>
+</section>
+<section class="curiosity-sunday-section" id="sunday-share" aria-labelledby="share-heading">
+ <div><p class="curiosity-overline">SUNDAY FELLOWSHIP · OPTIONAL</p><h2 id="share-heading">The three-minute discovery spotlight</h2><p>One or two volunteers can share after service or during fellowship. Tell us: What did you explore? What surprised you? What question are you still thinking about?</p><p>Speaking is optional. You can bring a picture, share with a buddy, or simply enjoy listening. Nothing is published on the church website without express permission.</p></div>
+ <div class="curiosity-sunday-flow" aria-label="Sunday sharing format"><span><strong>1</strong> Choose</span><span><strong>2</strong> Discover</span><span><strong>3</strong> Share if you wish</span></div>
+</section>
+</main>
+<footer>© <span class="current-year">2026</span> Beacon of Light Christian Fellowship Center Vienna · <a href="contact.html">Contact the team</a></footer>
+</body>
+</html>
