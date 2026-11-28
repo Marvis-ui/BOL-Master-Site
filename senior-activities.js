@@ -7,6 +7,7 @@ const $=id=>document.getElementById(id);
 if(!data || !$("week-cards"))return;
 const MS_DAY=86400000, MS_WEEK=7*MS_DAY;
 const VENUE_WEEK=data.venues, AI=data.ai, RESEARCH=data.research, CREATIVE=data.creative;
+const friendlyTracks={"Out & About":"Have you tried a new place?","AI & Technology":"Have you tried AI?","Research & Ideas":"Did you know that…?","Create & Enjoy":"Something creative"};
 const launch=Date.parse(data.launch+"T00:00:00Z");
 function viennaDate(){
  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Vienna",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
@@ -53,7 +54,7 @@ function renderWeek(){
  let selected=Number(load("bol-curiosity-choice:"+weekKey));if(!load("bol-curiosity-choice:"+weekKey))selected=-1;
  for(let k=0;k<list.length;k++){
   const item=list[k],card=h("article","curiosity-week-card");if(k===selected)card.classList.add("is-selected");
-  const top=h("div","curiosity-card-top");top.append(h("span","curiosity-track",item.type),h("span","curiosity-cost",item.budget));
+  const top=h("div","curiosity-card-top");top.append(h("span","curiosity-track",friendlyTracks[item.type]||item.type),h("span","curiosity-cost",item.budget));
   const title=h("h3","",item.title),desc=h("p","",item.description);
   const prompt=h("p","curiosity-prompt");prompt.append(h("strong","",item.type==="Out & About"?"Sunday reflection: ":"Your task: "),document.createTextNode(item.task));
   card.append(top,title,desc,prompt);
@@ -110,7 +111,7 @@ function record(i){
  card.append(h("h3","",readable(date,false)+" – "+readable(sunday)),h("p","", "Four activities offered during this week:"));
  const detail=h("details"),sum=h("summary","","View the week's ideas");detail.append(sum);
  const ul=h("ul");
- weekChoices(i).forEach(x=>ul.append(h("li","",x.type+": "+x.title)));
+ weekChoices(i).forEach(x=>ul.append(h("li","",(friendlyTracks[x.type]||x.type)+": "+x.title)));
  detail.append(ul);card.append(detail);return card;
 }
 function renderHistory(){
@@ -146,5 +147,37 @@ const big=$("text-toggle");if(load("bol-curiosity-large-text")==="yes"){document
 big.addEventListener("click",()=>{
  const on=document.body.classList.toggle("is-large-type");big.setAttribute("aria-pressed",String(on));big.textContent=on?"A− Standard text":"A+ Larger text";save("bol-curiosity-large-text",on?"yes":"no");
 });
+
+function renderQuote(){
+ const list=Array.isArray(data.quotes)?data.quotes:[];
+ if(!list.length)return;
+ const quote=$("club-quote-text");
+ if(quote)quote.textContent="“"+list[weekIndex%list.length]+"”";
+ const note=$("club-quote-note");
+ if(note)note.textContent="BOL weekly reflection · "+readable(activeWeekStart,false)+" – "+readable(SUNDAY);
+}
+function prepareQuicklinks(){
+ const menu=$("club-quicklinks"),toggle=$("club-quicklinks-toggle");
+ if(!menu||!toggle)return;
+ const links=[...menu.querySelectorAll('a[href^="#"]')];
+ const close=()=>{menu.classList.remove("is-open");toggle.setAttribute("aria-expanded","false")};
+ const open=()=>{menu.classList.add("is-open");toggle.setAttribute("aria-expanded","true")};
+ toggle.addEventListener("click",()=>{menu.classList.contains("is-open")?close():open()});
+ function reveal(id,smooth){
+   const target=$(id);
+   if(!target)return;
+   if(target.tagName.toLowerCase()==="details")target.open=true;
+   links.forEach(a=>{const selected=a.hash==="#"+id;a.classList.toggle("active",selected);if(selected)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")});
+   close();
+   requestAnimationFrame(()=>target.scrollIntoView({behavior:smooth&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches?"smooth":"auto",block:"start"}));
+ }
+ links.forEach(a=>a.addEventListener("click",event=>{event.preventDefault();const id=a.hash.slice(1);history.replaceState(null,"","#"+id);reveal(id,true)}));
+ window.addEventListener("hashchange",()=>{const id=decodeURIComponent(location.hash.slice(1));if(id)reveal(id,false)});
+ document.addEventListener("click",event=>{if(!menu.contains(event.target))close()});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&menu.classList.contains("is-open")){close();toggle.focus()}});
+ if(location.hash.length>1)reveal(decodeURIComponent(location.hash.slice(1)),false);
+}
+
 renderWeek();renderEvents();renderPlaces("all");renderHistory();
+renderQuote();prepareQuicklinks();
 })();
