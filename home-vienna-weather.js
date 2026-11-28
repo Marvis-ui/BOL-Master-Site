@@ -1,13 +1,23 @@
 /* BOL website-wide: Vienna-weather-controlled visual snow and frost.
  * Open-Meteo current conditions, central Vienna (48.2082 N, 16.3738 E).
  * No geolocation, API key, tracking, configurator or third-party snow script.
- * Fail closed: if current data is unavailable, keep each page in its normal theme.
+ * If current weather data is unavailable, never simulate snowfall.
+ * The subtle seasonal border remains visible in Vienna's winter months.
  */
 (() => {
   "use strict";
   if (window.__BOL_VIENNA_WEATHER_ACTIVE) return;
   window.__BOL_VIENNA_WEATHER_ACTIVE = true;
   const stage = document.querySelector(".bol-welcome-stage, .page-header.photo-banner, .challenge-intro, .curiosity-hero, .page-header, .hero, .site-header") || document.querySelector("main");
+  // A gentle winter motif stays visible on every BOL page from November through
+  // February, even when Vienna is above freezing or the weather feed is offline.
+  // Actual animated snowfall and stronger frost still depend on live weather.
+  const winterMonths = new Set([11, 12, 1, 2]);
+  function updateSeason(){
+    const month = Number(new Intl.DateTimeFormat("en-US", {timeZone:"Europe/Vienna",month:"numeric"}).format(new Date()));
+    document.body.setAttribute("data-bol-season", winterMonths.has(month) ? "winter" : "regular");
+  }
+  updateSeason();
   const WEATHER_URL = "https://api.open-meteo.com/v1/forecast?latitude=48.2082&longitude=16.3738&current=temperature_2m%2Cweather_code%2Csnowfall&timezone=Europe%2FVienna&forecast_days=1";
   const REFRESH_MS = 15 * 60 * 1000;
   const STALE_MS = 30 * 60 * 1000;
@@ -82,6 +92,7 @@
       mode === "frost" ? "Vienna is below freezing without snowfall. A subtle frosted decoration is displayed." : "";
   }
   async function updateWeather() {
+    updateSeason();
     const now = Date.now();
     if (requestActive || now - lastCheck < REFRESH_MS - 2000) return;
     if (document.hidden) return;
