@@ -4,6 +4,25 @@
 window.BOL_CURIOSITY_DATA={
   launch:"2026-11-23",
   lastReviewed:"2026-11-28",
+  quotes:[
+      "Learning has no retirement date; every question opens another window.",
+      "A gentle walk, a good conversation and a new idea can make an ordinary day memorable.",
+      "Curiosity asks us to stay interested in the world, not to know every answer.",
+      "Wellbeing is not a race. Small, enjoyable routines are worth celebrating.",
+      "A new skill is a reminder that there is always another chapter to explore.",
+      "The best discoveries often begin with the words: I wonder why.",
+      "Sharing what we learn turns one person's discovery into everyone's opportunity.",
+      "Listening carefully is one of the finest ways to keep learning.",
+      "Movement can be gentle, learning can be playful, and friendship can start with a question.",
+      "A book, a song or a story can take us somewhere we have never been.",
+      "Age brings experience; curiosity keeps adding to the story.",
+      "Today is a good day to try something at your own pace.",
+      "Every new experience gives us something interesting to share.",
+      "Wonder is a gift we can keep practising throughout life.",
+      "Friendship makes exploration richer, whether we travel far or stay nearby.",
+      "A question asked with courage can open a world of understanding."
+  ],
+
   venues:[
     {id:"museum",title:"Wien Museum: our city's story",category:"museum",description:"Explore the permanent exhibition about Vienna's history. A thoughtful, step-free museum visit that can also be enjoyed solo.",budget:"Free permanent exhibition",movement:"Step-free museum",costTier:"free",seated:true,source:"https://www.wienmuseum.at/besucherinformation",address:"Karlsplatz 8, 1040 Vienna, Austria",question:"Which part of Vienna's history connects to your own life?"},
     {id:"rathaus",title:"Inside Vienna City Hall",category:"tour",description:"Join a guided tour of Vienna's Rathaus to discover the building and how local government works. Confirm tour dates and book ahead.",budget:"Free guided tours",movement:"Guided visit — check access",costTier:"free",seated:false,source:"https://www.wien.gv.at/rathaus/fuehrung-infos-anmeldung",address:"Friedrich-Schmidt-Platz 1, 1010 Vienna, Austria",question:"What surprised you about how the city is governed?"},
