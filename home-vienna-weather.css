@@ -1,0 +1,55 @@
+/* Homepage weather-responsive decoration; no visitor controls.
+ * Powered by current conditions for central Vienna from Open-Meteo.
+ * Snow = active snowfall; frost = dry conditions below 0°C; otherwise normal.
+ */
+.bol-weather-assistive{
+ position:absolute!important;width:1px!important;height:1px!important;
+ padding:0!important;margin:-1px!important;overflow:hidden!important;
+ clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+}
+.bol-welcome-stage .bol-weather-ice{
+ position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
+ background-image:url("images/home-vienna-frost.svg");
+ background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+ filter:drop-shadow(0 0 8px #d3f2ff38);
+ transition:opacity 1.25s ease;
+}
+body[data-vienna-weather="frost"] .bol-welcome-stage .bol-weather-ice{opacity:.92}
+body[data-vienna-weather="snow"] .bol-welcome-stage .bol-weather-ice{opacity:.58}
+body[data-vienna-weather="frost"] .bol-welcome-stage{
+ border:2px solid #d6f0ff;
+ box-shadow:0 0 0 1px #d8f2ff80,0 0 24px #a7d9ee55,inset 0 0 40px #e6f9ff36,0 18px 48px #092d3826;
+}
+body[data-vienna-weather="snow"] .bol-welcome-stage{
+ border:2px solid #d6ebf6;
+ box-shadow:0 0 18px #c3e9fa45,inset 0 0 28px #e7f9ff2b,0 18px 48px #092d3826;
+}
+.bol-weather-snowfall{
+ display:none;position:fixed;inset:0;z-index:80;overflow:hidden;
+ pointer-events:none;user-select:none;-webkit-user-select:none;
+ contain:layout paint;isolation:isolate;
+}
+body[data-vienna-weather="snow"] .bol-weather-snowfall{display:block}
+.bol-weather-snowflake{
+ position:absolute;top:-12vh;left:var(--flake-x,50%);
+ color:#fff9f0;font-size:var(--flake-size,12px);font-family:Georgia,serif;
+ font-weight:400;line-height:1;opacity:var(--flake-opacity,.55);
+ text-shadow:0 0 5px #c7edffb8,0 0 11px #e5f9ff63;
+ animation:bolViennaSnowfall var(--flake-time,16s) linear infinite;
+ animation-delay:var(--flake-delay,-5s);will-change:transform;
+}
+.bol-weather-snowflake:nth-child(3n){color:#e6f6ff}
+.bol-weather-snowflake:nth-child(5n){text-shadow:0 0 8px #ffffff88}
+@keyframes bolViennaSnowfall{
+ from{transform:translate3d(0,-12vh,0) rotate(-15deg)}
+ to{transform:translate3d(var(--flake-drift,35px),114vh,0) rotate(280deg)}
+}
+@media(max-width:650px){
+ .bol-weather-snowflake{opacity:calc(var(--flake-opacity,.55) * .85)}
+ .bol-welcome-stage .bol-weather-ice{background-size:100% 100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .bol-weather-snowflake{animation:none!important;top:var(--flake-initial,35vh);will-change:auto}
+ .bol-weather-snowfall{opacity:.34}
+ .bol-welcome-stage .bol-weather-ice{transition:none!important}
+}
