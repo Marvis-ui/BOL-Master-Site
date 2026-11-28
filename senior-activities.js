@@ -132,7 +132,7 @@ function renderHistory(){
 }
 $("weekly-notes").addEventListener("input",e=>{save("bol-curiosity-notes:"+weekKey,e.target.value);$("notes-feedback").textContent="Saved locally — not submitted."});
 $("copy-notes").addEventListener("click",async()=>{
- const chosen=Number(load("bol-curiosity-choice:"+weekKey)),item=weekChoices(weekIndex)[chosen];
+ const savedChoice=load("bol-curiosity-choice:"+weekKey),chosen=savedChoice===""?-1:Number(savedChoice),item=weekChoices(weekIndex)[chosen];
  const val="BOL Sunday Discovery — "+readable(SUNDAY)+"\nActivity: "+(item?item.title:"Personal discovery")+"\n"+($("weekly-notes").value.trim()||"(Add your reflection before sharing)");
  try{await navigator.clipboard.writeText(val);$("notes-feedback").textContent="Copied! Paste into a message or note when you choose."}catch{$("weekly-notes").focus();$("weekly-notes").select();$("notes-feedback").textContent="Clipboard permission unavailable. Select and copy your notes manually."}
 });
