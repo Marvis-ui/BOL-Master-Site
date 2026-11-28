@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+ <linearGradient id="ice-stroke" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff" stop-opacity=".95"/><stop offset=".45" stop-color="#e6f7ff" stop-opacity=".78"/><stop offset="1" stop-color="#acd2e9" stop-opacity=".65"/></linearGradient>
+ <linearGradient id="top-mist" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e3f4ff" stop-opacity=".39"/><stop offset=".55" stop-color="#e5f5ff" stop-opacity=".12"/><stop offset="1" stop-color="#e5f5ff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="bottom-mist" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#eff9ff" stop-opacity=".36"/><stop offset=".7" stop-color="#eff9ff" stop-opacity="0"/></linearGradient>
+ <radialGradient id="frost-haze"><stop stop-color="#e5f6ff" stop-opacity=".44"/><stop offset="1" stop-color="#e5f6ff" stop-opacity="0"/></radialGradient>
+ <g id="bough" fill="none" stroke="url(#ice-stroke)" stroke-linecap="round" stroke-linejoin="round">
+ <path stroke-width="4.2" d="M-5 198Q50 130 104 42Q112 25 122 7"/>
+ <path stroke-width="2.5" d="M21 163L7 105M29 152L71 156M39 138L30 84M48 124L94 126M58 107L53 60M67 92L104 96M79 74L73 29M90 59L122 65M104 42L101 12"/>
+ <path stroke-width="1.7" d="M7 105L0 91M7 105L18 93M71 156L55 144M71 156L55 171M30 84L21 67M30 84L39 70M94 126L81 113M94 126L82 137M53 60L43 46M53 60L63 46M104 96L90 83M104 96L94 108M73 29L63 16M73 29L84 15M122 65L110 50M122 65L109 78"/>
+ <path stroke-width="2.8" d="M9 189Q36 159 54 140M17 178L8 151M23 172L45 176M31 162L30 136M57 139L63 120"/>
+ </g>
+ <g id="ice-flake" stroke="url(#ice-stroke)" stroke-width="2.2" fill="none" stroke-linecap="round">
+ <path d="M0 -31V31M-27 -16L27 16M27 -16L-27 16"/>
+ <path stroke-width="1.6" d="M-8 -23L0 -15L8 -23M-8 23L0 15L8 23M-17 -23L-13 -12L-25 -11M17 23L13 12L25 11M17 -23L13 -12L25 -11M-17 23L-13 12L-25 11"/>
+ </g>
+ <filter id="blur"><feGaussianBlur stdDeviation="15"/></filter>
+</defs>
+<rect width="1200" height="112" fill="url(#top-mist)"/>
+<rect y="552" width="1200" height="98" fill="url(#bottom-mist)"/>
+<ellipse cx="60" cy="85" rx="170" ry="170" fill="url(#frost-haze)"/>
+<ellipse cx="1140" cy="85" rx="170" ry="170" fill="url(#frost-haze)"/>
+<ellipse cx="50" cy="625" rx="180" ry="120" fill="url(#frost-haze)"/>
+<ellipse cx="1150" cy="625" rx="180" ry="120" fill="url(#frost-haze)"/>
+<g opacity=".88"><use href="#bough"/><use href="#bough" transform="translate(1200 0) scale(-1 1)"/><use href="#bough" transform="translate(0 650) scale(1 -1)"/><use href="#bough" transform="translate(1200 650) scale(-1 -1)"/></g>
+<g opacity=".57"><use href="#bough" transform="translate(100 -12) scale(.63) rotate(16 60 80)"/><use href="#bough" transform="translate(1100 -12) scale(-.63 .63) rotate(16 60 80)"/><use href="#bough" transform="translate(80 635) scale(.55 -.55)"/><use href="#bough" transform="translate(1120 635) scale(-.55 -.55)"/></g>
+<g opacity=".68"><use href="#ice-flake" transform="translate(54 45) scale(.74)"/><use href="#ice-flake" transform="translate(1142 51) scale(.74)"/><use href="#ice-flake" transform="translate(55 594) scale(.82)"/><use href="#ice-flake" transform="translate(1140 584) scale(.82)"/><use href="#ice-flake" transform="translate(230 26) scale(.38)"/><use href="#ice-flake" transform="translate(1010 30) scale(.38)"/><use href="#ice-flake" transform="translate(260 625) scale(.34)"/><use href="#ice-flake" transform="translate(930 620) scale(.38)"/></g>
+<path fill="none" stroke="#e9f8ff" stroke-opacity=".58" stroke-width="2" d="M5 170Q60 105 125 12L245 3M1195 170Q1140 105 1075 12L955 3M5 480Q60 545 125 636L245 647M1195 480Q1140 545 1075 636L955 647"/>
+<path fill="none" stroke="#e6f7ff" stroke-opacity=".42" stroke-width="1.4" d="M0 40Q95 70 150 0M1200 40Q1100 70 1050 0M0 610Q110 585 155 650M1200 610Q1090 585 1045 650"/>
+</svg>
