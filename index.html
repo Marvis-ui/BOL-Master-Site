@@ -16,10 +16,12 @@
     <meta name="twitter:card" content="summary">
     <link rel="stylesheet" href="bolwebstyle.css">
     <link rel="stylesheet" href="homepage-belong.css">
+    <link rel="stylesheet" href="home-vienna-weather.css?v=20261129-1">
     <script src="bolsite.js" defer></script>
     <script src="boldata.js" defer></script>
     <script src="calendar-editor-data.js" defer></script>
     <script src="home-calendar.js" defer></script>
+    <script src="home-vienna-weather.js?v=20261129-1" defer></script>
     <style>
     .bol-welcome-stage{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;min-height:clamp(420px,56vh,650px);padding:clamp(28px,5vw,64px) 24px;text-align:center;border-radius:24px;background:radial-gradient(ellipse at 8% 20%,#087e88 0%,transparent 52%),radial-gradient(ellipse at 70% 100%,#164c43 0%,transparent 48%),linear-gradient(115deg,#075b65,#082f3d 47%,#030918 95%);box-shadow:0 18px 48px #092d3826;border-bottom:3px solid #d7ad55;color:#fff}
     .bol-welcome-stage:before{content:"";position:absolute;inset:-35%;z-index:-1;background:conic-gradient(from 20deg at 15% 35%,transparent 0deg,#a3e8e31c 12deg,transparent 35deg,transparent 165deg,#ffdc8d17 185deg,transparent 205deg);animation:bolStageRays 18s linear infinite;pointer-events:none}
@@ -223,11 +225,12 @@
         [big,script,name,greet,invite].forEach((el,i)=>el.textContent=configs[mode][i]);
         year.hidden=mode!=='newyear';
         art.replaceChildren();art.hidden=mode==='regular';
-        const count=mode==='christmas'?52:mode==='regular'?0:38;
+        // Weather-responsive snow is handled separately by home-vienna-weather.js.
+        // Christmas artwork remains festive but cannot simulate snowfall on dry days.
+        const count=(mode==='crossover'||mode==='newyear')?38:0;
         for(let i=0;i<count;i++){
           const el=document.createElement('span');
-          el.className=mode==='christmas'?'bol-season-snow':'bol-season-spark';
-          if(mode==='christmas')el.textContent=['❄','❅','❆','·'][i%4];
+          el.className='bol-season-spark';
           const values={'--x':((i*37+5)%100)+'%','--y':((i*23+9)%100)+'%','--s':(mode==='christmas'?8+i%17:2+i%5)+'px','--d':(8+i%11)+'s','--delay':(-i*.71)+'s','--drift':(i%2?65:-60)+'px'};
           for(const [k,v] of Object.entries(values))el.style.setProperty(k,v);
           art.append(el);
@@ -244,6 +247,8 @@
     </script>
 
 
-    <footer>© <span class="current-year">2026</span> Beacon of Light Christian Fellowship Center Vienna</footer>
+    <footer>© <span class="current-year">2026</span> Beacon of Light Christian Fellowship Center Vienna
+      <small class="bol-weather-credit"> · Winter visuals use Vienna weather data from <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.</small>
+    </footer>
 <script src="church-library.js" defer></script></body>
 </html>
