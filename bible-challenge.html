@@ -216,7 +216,7 @@ body.challenge-focus{overflow:hidden}
         <h1 id="challenge-title">Christmas Bible <em>Challenge 2026</em></h1>
         <p class="challenge-subtitle">Discover Christ afresh through 24 days of Scripture.</p>
         <p class="challenge-lede">Search the Word. Uncover forgotten stories. Untangle the genealogies. Separate Bible truth from tradition. Everyone is welcome, from age 10 to 80 and beyond.</p>
-        <div class="challenge-meta"><span>1–24 DECEMBER 2026</span><span>NEW DOOR AT 7:00 AM · VIENNA</span><span>CHRISTMAS DAY FINALE</span></div>
+        <div class="challenge-meta"><span>1–24 DECEMBER 2026</span><span>NEW VEIL AT 7:00 AM · VIENNA</span><span>CHRISTMAS DAY FINALE</span></div>
       </section>
       <section class="challenge-account" aria-labelledby="challenge-account-title">
         <div class="challenge-account-header"><div><span class="eyebrow">YOUR PRIVATE CHALLENGE PASS</span><h2 id="challenge-account-title">Your Bible Challenge identity</h2></div><span class="challenge-account-icon" aria-hidden="true">✦</span></div>
@@ -251,7 +251,7 @@ body.challenge-focus{overflow:hidden}
         </div>
         <div id="challenge-welcome" hidden>
           <h3 id="challenge-welcome-name"></h3>
-          <p>You're recognized on this device. Your previous answers remain locked and your next challenge is ready when its door opens.</p>
+          <p>You're recognized on this device. Your previous answers remain locked and your next challenge is ready when its veil is lifted.</p>
           <p id="challenge-submitted-days" class="challenge-submitted-days">Checking your submission record…</p>
           <button type="button" id="challenge-switch-account" class="challenge-text-button">Different person using this device?</button>
         </div>
@@ -343,7 +343,7 @@ const openDay=p.year==="2026"&&p.month==="12" ? (minute>=420?Number(p.day):Numbe
 const available=Math.max(0,Math.min(24,openDay));
 if(today<"2026-12-01")status.textContent="Begins 1 December 2026 · 7:00 AM Vienna time";
 else if(today>"2026-12-24")status.textContent="24-day challenge calendar · December 2026";
-else status.textContent="Day "+available+" of 24 · New doors at 7:00 AM";
+else status.textContent="Day "+available+" of 24 · New veils at 7:00 AM";
 for(let i=1;i<=24;i++){
 const b=document.createElement("button");b.type="button";b.className="challenge-door";
 b.setAttribute("aria-label","Lift veil "+i+(i>available?" — locked":" — available"));
