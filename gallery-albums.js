@@ -1,66 +1,76 @@
 // Each Memory Lane card must link to its OWN confirmed Google Photos album.
-// An absent or unverified url leaves the card noninteractive; never offer other albums as substitutes.
-// To enable a card, add its verified Google Photos share link as an `url` property to that entry.
+// All 10 album URLs supplied and matched by the administrator on 28 November 2026.
+// Each card opens its own Google Photos collection directly; never use a generic chooser.
 window.BOL_GALLERY_ALBUMS = [
   {
     "title": "Annual Dinner 2023",
     "category": "Fellowship",
     "year": "2023",
-    "description": "Church family dinner"
+    "description": "Church family dinner",
+    "url": "https://photos.app.goo.gl/DjXnirnajGbrNFJK7"
   },
   {
     "title": "Annual Thanksgiving - August 2023",
     "category": "Thanksgiving",
     "year": "2023",
-    "description": "Thanksgiving celebration"
+    "description": "Thanksgiving celebration",
+    "url": "https://photos.app.goo.gl/2f9TnEXDdTWxZ5PX9"
   },
   {
     "title": "2020 - Covid era",
     "category": "Online Fellowship",
     "year": "2020",
-    "description": "Staying connected online"
+    "description": "Staying connected online",
+    "url": "https://photos.app.goo.gl/eqDZHuW4LM5GQrym8"
   },
   {
     "title": "Summer 2018–2019",
     "category": "Community",
     "year": "2018–2019",
-    "description": "Moments from earlier summer gatherings"
+    "description": "Moments from earlier summer gatherings",
+    "url": "https://photos.app.goo.gl/NDaTsKJ8Hgap22uUA"
   },
   {
     "title": "2026 Summer Picnic",
     "category": "Annual Picnic",
     "year": "2026",
-    "description": "Summer picnic"
+    "description": "Summer picnic",
+    "url": "https://photos.app.goo.gl/u44dwdPwDkPDEDsaA"
   },
   {
     "title": "May 2026",
     "category": "Community",
     "year": "2026",
-    "description": "Memories from May"
+    "description": "Memories from May",
+    "url": "https://photos.app.goo.gl/t5noMTbZSGRfBHiR7"
   },
   {
     "title": "Annual Picnic - August 2025",
     "category": "Annual Picnic",
     "year": "2025",
-    "description": "Our annual picnic"
+    "description": "Our annual picnic",
+    "url": "https://photos.app.goo.gl/Hsbw1s1jan55tLrj8"
   },
   {
     "title": "September 2025",
     "category": "Worship & Fellowship",
     "year": "2025",
-    "description": "Gathering in September"
+    "description": "Gathering in September",
+    "url": "https://photos.app.goo.gl/X29soGq5UVznTT9G7"
   },
   {
     "title": "2024",
     "category": "Community",
     "year": "2024",
-    "description": "Church memories from 2024"
+    "description": "Church memories from 2024",
+    "url": "https://photos.app.goo.gl/oSQSwfvKrzyBZJBo6"
   },
   {
     "title": "2022",
     "category": "Community",
     "year": "2022",
-    "description": "Church memories from 2022"
+    "description": "Church memories from 2022",
+    "url": "https://photos.app.goo.gl/48BDorZa4daVFPZ89"
   }
 ];
 
