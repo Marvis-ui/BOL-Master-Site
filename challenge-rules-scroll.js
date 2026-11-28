@@ -5,9 +5,11 @@ const body=document.getElementById("challenge-scroll-body");
 const ack=document.getElementById("challenge-rules-ack");
 const proceed=document.getElementById("challenge-rules-continue");
 const status=document.getElementById("challenge-scroll-hint");
+const reviewButton=document.getElementById("challenge-review-rules");
 if(!dialog||!body||!ack||!proceed)return;
 const KEY="bol-challenge-rules-read-2026-v1";
-try{if(localStorage.getItem(KEY)==="yes")return}catch{}
+let alreadyRead=false;
+try{alreadyRead=localStorage.getItem(KEY)==="yes"}catch{}
 let reached=false;
 function checkEnd(){
  if(reached)return;
@@ -22,9 +24,17 @@ dialog.addEventListener("keydown",prevent);
 proceed.addEventListener("click",()=>{
  if(!(reached&&ack.checked))return;
  try{localStorage.setItem(KEY,"yes")}catch{}
- dialog.close();
+ if(typeof dialog.close==="function")dialog.close();else dialog.removeAttribute("open");
  document.getElementById("challenge-account-title")?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"});
 });
-if(typeof dialog.showModal==="function"){dialog.showModal();setTimeout(checkEnd,50)}
-else{dialog.setAttribute("open","");checkEnd()}
+function showRules(){
+ reached=false;ack.checked=false;ack.disabled=true;proceed.disabled=true;
+ status.textContent="Scroll through the guide to continue.";
+ body.scrollTop=0;
+ if(typeof dialog.showModal==="function"){if(!dialog.open)dialog.showModal();}
+ else dialog.setAttribute("open","");
+ setTimeout(()=>{checkEnd();body.focus({preventScroll:true});},50);
+}
+reviewButton?.addEventListener("click",showRules);
+if(!alreadyRead)showRules();
 })();
