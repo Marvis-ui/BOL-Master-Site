@@ -80,4 +80,23 @@
     document.querySelectorAll(".current-year").forEach(function (year) {
         year.textContent = String(new Date().getFullYear());
     });
+
+    // Website-wide Vienna winter effect: only active when Open-Meteo reports snow
+    // or temperatures below freezing. No configurator or geolocation access.
+    if (!window.__BOL_WEATHER_BOOTSTRAP) {
+        window.__BOL_WEATHER_BOOTSTRAP = true;
+        if (!document.querySelector('link[href*="home-vienna-weather.css"]')) {
+            var weatherStyles = document.createElement("link");
+            weatherStyles.rel = "stylesheet";
+            weatherStyles.href = "home-vienna-weather.css?v=20261129-2";
+            document.head.appendChild(weatherStyles);
+        }
+        if (!document.querySelector('script[src*="home-vienna-weather.js"]')) {
+            var weatherScript = document.createElement("script");
+            weatherScript.src = "home-vienna-weather.js?v=20261129-2";
+            weatherScript.defer = true;
+            document.body.appendChild(weatherScript);
+        }
+    }
+
 }());
