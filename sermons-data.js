@@ -168,15 +168,15 @@ window.BOL_SERMONS = [
   },
   {
     "id": "cecilia-getting-to-becoming",
-    "title": "From Getting to Becoming: The Pathway to True Abundance",
+    "title": "The Pathway to True Abundance",
     "speaker": "Pastor Cecilia Fayefunmi",
-    "date": "",
+    "date": "2026-08-30",
     "category": "Sermon",
     "scripture": "Matthew 6:33",
     "summary": "",
-    "pdfUrl": "https://drive.google.com/file/d/1Pdp88jntpYEs0ZlM1X9YdNtoxqEIc7Vl/view",
+    "pdfUrl": "https://bolchristianfellowship.eu/sermon-pdfs/2026-08-30-the-pathway-to-true-abundance.pdf",
     "body": "",
-    "pdfPublic": false
+    "pdfPublic": true
   },
   {
     "id": "cecilia-2026-01-03",
