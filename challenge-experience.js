@@ -1,4 +1,4 @@
-/* Beacon of Light Christmas Bible Challenge — approved three-stage UI.
+/* Beacon of Light Annual End-of-Year Bible Challenge — approved three-stage UI.
  * Existing participant registration, secure recovery, and Day 0 submission remain in bible-challenge-preview.js.
  * Never store or recreate recovery codes in this presentation layer. */
 (function(){
