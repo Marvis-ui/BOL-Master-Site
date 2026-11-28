@@ -119,6 +119,101 @@
         @media(max-width:420px){.contact-grid{grid-template-columns:minmax(0,1fr)}.info-card,.form-card{padding:1.25rem}}
     </style>
     <link rel="stylesheet" href="page-banners.css">
+    <style>
+      /* Only Contact uses the actual entrance image. Other page banners remain unchanged. */
+      #main .photo-banner.banner-contact {
+        --banner-photo: url("images/rennweg-79-entrance.webp");
+        --banner-position: center 64%;
+        min-height: 365px;
+        border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+      }
+      #main .photo-banner.banner-contact .entrance-banner-kicker {
+        display: inline-block;
+        position: relative;
+        z-index: 2;
+        margin-bottom: .75rem;
+        font-size: .82rem;
+        font-weight: 850;
+        letter-spacing: .11em;
+        color: #ffe5ac;
+        text-shadow: 0 2px 4px rgb(0 0 0 / 80%);
+      }
+      .visit-map-section {
+        margin: 2rem 0 .4rem;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: clamp(1rem, 3vw, 2rem);
+        background: var(--surface-raised);
+        box-shadow: var(--shadow);
+      }
+      .visit-map-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+      }
+      .visit-map-header .map-eyebrow {
+        display: block;
+        color: var(--green);
+        font-weight: 850;
+        letter-spacing: .08em;
+        font-size: .83rem;
+        text-transform: uppercase;
+        margin-bottom: .3rem;
+      }
+      .visit-map-header h2 {
+        color: var(--ink);
+        font: 700 clamp(1.6rem, 3vw, 2.1rem)/1.2 Georgia, serif;
+        margin: .1rem 0 .4rem;
+      }
+      .visit-map-header p { color: var(--muted); margin: 0; line-height: 1.6; }
+      .map-directions-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .4rem;
+        padding: .85rem 1.25rem;
+        border-radius: 100px;
+        border: 1px solid var(--accent);
+        background: var(--green);
+        color: #fff!important;
+        text-decoration: none;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .map-directions-link:hover { filter: brightness(1.11); }
+      .map-directions-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+      .visit-map-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(230px, .9fr); gap: 1.1rem; }
+      .visit-map-frame {
+        min-height: 345px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--green-soft);
+      }
+      .visit-map-frame iframe { width: 100%; height: 100%; min-height: 345px; border: 0; display: block; }
+      .visit-map-details {
+        padding: 1.15rem;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--green-soft);
+        color: var(--ink);
+      }
+      .visit-map-details h3 { margin: 0 0 .85rem; font-size: 1.15rem; color: var(--ink); }
+      .visit-map-details p { margin: 0 0 1rem; color: var(--ink); line-height: 1.65; }
+      .visit-map-details a { color: var(--green); font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+      @media(max-width: 850px) {
+        .visit-map-grid { grid-template-columns: minmax(0, 1fr); }
+        .visit-map-frame, .visit-map-frame iframe { min-height: 315px; }
+      }
+      @media(max-width: 650px) {
+        #main .photo-banner.banner-contact { --banner-position: center 62%; min-height: 310px; }
+        .visit-map-header { align-items: stretch; }
+        .map-directions-link { width: 100%; }
+      }
+    </style>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -145,7 +240,8 @@
     <link rel="icon" href="images/bol-logo.jpg" type="image/jpeg">
     
     <div class="container" id="main">
-        <div class="page-header photo-banner banner-vienna">
+        <div class="page-header photo-banner banner-contact" aria-label="Church entrance at Rennweg 79 to 81, Vienna">
+            <span class="entrance-banner-kicker">OUR VIENNA LOCATION · RENNWEG 79–81</span>
             <h1>Connect With Beacon of Light</h1>
             <p>Have a question, want to visit this Sunday, or need prayer? Reach out to our church family anytime.</p>
         </div>
@@ -234,6 +330,34 @@
                 <div class="success-box" id="contact-success" role="status" aria-live="polite"></div>
             </div>
         </div>
+
+        <section class="visit-map-section" id="location-map" aria-labelledby="location-map-heading">
+          <div class="visit-map-header">
+            <div>
+              <span class="map-eyebrow">Visit Beacon of Light</span>
+              <h2 id="location-map-heading">Find us on the map</h2>
+              <p>Rennweg 79–81, 1030 Vienna, Austria</p>
+            </div>
+            <a class="map-directions-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rennweg%2079-81%2C%201030%20Wien%2C%20Austria" target="_blank" rel="noopener noreferrer" aria-label="Get directions to Rennweg 79 to 81 in Google Maps">Get directions ↗</a>
+          </div>
+          <div class="visit-map-grid">
+            <div class="visit-map-frame">
+              <iframe
+                title="Interactive Google Map showing Rennweg 79–81, 1030 Vienna"
+                src="https://www.google.com/maps?q=Rennweg%2079-81%2C%201030%20Wien%2C%20Austria&amp;output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen></iframe>
+            </div>
+            <aside class="visit-map-details" aria-label="How to reach our location">
+              <h3>Getting here</h3>
+              <p><strong>Address</strong><br>Rennweg 79–81<br>1030 Wien, Austria</p>
+              <p><strong>Public transport</strong><br>Oberzellergasse (tram 71 / bus 77A): approximately 1 minute away. Rennweg S-Bahn: approximately 8 minutes on foot.</p>
+              <p>Look for the building shown in the entrance photograph above.</p>
+              <a href="https://www.location-finder.at/de/locations/rennweg-79" target="_blank" rel="noopener noreferrer">View venue information ↗</a>
+            </aside>
+          </div>
+        </section>
     </div>
 
     <footer>
