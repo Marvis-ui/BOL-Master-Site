@@ -1,34 +1,45 @@
-# BOL Annual End-of-Year Bible Challenge — QA and launch status
+# BOL Annual End-of-Year Bible Challenge — test and publication register
 
-**Audited:** 29 November 2026. **Test date:** Monday 30 November 2026 (Europe/Vienna).
+**Updated:** Sunday 29 November 2026 (Europe/Vienna)  
+**Visitor test:** Monday 30 November 2026; Day 1 opens Tuesday 1 December 2026 at 07:00 Vienna time.
 
-## Current reality, not a launch claim
-- Participant service: ACTIVE Supabase Edge Function `bol-challenge-participants`. Public site uses HTTPS.
-- Registration, one-time recovery code, stored device session, account recovery: implemented.
-- Day 0 `The Borrowed Iron` (2 Kings 6:1–7): implemented; server preserves one immutable entry per participant. Day 0 does not score.
-- Existing stored state at audit: two active participant records, one Day 0 submission, zero official submissions. Never print private participant codes in a report.
-- Day 0 replay: a participant who has already submitted can now open the case and rehearse without submitting another answer. There is no repeat scoring or mutation. Do not expose correctness to participants.
-- Days 1–24: **NOT ACTIVE**. The backend specifically refuses nonzero days with `competition_not_yet_open`. The current site has no approved 24-day question bank; no protected scoring, no real leaderboard. A calendar becoming date-unlocked is not proof that submission is enabled.
-- The generic `bible-questions.js` trivia bank is unrelated to the daily competition; never use it as a stand-in for approved challenge questions.
-- A newly drafted editorial pack and private key may be prepared separately; do **not** add answer keys to the public repository or reveal them on the site before the agreed finale.
+## Approved programme now loaded
+- The organiser supplied and approved 24 daily questions: screenshots for Days 1–8 and full text for Days 9–24.
+- All 24 questions, their original four options, Scripture readings, editorial hints and answer keys are stored in the restricted Supabase table `public.bol_challenge_questions_2026` (row-level security on; no direct `anon` or `authenticated` SELECT grant).
+- The answer key is **not** stored in the public GitHub repository or served in the initial question response.
+- The original approved wording is retained. Editorial note only: Day 14 uses the same passage as Day 0 practice (2 Kings 6:1–7); do not revise without the organiser's permission.
+- Website uses `bible-challenge-official.js` and `bible-challenge-official.css` for the full question dialog, hint, review and final confirmation.
 
-## Browser test checklist for 30 November
-1. Open `https://bolchristianfellowship.eu/bible-challenge.html` on a clean browser profile. Confirm the centered welcome scroll always opens.
-2. Click **Enter**. Before 2 December, a browser without saved consent must read the rules and acknowledge. With saved consent, it should go directly to the numbered challenge page.
-3. Click **Identity**, then use a distinct *test* participant display name. Confirm the recovery code is shown only once and save it privately.
-4. Choose **Day 0**. Verify the identity scroll appears before the practice case. Read 2 Kings 6:1–7, choose an option, review the confirmation and submit once.
-5. Close and reopen Day 0. It should display the locked-submission message with **Rehearse Day 0 again (no submission)**. Complete a rehearsal and verify the backend still contains only one submission for that participant.
-6. In a different device or private session, choose **Recover my account** with the saved display name and recovery code. Check the previously locked Day 0 remains locked.
-7. Confirm Days 1–24 remain correctly locked/unavailable before their 07:00 Vienna release, and the leaderboard makes no claim of live official scoring.
-8. Click floating **Welcome**, **Rules**, **Challenge**, **Identity**, and **Leaderboard** shortcuts. Test a narrow mobile viewport and check readable type (at least 20px for guidance).
-9. Refresh to verify the welcome appears on every page load; accepted rules are remembered, not redisplayed.
-10. If a request fails, report the real network error, status code, step and device. Do not claim the answer submitted unless the server acknowledged it.
+## Activation and timing
+- Supabase Edge Function `bol-challenge-participants` deployed, **version 3**, with registration, recovery, Day 0 and official-day case/submission/leaderboard/solution endpoints.
+- Each case opens at **07:00 Vienna time** on 1–24 December 2026. Server uses 06:00 UTC in December (CET = UTC+1).
+- The submission deadline is **72 hours** after the opening, subject to a hard cutoff of **25 December 2026 at 07:00 Vienna time**. Therefore the last cases have shorter windows.
+- One final answer per participant per day, enforced with the existing primary key `(participant_id, day)`. Score: 1 for correct, 0 for incorrect. Day 0 remains unscored.
+- Correct answers are not returned by `case` or `submit`. Rankings use only scores for cases whose entry windows have **closed**; the Christmas reveal endpoint remains blocked until the final cutoff.
+- The welcome appears on each visit and consent is remembered by browser; identity and recovery remain in the existing flow.
 
-## Outstanding launch blockers
-- Source and approve **24 official** difficult Bible questions, four plausible options each, with unique unambiguous Scripture-grounded answers, hints and an editorially verified **private** answer key.
-- Deploy the server-side timed question delivery, protected answer validation, immutable submission per participant/day, deadline enforcement and scoring; verify independently that no key leaks to the client.
-- Implement daily and overall leaderboard only after real scoring is operating; reveal official solutions only at the designated Christmas finale.
-- Resolve submission-window discrepancy. The website labels **72 hours** as a *proposal*; a draft WhatsApp reminder said *up to seven days*. Neither is an active backend rule. Avoid broadcasting an unapproved duration.
-- Approve launch after tests; do not automatically activate an incomplete competition just because a calendar date begins.
+## Verified tests
+- Database has 24 approved records, with A–D present for every day, unique titles and no malformed records.
+- Private question table: RLS enabled; `anon` and `authenticated` cannot SELECT, while `service_role` can SELECT through the server.
+- Backend simulation with the deployed function source passed: Day 1 locked before start; unlocked at Vienna 07:00; valid final submission returns 201; duplicate returns 409; daily scores withheld while open; scores available after closure; late submit refused; Christmas key withheld before cutoff and released after.
+- The website scripts parse and page element IDs are unique. Full browser production deployment and real cross-device E2E verification are **not yet independently confirmed**.
 
-**Confidentiality:** Keep all correct answers, including Day 0, out of public files until the agreed reveal. Share any editorial keys only in a private document.
+## Practical browser test (30 November)
+1. Open `https://bolchristianfellowship.eu/bible-challenge.html` in a clean profile. The welcome must open automatically; the rules scroll must request consent on a new device.
+2. Select **Identity**. Register a *new test display name*, save the recovery code privately, and confirm.
+3. Click **Day 0**, read 2 Kings 6:1–7, select an option, review the confirmation and submit. The entry must be locked on the next visit.
+4. Select **Rehearse Day 0 again (no submission)** and check the flow can be repeated without any second server submission.
+5. On a separate device, recover the participant with name + recovery code and confirm the original submission is still locked.
+6. Confirm Days 1–24 are locked until 07:00 Vienna on their own dates. Do not test future-day submissions by bypassing release times.
+7. Check the mobile dialogs, scrolling, large text, floating navigation and leaderboard placeholders.
+8. Validate the live homepage and contact page separately if checking shared winter styling.
+
+## Important operational notes
+- Do not put official solutions into any public JavaScript, HTML, CSS or repository Markdown.
+- Do not insert fabricated scores or participant names into leaderboards.
+- Do not create real participants or submit official-day answers just to test the system.
+- Track any errors with exact device, page, action and response status, excluding private recovery codes.
+- After real deployment, recheck the browser at 07:00 Vienna on 1 December for Day 1 activation.
+
+## Confidentiality
+All official correct answers remain in the protected database until 25 December 2026 at 07:00 Vienna time. Publish solutions only through the server-gated Christmas reveal.
