@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="bolwebstyle.css">
     <script src="bolsite.js" defer></script>
     <script src="bible-challenge-preview.js" defer></script>
-    <script src="challenge-experience.js?v=20261128-4" defer></script>
+    <script src="challenge-experience.js?v=20261128-5" defer></script>
 <style>
 .challenge-intro{position:relative;isolation:isolate;overflow:hidden;border:2px solid #c6a063;border-radius:25px;background:radial-gradient(circle at 82% 20%,#3b5d8285,transparent 50%),linear-gradient(120deg,#0c203b,#0d3152 55%,#07162c);padding:clamp(2rem,6vw,5rem);color:#fff;box-shadow:0 20px 50px #102b412a}
 .challenge-intro:before{position:absolute;content:"";inset:-40%;z-index:-1;background:conic-gradient(from 0deg,transparent 0deg,#e7c88420 15deg,transparent 35deg,transparent 180deg,#d1a75c1f 200deg,transparent 225deg);animation:challengeSweep 20s linear infinite}
@@ -185,7 +185,7 @@ body.challenge-focus{overflow:hidden}
 @media(max-width:600px){.challenge-rules-scroll{height:100dvh;max-height:100dvh;border-radius:0}.challenge-scroll-body{height:calc(100% - 230px)}.challenge-scroll-actions{min-height:190px}.challenge-scroll-actions button{width:100%}}
 @media(prefers-reduced-motion:reduce){.challenge-rules-scroll{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="challenge-experience.css?v=20261128-4">
+<link rel="stylesheet" href="challenge-experience.css?v=20261128-5">
 </head>
 <body data-theme="midnight" class="challenge-experience">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -362,6 +362,7 @@ detail.append(msg);
 })();
 </script>
 <nav class="challenge-floating-nav" aria-label="Challenge quick navigation">
+  <button type="button" id="challenge-nav-welcome" aria-haspopup="dialog" aria-controls="challenge-welcome-scroll"><span aria-hidden="true">✦</span> Welcome</button>
   <a href="#challenge-panel" class="active" aria-label="Go to the numbered challenge veils"><span aria-hidden="true">📖</span> Challenge</a>
   <button type="button" id="challenge-nav-identity" aria-haspopup="dialog" aria-controls="challenge-identity-modal"><span aria-hidden="true">👤</span> Identity</button>
   <a href="#challenge-leaderboard"><span aria-hidden="true">🏆</span> Leaderboard</a>
