@@ -312,11 +312,11 @@
         <div class="sermon-intro">
         <div class="page-header photo-banner banner-scripture">
             <h1>Sermons & Message Notes</h1>
-            <p>Find a message by title, Scripture or preacher. Read the message below or open its sermon PDF in Google Drive.</p>
+            <p>Find a message by title, Scripture or preacher. Select a sermon card to open its PDF.</p>
         </div>
 
-        <!-- Latest dated Sunday Service, independent of archive filters -->
-        <section class="latest-sermon" id="featured-sermon" aria-label="Latest Sunday sermon"></section>
+        <!-- Latest dated message, independent of filters -->
+        <section class="latest-sermon" id="featured-sermon" aria-label="Latest sermon"></section>
         </div>
 
         <!-- Filter & Search Bar -->
@@ -373,16 +373,16 @@
             const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Vienna", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
             const part = type => today.find(p => p.type === type).value;
             const todayKey = part("year") + "-" + part("month") + "-" + part("day");
-            const latest = newestFirst().find(sermon => sermon.category === "Sunday Service" && /^\d{4}-\d{2}-\d{2}$/.test(String(sermon.date)) && sermon.date <= todayKey);
+            const latest = newestFirst().find(sermon => /^\d{4}-\d{2}-\d{2}$/.test(String(sermon.date)) && sermon.date <= todayKey);
             const featured = document.getElementById("featured-sermon");
             if (!latest) {
-                featured.innerHTML = "<p>There are no published Sunday service messages yet.</p>";
+                featured.innerHTML = "<p>There are no published messages yet.</p>";
                 return;
             }
             const sermonDate = new Date(latest.date + "T12:00:00");
             const monthLabel = sermonDate.toLocaleDateString("en-GB", {month:"short"});
             featured.innerHTML = `
-                <span class="sermon-pill">Latest Sunday message</span>
+                <span class="sermon-pill">Latest message</span>
                 <div class="featured-date"><span class="featured-date-block" aria-hidden="true"><strong>${escapeHTML(sermonDate.getDate())}</strong><small>${escapeHTML(monthLabel)}</small></span><span class="featured-date-label">${escapeHTML(formatSermonDate(latest.date))}</span></div>
                 <h2>${escapeHTML(latest.title)}</h2>
                 <div class="sermon-meta">${escapeHTML(latest.scripture)}<br>${escapeHTML(latest.speaker)}</div>
@@ -461,7 +461,7 @@
                 return;
             }
 
-            container.innerHTML = filtered.slice(0, 4).map(function (sermon) {
+            container.innerHTML = filtered.map(function (sermon) {
                 const url = safePdfUrl(sermon.pdfPublic === false ? "" : sermon.pdfUrl);
                 const content = `
                     <span class="cat-tag">${escapeHTML(sermon.category)}</span>
@@ -482,10 +482,6 @@
                     ? '<a class="sermon-card sermon-pdf-card" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer" aria-label="Open sermon PDF: '+escapeHTML(sermon.title)+'">'+content+'</a>'
                     : '<article class="sermon-card">'+content+'</article>';
             }).join("");
-            const older = filtered.slice(4);
-            if (older.length) {
-                archive.innerHTML = '<details class="sermon-archive"'+(allActive ? '' : ' open')+'><summary>Previous messages ('+older.length+')</summary><div class="sermon-archive-list">'+older.map(renderArchiveRow).join("")+'</div></details>';
-            }
         }
 
         populateSermonDateFilters();
