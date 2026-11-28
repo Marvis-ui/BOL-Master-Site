@@ -1,0 +1,150 @@
+/* BOL Curiosity & Fellowship: deterministic weekly prompts, local-only notes, live-link directory.
+ * No account, cookies, external analytics, form submission or personal data upload. */
+(function(){
+"use strict";
+const data=window.BOL_CURIOSITY_DATA;
+const $=id=>document.getElementById(id);
+if(!data || !$("week-cards"))return;
+const MS_DAY=86400000, MS_WEEK=7*MS_DAY;
+const VENUE_WEEK=data.venues, AI=data.ai, RESEARCH=data.research, CREATIVE=data.creative;
+const launch=Date.parse(data.launch+"T00:00:00Z");
+function viennaDate(){
+ const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Vienna",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+ const d=Object.fromEntries(parts.map(p=>[p.type,p.value]));
+ return new Date(Date.UTC(+d.year,+d.month-1,+d.day));
+}
+function monday(date){
+ const d=new Date(date.getTime());
+ const day=(d.getUTCDay()+6)%7;
+ d.setUTCDate(d.getUTCDate()-day);return d;
+}
+function iso(date){return date.toISOString().slice(0,10)}
+const thisMonday=monday(viennaDate()),weekIndex=Math.max(0,Math.round((thisMonday.getTime()-launch)/MS_WEEK));
+const activeWeekStart=new Date(launch+weekIndex*MS_WEEK),weekKey=iso(activeWeekStart);
+const SUNDAY=new Date(activeWeekStart.getTime()+6*MS_DAY);
+function readable(date,year=true){return date.toLocaleDateString("en-GB",{timeZone:"UTC",day:"numeric",month:"short",...(year?{year:"numeric"}:{})})}
+function save(key,value){try{localStorage.setItem(key,value)}catch{}}
+function load(key){try{return localStorage.getItem(key)||""}catch{return ""}}
+function h(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n}
+function safeLink(url){
+ try{const u=new URL(url);return u.protocol==="https:"?u.href:""}catch{return""}
+}
+function link(label,href,className){
+ const a=h("a",className,label);a.href=safeLink(href)||"#places";a.target="_blank";a.rel="noopener noreferrer";return a;
+}
+function weekChoices(i){
+ const venue=VENUE_WEEK[i%VENUE_WEEK.length],a=AI[i%AI.length],r=RESEARCH[i%RESEARCH.length],c=CREATIVE[i%CREATIVE.length];
+ return[
+  {type:"Out & About",title:venue.title,description:venue.description,task:"Explore the location or research it from home. "+venue.question,source:venue.source,budget:venue.budget},
+  {type:"AI & Technology",title:a[0],description:a[1],task:a[2],share:a[3],budget:"Free / at home"},
+  {type:"Research & Ideas",title:r[0],description:r[1],task:r[1],share:r[2],budget:"Free / at home"},
+  {type:"Create & Enjoy",title:c[0],description:c[1],task:c[1],share:c[2],budget:"Free / low cost"}
+ ];
+}
+function announceChoice(selected){
+ const choice=weekChoices(weekIndex)[selected];
+ const name=choice?choice.title:"No activity selected yet";
+ $("choice-status").textContent=selected>=0&&choice?"Your choice: "+name+". Saved privately on this device. Bring a short reflection on Sunday, if you wish.":"No activity selected yet. Your notes and choices stay on this device.";
+}
+function renderWeek(){
+ const i=weekIndex,list=weekChoices(i),wrap=$("week-cards");wrap.replaceChildren();
+ $("this-week-dates").textContent=readable(activeWeekStart,false)+" – "+readable(SUNDAY);
+ $("current-week-label").textContent="This week's discovery · Sunday sharing "+readable(SUNDAY);
+ let selected=Number(load("bol-curiosity-choice:"+weekKey));if(!load("bol-curiosity-choice:"+weekKey))selected=-1;
+ for(let k=0;k<list.length;k++){
+  const item=list[k],card=h("article","curiosity-week-card");if(k===selected)card.classList.add("is-selected");
+  const top=h("div","curiosity-card-top");top.append(h("span","curiosity-track",item.type),h("span","curiosity-cost",item.budget));
+  const title=h("h3","",item.title),desc=h("p","",item.description);
+  const prompt=h("p","curiosity-prompt");prompt.append(h("strong","",item.type==="Out & About"?"Sunday reflection: ":"Your task: "),document.createTextNode(item.task));
+  card.append(top,title,desc,prompt);
+  if(item.share){const share=h("p","");share.append(h("strong","","On Sunday: "),document.createTextNode(item.share));card.append(share)}
+  const actions=h("div","curiosity-card-actions");
+  const btn=h("button","choose-button",k===selected?"✓ Chosen for this week":"Choose this activity");
+  btn.type="button";btn.setAttribute("aria-pressed",String(k===selected));
+  btn.addEventListener("click",()=>{save("bol-curiosity-choice:"+weekKey,String(k));renderWeek()});
+  actions.append(btn);
+  if(item.source)actions.append(link("Official information ↗",item.source,"open-source"));
+  if(item.type==="AI & Technology"){
+   const copy=h("button","open-source","Copy AI prompt");copy.type="button";
+   copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(item.task);copy.textContent="✓ Prompt copied"}catch{copy.textContent="Select and copy the task above"}});
+   actions.append(copy);
+  }
+  card.append(actions);wrap.append(card);
+ }
+ announceChoice(selected);
+ const notes=$("weekly-notes");notes.value=load("bol-curiosity-notes:"+weekKey);
+}
+function createEvent(evt){
+ const card=h("article","curiosity-event-card");
+ card.append(h("span","curiosity-event-date",evt.when),h("h3","",evt.title),h("p","",evt.description),h("p","curiosity-event-meta",evt.where+" · "+evt.budget));
+ card.append(h("p","",evt.mobility));
+ card.append(link("Event details & booking ↗",evt.url));
+ return card;
+}
+function renderEvents(){
+ const today=iso(viennaDate()),future=iso(new Date(viennaDate().getTime()+28*MS_DAY));
+ const events=data.events.filter(e=>e.end>=today&&e.start<=future).sort((a,b)=>a.start.localeCompare(b.start)).slice(0,8);
+ const wrap=$("current-events-list");wrap.replaceChildren();
+ if(events.length===0)wrap.append(h("p","curiosity-empty","No individually verified dated events currently listed. Choose one of the official live calendars below for this week's programme."));
+ else events.forEach(e=>wrap.append(createEvent(e)));
+ $("events-updated").textContent="Individual examples last verified "+data.lastReviewed+". Dates are automatically hidden after an event ends; new listings require an editorial refresh. Always confirm current costs, booking and access on the organiser's website.";
+}
+function renderPlaces(filter){
+ const wrap=$("places-list");wrap.replaceChildren();
+ const places=data.venues.filter(p=>filter==="all"||filter==="free"&&p.costTier==="free"||filter==="seated"&&p.seated||filter==="courses"&&p.courses||filter==="daytrip"&&p.daytrip);
+ if(!places.length){wrap.append(h("p","curiosity-empty","No experiences match this filter yet."));return}
+ for(const place of places){
+  const card=h("article","curiosity-place-card");
+  card.append(h("span","curiosity-place-sub",place.category.toUpperCase()),h("h3","",place.title),h("p","",place.description));
+  const tags=h("div","curiosity-place-tags");tags.append(h("span","",place.budget),h("span","",place.movement));
+  card.append(tags);
+  if(place.address)card.append(h("p","",place.address));
+  card.append(link("View official information ↗",place.source));
+  if(place.address){const url="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(place.address);card.append(link("View on the map ↗",url))}
+  wrap.append(card);
+ }
+}
+function record(i){
+ const date=new Date(launch+i*MS_WEEK),sunday=new Date(date.getTime()+6*MS_DAY);
+ const card=h("article","curiosity-history-card");
+ card.append(h("h3","",readable(date,false)+" – "+readable(sunday)),h("p","", "Four activities offered during this week:"));
+ const detail=h("details"),sum=h("summary","","View the week's ideas");detail.append(sum);
+ const ul=h("ul");
+ weekChoices(i).forEach(x=>ul.append(h("li","",x.type+": "+x.title)));
+ detail.append(ul);card.append(detail);return card;
+}
+function renderHistory(){
+ const last=$("previous-weeks"),archive=$("archive-list");
+ last.replaceChildren();
+ let found=0;
+ for(let i=weekIndex-1;i>=Math.max(0,weekIndex-4);i--){last.append(record(i));found++}
+ if(found===0)last.append(h("p","curiosity-empty","This series begins in the week of 23 November 2026. Earlier weeks will appear here as they pass."));
+ archive.replaceChildren();
+ const query=$("archive-search").value.trim().toLocaleLowerCase();
+ let archived=0;
+ for(let i=weekIndex-5;i>=0;i--){
+  const s=new Date(launch+i*MS_WEEK),listing=weekChoices(i);
+  const haystack=[readable(s),...listing.map(x=>x.title+" "+x.type)].join(" ").toLocaleLowerCase();
+  if(query&&!haystack.includes(query))continue;
+  archive.append(record(i));archived++;
+ }
+ if(!archived)archive.append(h("p","curiosity-empty",weekIndex<5?"The historical archive will populate automatically after the first five weeks.": "No archived weeks match your search."));
+}
+$("weekly-notes").addEventListener("input",e=>{save("bol-curiosity-notes:"+weekKey,e.target.value);$("notes-feedback").textContent="Saved locally — not submitted."});
+$("copy-notes").addEventListener("click",async()=>{
+ const chosen=Number(load("bol-curiosity-choice:"+weekKey)),item=weekChoices(weekIndex)[chosen];
+ const val="BOL Sunday Discovery — "+readable(SUNDAY)+"\nActivity: "+(item?item.title:"Personal discovery")+"\n"+($("weekly-notes").value.trim()||"(Add your reflection before sharing)");
+ try{await navigator.clipboard.writeText(val);$("notes-feedback").textContent="Copied! Paste into a message or note when you choose."}catch{$("weekly-notes").focus();$("weekly-notes").select();$("notes-feedback").textContent="Clipboard permission unavailable. Select and copy your notes manually."}
+});
+document.querySelectorAll("[data-places-filter]").forEach(button=>button.addEventListener("click",()=>{
+ const value=button.dataset.placesFilter;
+ document.querySelectorAll("[data-places-filter]").forEach(b=>{const active=b===button;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});
+ renderPlaces(value);
+}));
+$("archive-search").addEventListener("input",renderHistory);
+const big=$("text-toggle");if(load("bol-curiosity-large-text")==="yes"){document.body.classList.add("is-large-type");big.setAttribute("aria-pressed","true");big.textContent="A− Standard text"}
+big.addEventListener("click",()=>{
+ const on=document.body.classList.toggle("is-large-type");big.setAttribute("aria-pressed",String(on));big.textContent=on?"A− Standard text":"A+ Larger text";save("bol-curiosity-large-text",on?"yes":"no");
+});
+renderWeek();renderEvents();renderPlaces("all");renderHistory();
+})();
