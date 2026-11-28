@@ -177,5 +177,41 @@ window.BOL_SERMONS = [
     "pdfUrl": "https://drive.google.com/file/d/1Pdp88jntpYEs0ZlM1X9YdNtoxqEIc7Vl/view",
     "body": "",
     "pdfPublic": false
+  },
+  {
+    "id": "cecilia-2026-01-03",
+    "title": "Maintaining Faith While Waiting",
+    "speaker": "Pastor Cecilia Fayefunmi",
+    "date": "2026-01-03",
+    "category": "Sermon",
+    "scripture": "2 Corinthians 1:20",
+    "summary": "",
+    "pdfUrl": "https://bolchristianfellowship.eu/sermon-pdfs/2026-01-03-maintaining-faith-while-waiting.pdf",
+    "body": "",
+    "pdfPublic": true
+  },
+  {
+    "id": "cecilia-2026-06-21",
+    "title": "Keep Striking",
+    "speaker": "Pastor Cecilia Fayefunmi",
+    "date": "2026-06-21",
+    "category": "Sermon",
+    "scripture": "Galatians 6:9; 2 Kings 13:14–19",
+    "summary": "",
+    "pdfUrl": "https://bolchristianfellowship.eu/sermon-pdfs/2026-06-21-keep-striking.pdf",
+    "body": "",
+    "pdfPublic": true
+  },
+  {
+    "id": "cecilia-2026-09-06",
+    "title": "You Have Everything You Need",
+    "speaker": "Pastor Cecilia Fayefunmi",
+    "date": "2026-09-06",
+    "category": "Sermon",
+    "scripture": "2 Peter 1:3",
+    "summary": "",
+    "pdfUrl": "https://bolchristianfellowship.eu/sermon-pdfs/2026-09-06-you-have-everything-you-need.pdf",
+    "body": "",
+    "pdfPublic": true
   }
 ];
