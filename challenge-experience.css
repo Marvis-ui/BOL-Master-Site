@@ -214,3 +214,105 @@ dialog.challenge-scroll-dialog{position:fixed;inset:auto;top:50%;left:50%;right:
  .challenge-experience .challenge-scroll-dialog .challenge-scroll-heading h2{font-size:clamp(29px,6vw,37px)}
 }
 @media(prefers-reduced-motion:reduce){.challenge-experience .challenge-intro:before{animation:none!important}}
+
+/* BOL fixed challenge theme & current veil — 28 November 2026.
+   Confine overrides to this page so the rest of the BOL website keeps its own saved theme. */
+body.challenge-experience,
+body.challenge-experience[data-theme="olive"]{
+  --ink:#102e3b;
+  --muted:#425760;
+  --surface:#fffaf0;
+  --surface-raised:#fff7e7;
+  --line:#d9c19b;
+  --green:#06584b;
+  --green-soft:#e6f0e7;
+  --accent:#e2ba72;
+  --accent-soft:#f4e1b6;
+  --on-hero:#fff9e9;
+  --hero-a:#081e32;
+  --hero-b:#103e52;
+  --hero-c:#092a3b;
+  --theme-color:#082b32;
+}
+/* An Olive & Clay preference elsewhere must not recolor or obscure this challenge. */
+body.challenge-experience .site-header .theme-switch{display:none!important}
+body.challenge-experience .site-header{background:#082b32!important;color:#fff7df!important;border-bottom:1px solid #cfa865!important}
+body.challenge-experience .site-header .site-nav > a,
+body.challenge-experience .site-header .site-nav .nav-more > summary{
+  color:#fff7e5!important;
+  background:transparent;
+  font-weight:760;
+  text-shadow:none!important;
+}
+body.challenge-experience .site-header .site-nav > a:hover,
+body.challenge-experience .site-header .site-nav > a.active,
+body.challenge-experience .site-header .site-nav .nav-more > summary:hover,
+body.challenge-experience .site-header .site-nav .nav-more > summary.active,
+body.challenge-experience .site-header .site-nav .nav-more[open] > summary{
+  background:#f0d7a9!important;
+  color:#102c35!important;
+}
+body.challenge-experience .site-header .site-nav .nav-more-menu{
+  background:#fffaf0!important;
+  border:2px solid #c4a06a!important;
+  box-shadow:0 14px 32px #06182670!important;
+  z-index:250!important;
+}
+body.challenge-experience .site-header .site-nav .nav-more-menu a,
+body.challenge-experience .site-header .site-nav .nav-more-menu a:visited{
+  color:#15313c!important;
+  background:transparent;
+  text-shadow:none!important;
+  font-weight:750!important;
+  opacity:1!important;
+  line-height:1.45;
+}
+body.challenge-experience .site-header .site-nav .nav-more-menu a:hover,
+body.challenge-experience .site-header .site-nav .nav-more-menu a:focus-visible,
+body.challenge-experience .site-header .site-nav .nav-more-menu a.active{
+  background:#f1dfbd!important;
+  color:#082b32!important;
+  border-radius:10px;
+}
+/* Golden glowing current veil. This is a visual calendar marker, NOT an unlocked question. */
+body.challenge-experience #challenge-doors .challenge-door.challenge-day-glow{
+  position:relative;
+  isolation:isolate;
+  opacity:1!important;
+  border:3px solid #ffd16a!important;
+  background:linear-gradient(145deg,#176a5c,#07443e)!important;
+  color:#fff7de!important;
+  box-shadow:0 0 0 3px #e3a3337a,0 0 17px 7px #f8c96aa0,0 0 32px 9px #ecc05355,inset 0 0 18px #ffdb7558!important;
+  animation:bolCurrentVeilGlow 2.8s ease-in-out infinite;
+  z-index:2;
+}
+body.challenge-experience #challenge-doors .challenge-door.challenge-day-glow::after{
+  content:attr(data-veil-marker);
+  position:absolute;
+  right:5px;
+  top:5px;
+  border-radius:100px;
+  padding:.25rem .45rem;
+  border:1px solid #fff2b7;
+  background:#ffdb84;
+  color:#12333a;
+  font:900 11px/1.1 system-ui,sans-serif;
+  letter-spacing:.06em;
+  box-shadow:0 2px 4px #09232f55;
+}
+body.challenge-experience #challenge-doors .challenge-door.challenge-day-glow small{color:#fff5d6!important}
+@keyframes bolCurrentVeilGlow{
+  0%,100%{box-shadow:0 0 0 3px #e3a3337a,0 0 17px 7px #f8c96aa0,0 0 32px 9px #ecc05355,inset 0 0 18px #ffdb7558}
+  50%{box-shadow:0 0 0 4px #e9bc68aa,0 0 22px 9px #ffda8ed9,0 0 42px 14px #ecc05388,inset 0 0 23px #ffdf8d70}
+}
+body.challenge-experience .challenge-floating-nav #challenge-nav-welcome{
+  border-color:#eacb86;
+  background:#10413b;
+  color:#fff5dc;
+}
+body.challenge-experience .challenge-floating-nav #challenge-nav-welcome:hover{
+  background:#176457;
+}
+@media(prefers-reduced-motion:reduce){
+  body.challenge-experience #challenge-doors .challenge-door.challenge-day-glow{animation:none!important}
+}
