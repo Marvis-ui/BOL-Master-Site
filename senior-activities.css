@@ -1,0 +1,98 @@
+/* BOL Curiosity & Fellowship — accessible, deliberately age-neutral design. */
+.curiosity-page{--cc-navy:#102d3c;--cc-forest:#105447;--cc-gold:#c49345;--cc-ivory:#fffaf0;--cc-paper:#f7efe1;--cc-border:#d6c7ad;--cc-muted:#41515a;background:var(--green-soft);color:var(--ink)}
+.curiosity-page .curiosity-container{max-width:1260px;margin:2.1rem auto 3rem;padding:0 clamp(16px,3vw,38px)}
+.curiosity-page #main{font-size:20px;line-height:1.65}
+.curiosity-page button,.curiosity-page input,.curiosity-page textarea,.curiosity-page a{font:inherit}
+.curiosity-page h1,.curiosity-page h2,.curiosity-page h3{font-family:Georgia,serif;line-height:1.16}
+.curiosity-page h2{font-size:clamp(30px,3.4vw,44px)}
+.curiosity-page h3{font-size:clamp(23px,2.2vw,29px)}
+.curiosity-page a:focus-visible,.curiosity-page button:focus-visible,.curiosity-page input:focus-visible,.curiosity-page textarea:focus-visible{outline:3px solid #e6b352;outline-offset:4px}
+.curiosity-page .curiosity-hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,.7fr);align-items:center;gap:2rem;background:radial-gradient(circle at 80% 30%,#42716855,transparent 40%),linear-gradient(130deg,#092a3c,#134d49 73%,#12354b);border:2px solid #cba567;border-radius:25px;padding:clamp(28px,4.5vw,60px);color:#fffaf0;box-shadow:0 18px 36px #103b4a30;overflow:hidden;position:relative}
+.curiosity-page .curiosity-hero:before{content:"";position:absolute;inset:0;opacity:.25;pointer-events:none;background:radial-gradient(circle at 85% 30%,#fbe7b5 0 1.5px,transparent 2.5px),radial-gradient(circle at 20% 88%,#fbe7b5 0 1.5px,transparent 2.5px);background-size:64px 71px,109px 112px}
+.curiosity-hero-copy{position:relative;z-index:1}
+.curiosity-page .curiosity-overline{color:#946d28;font-size:16px;font-weight:900;letter-spacing:.17em;text-transform:uppercase;line-height:1.4}
+.curiosity-page .curiosity-hero .curiosity-overline{color:#ffe3aa}
+.curiosity-page .curiosity-hero h1{font-size:clamp(42px,6vw,72px);color:#fff8e9;letter-spacing:-.035em;margin:.55rem 0 .85rem}
+.curiosity-page .curiosity-hero h1 em{font-style:normal;color:#efc976}
+.curiosity-page .curiosity-hero .curiosity-lead{font:italic 600 clamp(23px,2.8vw,31px)/1.35 Georgia,serif;color:#f5daaa;margin:0 0 1rem}
+.curiosity-page .curiosity-hero p:not(.curiosity-overline){max-width:66ch}
+.curiosity-page .curiosity-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.5rem}
+.curiosity-page .curiosity-hero-actions a{min-height:52px;display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:100px;text-decoration:none;font-size:20px;font-weight:800}
+.curiosity-page .curiosity-primary{background:#f1d390;color:#1b3440;border:2px solid #ffecbd}
+.curiosity-page .curiosity-secondary{background:transparent;color:#fff7e6;border:2px solid #dfc08a}
+.curiosity-hero-mark{position:relative;z-index:1;display:grid;place-items:center;min-height:270px}
+.curiosity-orbit{display:grid;place-items:center;width:230px;height:230px;border:2px solid #dfbd71;border-radius:50%;box-shadow:0 0 0 14px #f0cf831e,0 0 0 29px #f0cf830b;transform:rotate(-13deg)}
+.curiosity-orbit span{font:800 14px Georgia,serif;letter-spacing:.22em;color:#ecd099}
+.curiosity-orbit b{font:700 74px Georgia,serif;color:#f5deaa;line-height:1}
+.curiosity-mark-caption{position:absolute;right:-4px;bottom:8px;text-align:right;color:#edd1a3;font:800 13px/1.5 system-ui;letter-spacing:.12em}
+.curiosity-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--surface-raised);border:1px solid var(--line);border-radius:16px;margin:1.4rem 0;padding:14px 19px;font-size:19px}
+.curiosity-toolbar #current-week-label{flex:1;font-weight:800;color:var(--ink)}
+.curiosity-toolbar a{color:var(--green);font-weight:850}
+.curiosity-toolbar button{border:2px solid var(--green);background:var(--surface);color:var(--ink);padding:7px 14px;border-radius:100px;cursor:pointer;font-size:19px;font-weight:800}
+.curiosity-toolbar button[aria-pressed="true"]{background:var(--green);color:#fff}
+.curiosity-section{margin:2rem 0 2.6rem}
+.curiosity-section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:1.2rem}
+.curiosity-section-head h2{color:var(--ink);margin:.25rem 0 .4rem}
+.curiosity-section-head p:not(.curiosity-overline){color:var(--muted);max-width:75ch}
+.curiosity-week-pill{font-size:18px;font-weight:850;color:var(--ink);border-radius:100px;background:var(--accent-soft);border:1px solid var(--line);padding:.65rem 1rem;white-space:nowrap}
+.curiosity-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.curiosity-week-card{position:relative;background:var(--surface-raised);border:2px solid var(--line);border-radius:21px;padding:clamp(22px,3vw,31px);box-shadow:0 6px 22px #132f3d10;display:flex;flex-direction:column;gap:.8rem}
+.curiosity-week-card.is-selected{border-color:#a06d1d;box-shadow:0 0 0 4px #c79d4636,0 9px 29px #2039221c}
+.curiosity-card-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.curiosity-track{display:inline-flex;background:var(--green-soft);border-radius:100px;padding:.25rem .8rem;color:var(--green);font-size:16px;font-weight:850;letter-spacing:.03em}
+.curiosity-cost{color:var(--muted);font-size:16px;font-weight:700}
+.curiosity-week-card h3{color:var(--ink);margin:.1rem 0 .2rem}
+.curiosity-week-card p{color:var(--muted)}
+.curiosity-prompt{margin-top:.45rem;padding:14px 16px;background:var(--green-soft);border-left:4px solid var(--green);border-radius:10px;color:var(--ink)}
+.curiosity-prompt strong{color:var(--ink)}
+.curiosity-card-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:.5rem}
+.curiosity-card-actions button,.curiosity-card-actions a,.curiosity-reflection-actions button{display:inline-flex;min-height:46px;align-items:center;justify-content:center;border-radius:100px;text-decoration:none;border:2px solid var(--green);background:var(--green);color:#fff;padding:8px 15px;cursor:pointer;font-size:18px;font-weight:800}
+.curiosity-card-actions .open-source{border-color:var(--line);background:var(--surface);color:var(--ink)}
+.curiosity-week-card.is-selected .choose-button{background:#ead49a;color:#1d3840;border-color:#98732c}
+.curiosity-choice-status{border-radius:13px;padding:.9rem 1.1rem;margin-top:1.1rem;background:var(--green-soft);color:var(--ink);border:1px solid var(--line);font-size:18px}
+.curiosity-reflection{margin-top:1.2rem;padding:clamp(20px,3vw,30px);background:var(--surface-raised);border:1px solid var(--line);border-radius:20px;display:grid;gap:.75rem}
+.curiosity-reflection h3{margin-bottom:.3rem;color:var(--ink)}
+.curiosity-reflection p{color:var(--muted)}
+.curiosity-reflection label{font-weight:850;color:var(--ink)}
+.curiosity-reflection textarea,.curiosity-search-label + input{width:100%;padding:14px 16px;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:12px;font-size:20px;line-height:1.5;resize:vertical}
+.curiosity-reflection-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.curiosity-reflection-actions span{font-size:16px;color:var(--muted)}
+.curiosity-event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.curiosity-event-card,.curiosity-place-card,.curiosity-history-card{background:var(--surface-raised);border:1px solid var(--line);border-radius:17px;padding:22px;display:flex;flex-direction:column;gap:11px;min-width:0}
+.curiosity-event-card h3,.curiosity-place-card h3{font-size:24px;color:var(--ink)}
+.curiosity-event-card p,.curiosity-place-card p,.curiosity-history-card p{color:var(--muted)}
+.curiosity-event-date{font-size:16px;font-weight:850;color:var(--green)}
+.curiosity-event-meta{font-size:17px;color:var(--ink);font-weight:750}
+.curiosity-event-card a,.curiosity-place-card a{display:inline-flex;align-items:center;min-height:44px;margin-top:auto;color:var(--green);font-size:18px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.curiosity-mini-title{margin:1.4rem 0 .7rem;font-size:24px;color:var(--ink)}
+.curiosity-resource-links{display:flex;flex-wrap:wrap;gap:10px}
+.curiosity-resource-links a{display:inline-flex;align-items:center;min-height:45px;padding:.5rem .9rem;border-radius:100px;color:var(--ink);border:1px solid var(--line);background:var(--surface-raised);font-size:18px;font-weight:750;text-decoration:none}
+.curiosity-note{margin:.8rem 0 0;color:var(--muted);font-size:17px}
+.curiosity-filter-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 1.1rem}
+.curiosity-filter-row button{border:1.5px solid var(--line);background:var(--surface-raised);color:var(--ink);padding:9px 17px;cursor:pointer;border-radius:100px;font-size:18px;font-weight:800}
+.curiosity-filter-row button.active{background:var(--green);border-color:var(--green);color:#fff}
+.curiosity-place-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.curiosity-place-card .curiosity-place-sub{color:var(--green);font-size:17px;font-weight:850}
+.curiosity-place-tags{display:flex;gap:6px;flex-wrap:wrap}
+.curiosity-place-tags span{font-size:15px;font-weight:750;color:var(--ink);background:var(--green-soft);padding:4px 9px;border-radius:99px;border:1px solid var(--line)}
+.curiosity-history-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.curiosity-history-card h3{color:var(--ink);font-size:24px}
+.curiosity-history-card summary{cursor:pointer;color:var(--green);font-weight:850;font-size:18px}
+.curiosity-history-card ul{list-style:disc;padding-left:1.25rem;margin:.8rem 0 .5rem}
+.curiosity-history-card li{margin:.3rem 0;color:var(--ink)}
+.curiosity-search-label{display:block;font-weight:850;color:var(--ink);margin:0 0 .6rem}
+.curiosity-search-label + input{margin-bottom:1rem}
+.curiosity-empty{padding:20px;border:1px dashed var(--line);border-radius:14px;background:var(--surface-raised);color:var(--muted);grid-column:1/-1}
+.curiosity-sunday-section{display:grid;grid-template-columns:1.4fr .7fr;align-items:center;gap:2rem;padding:clamp(24px,4vw,43px);margin:2rem 0;border-radius:24px;background:linear-gradient(130deg,#092d3e,#15534a);border:2px solid #d0b071;color:#fff9e7}
+.curiosity-sunday-section .curiosity-overline{color:#edd49a}
+.curiosity-sunday-section h2{font-size:clamp(32px,4vw,46px);color:#fff9e7;margin:.4rem 0 1rem}
+.curiosity-sunday-section p{color:#f5ead5;margin-top:.55rem}
+.curiosity-sunday-flow{display:grid;gap:12px}
+.curiosity-sunday-flow span{display:flex;align-items:center;gap:15px;background:#ffffff14;border:1px solid #d7bf8a8c;padding:10px 16px;border-radius:14px;font-size:20px;font-weight:800}
+.curiosity-sunday-flow strong{display:grid;place-items:center;border-radius:50%;height:42px;width:42px;flex:none;background:#e7c783;color:#14333f}
+.curiosity-page.is-large-type #main{font-size:24px}
+.curiosity-page.is-large-type #main p,.curiosity-page.is-large-type #main li,.curiosity-page.is-large-type #main .curiosity-card-grid .curiosity-prompt,.curiosity-page.is-large-type #main .curiosity-choice-status{font-size:24px}
+.curiosity-page.is-large-type #main .curiosity-track,.curiosity-page.is-large-type #main .curiosity-cost,.curiosity-page.is-large-type #main .curiosity-place-tags span{font-size:20px}
+@media(max-width:1050px){.curiosity-page .curiosity-event-grid,.curiosity-page .curiosity-place-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.curiosity-hero-mark{display:none}}
+@media(max-width:720px){.curiosity-page .curiosity-hero{grid-template-columns:minmax(0,1fr);padding:26px 20px}.curiosity-page .curiosity-card-grid,.curiosity-page .curiosity-history-grid,.curiosity-page .curiosity-event-grid,.curiosity-page .curiosity-place-grid,.curiosity-sunday-section{grid-template-columns:minmax(0,1fr)}.curiosity-page .curiosity-hero-actions a{width:100%}.curiosity-page .curiosity-section{margin:1.65rem 0}.curiosity-page .curiosity-overline{font-size:15px}.curiosity-page .curiosity-week-pill{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.curiosity-page *, .curiosity-page *:before,.curiosity-page *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
