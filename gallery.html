@@ -92,8 +92,9 @@
             color: var(--muted);
         }
         .photo-card { display: block; color: inherit; text-decoration: none; }
-        .photo-card.album-chooser { cursor: pointer; border:0; font:inherit; text-align:left; width:100%; padding:0; }
-        .photo-card.album-chooser:hover { transform:translateY(-4px); }
+        .photo-card.album-pending { cursor: default; }
+        .photo-card.album-pending:hover { transform: none; }
+        .photo-card.album-pending .album-status { color: var(--muted); }
         .photo-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
         .album-status { display: block; margin-top: 1rem; color: var(--green); font-size: .85rem; font-weight: 700; }
         .gallery-subtitle { margin-bottom: 1rem; }
@@ -125,19 +126,6 @@
         .photo-frame.album-date-cover { height: 128px; gap: .3rem; padding: 1rem; background: linear-gradient(128deg,var(--hero-a),var(--hero-b),var(--hero-c)); color: var(--on-hero); }
         .album-year-text { font: 700 clamp(1.9rem,4vw,3rem)/1.1 Georgia,serif; color: var(--hero-highlight); }
         .album-category-text { font-size: .73rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
-        .gallery-links-section { margin: 2.5rem 0; padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: var(--surface-raised); }
-        .gallery-links-section p { color: var(--muted); }
-        .album-shared-links { display: flex; flex-wrap: wrap; gap: .75rem; }
-        .album-shared-link { background: var(--green-soft); color: var(--green); font-weight: 700; border: 1px solid var(--line); border-radius: 100px; padding: .8rem 1rem; }
-
-        .gallery-chooser{width:min(650px,calc(100vw - 2rem));max-height:min(86vh,750px);overflow:auto;border:2px solid #bc9858;border-radius:20px;background:var(--surface-raised);color:var(--ink);padding:clamp(1.3rem,4vw,2.7rem);box-shadow:0 30px 90px #07182870}
-        .gallery-chooser::backdrop{background:#081928b3;backdrop-filter:blur(5px)}
-        .gallery-chooser-close{float:right;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:100%;width:42px;height:42px;cursor:pointer;font-size:1.2rem}
-        .gallery-chooser h2{font-size:clamp(1.8rem,3.5vw,2.6rem)}
-        .gallery-chooser p{font-size:1.09rem;line-height:1.65;color:var(--muted)}
-        .gallery-chooser .album-shared-links{margin-top:1.4rem;display:grid}
-        .gallery-chooser .album-shared-link{text-decoration:none;font-size:1.04rem}
-        .album-chooser .album-status{font-size:.98rem}
     </style>
     <link rel="stylesheet" href="page-banners.css">
 </head>
@@ -184,18 +172,7 @@
             </div>
         </div>
         <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
-        <section class="gallery-links-section" aria-labelledby="shared-photo-title">
-            <h2 id="shared-photo-title">Browse our shared photos</h2>
-            <p>Explore the shared Google Photos collections below. We’ll match them to their individual album titles as soon as those links are confirmed.</p>
-            <div id="unmatched-photo-links" class="album-shared-links"></div>
-        </section>
-        <dialog id="gallery-album-chooser" class="gallery-chooser" aria-labelledby="gallery-chooser-title">
-          <form method="dialog"><button type="submit" class="gallery-chooser-close" aria-label="Close photo collection selector">✕</button></form>
-          <span class="eyebrow">MEMORY LANE · GOOGLE PHOTOS</span>
-          <h2 id="gallery-chooser-title">Photo Album</h2>
-          <p>We have three church photo collection links, but their original album-to-card associations have not yet been verified. Choose a collection below. We will connect each card directly once its matching link is confirmed.</p>
-          <div id="gallery-chooser-links" class="album-shared-links"></div>
-        </dialog>
+        <p class="gallery-subtitle" id="album-links-status">Albums will open directly in Google Photos once their individual links have been verified.</p>
         <noscript><p>Enable JavaScript to browse the photo albums.</p></noscript>
     </div>
     <footer>
