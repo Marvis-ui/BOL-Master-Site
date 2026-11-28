@@ -76,7 +76,9 @@ window.BOL_GALLERY_ALBUMS = [
       const u = new URL(value);
       if (u.protocol !== "https:" || u.hostname !== "photos.app.goo.gl" ||
           u.username || u.password || u.search || u.hash) return "";
-      const slug = u.pathname.replace(/^\\/+|\\/+$/g, "");
+      const segments = u.pathname.split("/").filter(Boolean);
+      if (segments.length !== 1) return "";
+      const slug = segments[0];
       return /^[A-Za-z0-9_-]+$/.test(slug) ? u.href : "";
     } catch { return ""; }
   }
