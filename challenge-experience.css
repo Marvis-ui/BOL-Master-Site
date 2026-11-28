@@ -1,4 +1,4 @@
-/* BOL Christmas Bible Challenge — three-stage live experience, 2026.
+/* BOL Annual End-of-Year Bible Challenge — accessible centered scrolls and restored animated banner.
    A faithful, responsive adaptation of the approved scroll / identity / veil mockups. */
 :root{--xc-ink:#0b303a;--xc-navy:#071c31;--xc-teal:#064c46;--xc-gold:#d8a852;--xc-parchment:#fff0c9}
 html{scroll-behavior:smooth}
@@ -7,11 +7,11 @@ body.challenge-experience{background:radial-gradient(circle at 92% 26%,#16475b 0
 .challenge-experience .site-header .logo-name,.challenge-experience .site-header a{color:#fff5df}
 .challenge-experience .site-header .theme-btn{border-color:#b99559;color:#f5dbab}
 .challenge-experience #main.container{max-width:1440px;padding-left:clamp(1rem,3vw,3rem);padding-right:clamp(1rem,11vw,10rem)}
-.challenge-experience .challenge-intro{min-height:250px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;margin:1.1rem 0 1.7rem;padding:clamp(1.5rem,4vw,3rem);border:1px solid #b99354;border-radius:22px;color:#fff8e9;background-image:url("images/challenge-nativity.svg"),radial-gradient(circle at 77% 22%,#20506a 0%,transparent 41%),radial-gradient(circle at 15% 3%,#0b3c4d 0%,transparent 45%),linear-gradient(120deg,#051929,#0e334b 70%,#071722);background-position:100% 60%,center,center,center;background-size:auto 115%,cover,cover,cover;background-repeat:no-repeat;box-shadow:0 20px 45px #020d1f4d}
-.challenge-experience .challenge-intro:before{opacity:.38;pointer-events:none}
-.challenge-experience .challenge-intro:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff2c6 .8px,transparent 1px);background-size:62px 59px;opacity:.20}
+.challenge-experience .challenge-intro{min-height:320px;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate;overflow:hidden;margin:1.1rem 0 1.7rem;padding:clamp(1.5rem,4vw,3.3rem);border:2px solid #c6a063;border-radius:25px;color:#fff8e9;background:radial-gradient(circle at 82% 20%,#3b5d8285,transparent 50%),linear-gradient(120deg,#0c203b,#0d3152 55%,#07162c);box-shadow:0 20px 50px #102b4140}
+.challenge-experience .challenge-intro:before{position:absolute;content:"";inset:-40%;z-index:0;opacity:1;pointer-events:none;background:conic-gradient(from 0deg,transparent 0deg,#e7c88420 15deg,transparent 35deg,transparent 180deg,#d1a75c1f 200deg,transparent 225deg);animation:challengeSweep 20s linear infinite}
+.challenge-experience .challenge-intro:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(#fff2c6 1.1px,transparent 1.6px),radial-gradient(#d9b471 .8px,transparent 1.3px);background-size:67px 65px,113px 119px;background-position:0 0,31px 45px;opacity:.24}
 .challenge-experience .challenge-kicker{position:relative;z-index:1;color:#e5bc75;letter-spacing:.23em;font-size:.9rem}
-.challenge-experience .challenge-intro h1{position:relative;z-index:1;font:700 clamp(2.2rem,5.4vw,4.3rem)/1.13 Georgia,serif;color:#f8edd8;max-width:16ch;text-shadow:0 2px 8px #0009;margin:.7rem 0}
+.challenge-experience .challenge-intro h1{position:relative;z-index:1;font:750 clamp(2.3rem,4.5vw,4.1rem)/1.12 Georgia,serif;color:#f8edd8;max-width:24ch;text-shadow:0 2px 8px #0009;margin:.7rem 0}
 .challenge-experience .challenge-intro h1 em{color:#f0d19a;font-style:normal}
 .challenge-experience .challenge-subtitle{position:relative;z-index:1;color:#f1d8ac;font-size:clamp(1rem,2vw,1.35rem);font-style:italic}
 .challenge-experience .challenge-lede{position:relative;z-index:1;color:#f5ecda!important;font-size:1.02rem;max-width:52ch}
@@ -50,11 +50,11 @@ body.challenge-experience{background:radial-gradient(circle at 92% 26%,#16475b 0
 .challenge-floating-nav .active span{color:#122e38}
 
 /* Animated parchment scroll windows. */
-.challenge-scroll-dialog{inset:0;position:fixed;width:min(840px,calc(100vw - 65px));max-width:none;height:auto;max-height:calc(95dvh - 20px);padding:0;overflow:visible;border:0;background:transparent;color:#18313b;box-shadow:none}
+dialog.challenge-scroll-dialog{position:fixed;inset:auto;top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);margin:0;width:min(840px,calc(100vw - 110px));max-width:none;height:auto;max-height:calc(100dvh - 132px);padding:0;overflow:visible;border:0;background:transparent;color:#18313b;box-shadow:none}
 .challenge-scroll-dialog::backdrop{background:#061221c9;backdrop-filter:blur(6px)}
 .challenge-scroll-dialog[open] .challenge-scroll-sheet{animation:xc-unfurl .84s cubic-bezier(.14,.82,.22,1) both}
 .challenge-scroll-dialog[open] .challenge-scroll-inner{animation:xc-ink .55s .38s backwards}
-.challenge-scroll-sheet{position:relative;display:flex;flex-direction:column;max-height:calc(95dvh - 28px);background:#f9e3b6 url("images/challenge-parchment.svg") center/100% 100% no-repeat;padding:clamp(1.1rem,3vw,2.3rem) clamp(2.3rem,7vw,5.4rem);border:2px solid #c18e4b;border-radius:8px;box-shadow:inset 0 0 25px #bc874d60,0 22px 70px #0009;isolation:isolate}
+.challenge-scroll-sheet{position:relative;display:flex;flex-direction:column;max-height:calc(100dvh - 132px);background:#f9e3b6 url("images/challenge-parchment.svg") center/100% 100% no-repeat;padding:clamp(1.1rem,3vw,2.3rem) clamp(2.3rem,7vw,5.4rem);border:2px solid #c18e4b;border-radius:8px;box-shadow:inset 0 0 25px #bc874d60,0 22px 70px #0009;isolation:isolate}
 .challenge-scroll-sheet:after{position:absolute;content:"";inset:6px 20px;pointer-events:none;border:1px solid #e2bb7a44;border-radius:12px;z-index:-1}
 .challenge-scroll-post{position:absolute;top:-24px;bottom:-24px;width:33px;border-radius:16px;background:linear-gradient(90deg,#522a12 0%,#a46527 13%,#e3b368 31%,#fbe3ab 53%,#ac6d34 73%,#4d280e 100%);box-shadow:inset -6px 0 12px #5d2c1a80,2px 0 7px #3c22158c;z-index:3}
 .challenge-scroll-post.left{left:-19px}
@@ -95,7 +95,7 @@ body.challenge-experience{background:radial-gradient(circle at 92% 26%,#16475b 0
 
 /* Welcome overlay. */
 #challenge-welcome-scroll{width:min(750px,calc(100vw - 70px))}
-#challenge-welcome-scroll .challenge-scroll-sheet{min-height:min(720px,90dvh);justify-content:center}
+#challenge-welcome-scroll .challenge-scroll-sheet{min-height:min(660px,calc(100dvh - 132px));justify-content:center}
 .xc-welcome{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;padding:.4rem}
 .xc-welcome .xc-nativity{display:block;width:min(310px,75%);height:150px;object-fit:contain;filter:sepia(.45) saturate(.8)}
 .xc-welcome .xc-flourish{font-size:1.8rem;letter-spacing:.5em;color:#b28742}
@@ -106,8 +106,8 @@ body.challenge-experience{background:radial-gradient(circle at 92% 26%,#16475b 0
 .xc-glimmer{position:absolute;inset:-15px;pointer-events:none;z-index:4;background:radial-gradient(circle at 5% 36%,#fff4bbdd 0 2px,transparent 3px),radial-gradient(circle at 91% 72%,#fff4bbdd 0 3px,transparent 4px),radial-gradient(circle at 56% 2%,#fff3d4 0 2px,transparent 3px);animation:xc-glint 3s ease-in-out infinite}
 
 /* Identity scroll, with existing secure signup/recovery controls mounted inside. */
-#challenge-identity-modal{width:min(650px,calc(100vw - 70px));left:auto;right:clamp(130px,10vw,190px);margin-block:auto;margin-left:0;margin-right:0}
-#challenge-identity-modal .challenge-scroll-sheet{max-height:min(94dvh,920px)}
+#challenge-identity-modal{width:min(720px,calc(100vw - 110px))}
+#challenge-identity-modal .challenge-scroll-sheet{max-height:calc(100dvh - 132px)}
 #challenge-identity-modal .challenge-scroll-inner{padding:0 .35rem;max-height:75dvh;overflow:auto}
 #challenge-identity-modal .challenge-scroll-heading{padding-bottom:.75rem}
 #challenge-identity-modal .challenge-scroll-heading h2{font-size:clamp(1.8rem,3.5vw,2.7rem)}
@@ -131,6 +131,86 @@ body.challenge-experience{background:radial-gradient(circle at 92% 26%,#16475b 0
 @keyframes xc-ink{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
 @keyframes xc-glint{0%,100%{opacity:.28}50%{opacity:.85}}
 @media (max-width:1160px){.challenge-experience #main.container{padding-right:clamp(1rem,3vw,2.5rem)}.challenge-floating-nav{right:8px;width:112px}.challenge-floating-nav a,.challenge-floating-nav button{font-size:.72rem;min-height:41px;padding:0 8px}}
-@media (max-width:800px){#challenge-identity-modal{left:0;right:0;margin:auto}.challenge-experience #main.container{padding-left:1rem;padding-right:1rem}.challenge-floating-nav{top:auto;bottom:0;left:0;right:0;width:auto;transform:none;display:flex;justify-content:space-around;gap:3px;padding:.45rem;background:#082d34ee;backdrop-filter:blur(9px);z-index:450}.challenge-floating-nav a,.challenge-floating-nav button{display:grid;justify-items:center;gap:1px;font-size:.63rem;text-align:center;flex:1;min-width:0;line-height:1.1;padding:.35rem .1rem;border-radius:12px}.challenge-floating-nav a span,.challenge-floating-nav button span{font-size:1rem}.challenge-floating-nav a:hover{transform:none}.challenge-experience #main{padding-bottom:5rem}.challenge-experience .challenge-intro{background-size:auto 78%,cover,cover,cover;background-position:120% top,center,center,center;min-height:270px}.challenge-experience .challenge-intro h1{max-width:13ch}.challenge-scroll-dialog{width:calc(100vw - 44px)}.challenge-scroll-sheet{padding:1.3rem 2rem}.challenge-scroll-post{width:24px;top:-12px;bottom:-12px}.challenge-scroll-post.left{left:-12px}.challenge-scroll-post.right{right:-12px}.challenge-scroll-post:before,.challenge-scroll-post:after{width:38px;left:-7px;height:14px}.challenge-scroll-post .finial{left:4px;width:16px;height:22px}.challenge-scroll-post .finial.top{top:-21px}.challenge-scroll-post .finial.bottom{bottom:-21px}.challenge-scroll-dialog button.xc-close{right:20px;top:10px}}
+@media (max-width:800px){#challenge-identity-modal{width:calc(100vw - 48px)}.challenge-experience #main.container{padding-left:1rem;padding-right:1rem}.challenge-floating-nav{top:auto;bottom:0;left:0;right:0;width:auto;transform:none;display:flex;justify-content:space-around;gap:3px;padding:.45rem;background:#082d34ee;backdrop-filter:blur(9px);z-index:450}.challenge-floating-nav a,.challenge-floating-nav button{display:grid;justify-items:center;gap:1px;font-size:.63rem;text-align:center;flex:1;min-width:0;line-height:1.1;padding:.35rem .1rem;border-radius:12px}.challenge-floating-nav a span,.challenge-floating-nav button span{font-size:1rem}.challenge-floating-nav a:hover{transform:none}.challenge-experience #main{padding-bottom:5rem}.challenge-experience .challenge-intro{background-size:auto 78%,cover,cover,cover;background-position:120% top,center,center,center;min-height:270px}.challenge-experience .challenge-intro h1{max-width:13ch}.challenge-scroll-dialog{width:calc(100vw - 44px)}.challenge-scroll-sheet{padding:1.3rem 2rem}.challenge-scroll-post{width:24px;top:-12px;bottom:-12px}.challenge-scroll-post.left{left:-12px}.challenge-scroll-post.right{right:-12px}.challenge-scroll-post:before,.challenge-scroll-post:after{width:38px;left:-7px;height:14px}.challenge-scroll-post .finial{left:4px;width:16px;height:22px}.challenge-scroll-post .finial.top{top:-21px}.challenge-scroll-post .finial.bottom{bottom:-21px}.challenge-scroll-dialog button.xc-close{right:20px;top:10px}}
 @media (max-width:580px){.challenge-experience .challenge-intro{min-height:275px;padding:1.2rem;background-size:auto 68%,cover,cover,cover;background-position:150% top,center,center,center}.challenge-experience .challenge-intro h1{font-size:2rem}.challenge-experience .challenge-meta{gap:.3rem}.challenge-experience .challenge-meta span{font-size:.58rem}.challenge-experience .challenge-panel{padding:1.1rem}.challenge-experience .challenge-door{min-height:68px}.challenge-scroll-dialog,#challenge-welcome-scroll,#challenge-identity-modal{width:calc(100vw - 32px);max-height:calc(97dvh - 16px)}.challenge-scroll-sheet,#challenge-welcome-scroll .challenge-scroll-sheet{padding:1rem 1.3rem;max-height:calc(97dvh - 16px);min-height:0}.challenge-scroll-dialog .challenge-scroll-heading h2{font-size:1.65rem;padding-right:15px}.challenge-scroll-dialog .challenge-scroll-steps li{grid-template-columns:28px 1fr;gap:.4rem;padding:.5rem}.challenge-scroll-dialog .challenge-scroll-steps .xc-step-icon{display:none}.challenge-scroll-dialog .challenge-scroll-steps li strong{font-size:1.06rem}.challenge-scroll-dialog .challenge-scroll-steps li p{font-size:1.04rem;line-height:1.42}.challenge-scroll-dialog .challenge-scroll-actions label{font-size:.83rem;padding:.5rem}.challenge-scroll-dialog button.xc-primary{font-size:1rem;min-height:48px}.xc-welcome .xc-nativity{height:110px}.xc-welcome h2 strong{font-size:2.4rem}.xc-welcome p{font-size:1rem}.challenge-scroll-dialog button.xc-close{top:4px;right:15px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.challenge-scroll-dialog[open] .challenge-scroll-sheet,.challenge-scroll-dialog[open] .challenge-scroll-inner,.xc-glimmer{animation:none!important}.challenge-experience .challenge-door,.challenge-floating-nav a{transition:none!important}}
+
+
+/* Accessibility and centering corrections — 28 November 2026. 20px CSS = 15pt at standard scale. */
+.challenge-experience .challenge-intro > *{position:relative;z-index:1}
+.challenge-experience{font-size:20px}
+.challenge-experience .challenge-intro .challenge-kicker,
+.challenge-experience .challenge-intro .challenge-lede,
+.challenge-experience .challenge-intro .challenge-meta span,
+.challenge-experience .challenge-heading p,
+.challenge-experience .challenge-door small,
+.challenge-experience .challenge-disclaimer,
+.challenge-experience .challenge-rule-grid article p,
+.challenge-experience .challenge-board-note,
+.challenge-experience .challenge-board-status,
+.challenge-experience .challenge-board-header,
+.challenge-experience .challenge-board-empty,
+.challenge-experience .challenge-case p{font-size:20px!important;line-height:1.55}
+.challenge-experience .challenge-intro .challenge-subtitle{font-size:clamp(21px,2.2vw,25px)}
+.challenge-experience .challenge-floating-nav{width:190px}
+.challenge-experience .challenge-floating-nav a,
+.challenge-experience .challenge-floating-nav button{font-size:20px!important;line-height:1.2;min-height:55px;padding:7px 14px;white-space:normal}
+.challenge-experience .challenge-floating-nav a span,
+.challenge-experience .challenge-floating-nav button span{font-size:23px}
+.challenge-experience .challenge-scroll-dialog .challenge-scroll-heading p,
+.challenge-experience .challenge-scroll-dialog .challenge-scroll-steps li,
+.challenge-experience .challenge-scroll-dialog .challenge-scroll-steps li strong,
+.challenge-experience .challenge-scroll-dialog .challenge-scroll-steps li p,
+.challenge-experience .challenge-scroll-dialog .challenge-scroll-safety,
+.challenge-experience .challenge-scroll-dialog .challenge-scroll-actions label,
+.challenge-experience .challenge-scroll-dialog .challenge-scroll-actions #challenge-scroll-hint,
+.challenge-experience .challenge-scroll-dialog .challenge-scroll-actions .challenge-deadline,
+.challenge-experience .challenge-scroll-dialog .challenge-scroll-bottom,
+.challenge-experience .challenge-scroll-dialog .xc-welcome p,
+.challenge-experience .challenge-scroll-dialog .xc-device-note,
+.challenge-experience .challenge-scroll-dialog .challenge-scroll-heading .eyebrow,
+.challenge-experience .challenge-scroll-dialog .challenge-account p,
+.challenge-experience .challenge-scroll-dialog .challenge-account label,
+.challenge-experience .challenge-scroll-dialog .challenge-account-note,
+.challenge-experience .challenge-scroll-dialog .challenge-account-form button,
+.challenge-experience .challenge-scroll-dialog .challenge-account-form input,
+.challenge-experience .challenge-scroll-dialog .challenge-text-button,
+.challenge-experience .challenge-scroll-dialog .challenge-code-confirm,
+.challenge-experience .challenge-scroll-dialog .xc-identity-field small,
+.challenge-experience .challenge-scroll-dialog .xc-identity-field strong,
+.challenge-experience .challenge-scroll-dialog .xc-identity-success,
+.challenge-experience .challenge-scroll-dialog .challenge-code-display{font-size:20px!important;line-height:1.52}
+.challenge-experience .challenge-scroll-dialog .challenge-scroll-heading h2{font-size:clamp(32px,4vw,50px)}
+.challenge-experience .challenge-scroll-dialog .xc-welcome h2{font-size:clamp(29px,4vw,41px)}
+.challenge-experience .challenge-scroll-dialog .xc-welcome h2 strong{font-size:clamp(36px,5.25vw,59px);line-height:1.07;overflow-wrap:break-word}
+.challenge-experience .challenge-scroll-dialog button.xc-primary{font-size:21px;line-height:1.3;min-height:54px}
+.challenge-experience .challenge-scroll-dialog .challenge-scroll-steps li{gap:.65rem;padding:.65rem .8rem}
+.challenge-experience .challenge-scroll-dialog .challenge-scroll-steps li p{font-style:normal}
+.challenge-experience .challenge-scroll-dialog .challenge-scroll-actions{padding-top:.85rem}
+.challenge-experience .challenge-scroll-dialog .challenge-scroll-inner{min-height:0;overflow-y:auto}
+@media(max-width:1160px){
+ .challenge-experience .challenge-floating-nav{width:180px;right:8px}
+ .challenge-experience #main.container{padding-right:clamp(1rem,17vw,12rem)}
+}
+@media(max-width:800px){
+ dialog.challenge-scroll-dialog{width:calc(100vw - 48px);max-height:calc(100dvh - 88px)}
+ .challenge-scroll-sheet,
+ #challenge-identity-modal .challenge-scroll-sheet{max-height:calc(100dvh - 88px)}
+ #challenge-welcome-scroll .challenge-scroll-sheet{min-height:min(620px,calc(100dvh - 88px))}
+ #challenge-identity-modal{width:calc(100vw - 48px)}
+ .challenge-experience #main.container{padding-right:1rem}
+ .challenge-experience .challenge-floating-nav{top:auto;left:0;right:0;bottom:0;transform:none;width:auto;display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;gap:.3rem;padding:.35rem .55rem;max-width:100vw}
+ .challenge-experience .challenge-floating-nav a,
+ .challenge-experience .challenge-floating-nav button{flex:none;min-width:113px;scroll-snap-align:start;min-height:62px;font-size:20px!important;padding:5px 8px}
+}
+@media(max-width:580px){
+ .challenge-experience .challenge-intro{background:radial-gradient(circle at 82% 20%,#3b5d8285,transparent 50%),linear-gradient(120deg,#0c203b,#0d3152 55%,#07162c);min-height:295px}
+ .challenge-experience .challenge-intro h1{font-size:clamp(34px,7vw,42px)}
+ .challenge-experience .challenge-scroll-dialog .challenge-scroll-steps li{grid-template-columns:34px 1fr}
+ .challenge-experience .challenge-scroll-dialog .challenge-scroll-steps li strong,
+ .challenge-experience .challenge-scroll-dialog .challenge-scroll-steps li p{font-size:20px!important}
+ .challenge-experience .challenge-scroll-dialog .challenge-scroll-sheet{padding:1.1rem 1.3rem}
+ .challenge-experience .challenge-scroll-dialog .xc-welcome .xc-nativity{height:95px}
+ .challenge-experience .challenge-scroll-dialog .challenge-scroll-heading h2{font-size:clamp(29px,6vw,37px)}
+}
+@media(prefers-reduced-motion:reduce){.challenge-experience .challenge-intro:before{animation:none!important}}
