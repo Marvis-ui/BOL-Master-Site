@@ -2,16 +2,14 @@
  * Open-Meteo current conditions, central Vienna (48.2082 N, 16.3738 E).
  * No geolocation, API key, tracking, configurator or third-party snow script.
  * If current weather data is unavailable, never simulate snowfall.
- * The subtle seasonal border remains visible in Vienna's winter months.
+ * No frost is shown on mild, snow-free days, even during winter months.
  */
 (() => {
   "use strict";
   if (window.__BOL_VIENNA_WEATHER_ACTIVE) return;
   window.__BOL_VIENNA_WEATHER_ACTIVE = true;
   const stage = document.querySelector(".bol-welcome-stage, .page-header.photo-banner, .challenge-intro, .curiosity-hero, .page-header, .hero, .site-header") || document.querySelector("main");
-  // A gentle winter motif stays visible on every BOL page from November through
-  // February, even when Vienna is above freezing or the weather feed is offline.
-  // Actual animated snowfall and stronger frost still depend on live weather.
+  // We retain a season attribute for compatibility; effects depend only on live weather.
   const winterMonths = new Set([11, 12, 1, 2]);
   function updateSeason(){
     const month = Number(new Intl.DateTimeFormat("en-US", {timeZone:"Europe/Vienna",month:"numeric"}).format(new Date()));
@@ -22,10 +20,16 @@
   const REFRESH_MS = 15 * 60 * 1000;
   const STALE_MS = 30 * 60 * 1000;
   const SNOW_CODES = new Set([71, 73, 75, 77, 85, 86]);
-  const stageIce = document.createElement("div");
-  stageIce.className = "bol-weather-ice";
-  stageIce.setAttribute("aria-hidden", "true");
-  if (stage) { stage.classList.add("bol-weather-anchor"); stage.appendChild(stageIce); }
+  if (stage) stage.classList.add("bol-weather-anchor");
+  const frostLayer = document.createElement("div");
+  frostLayer.className = "bol-weather-frost-layer";
+  frostLayer.setAttribute("aria-hidden", "true");
+  for (const corner of ["tl","tr","bl","br"]) {
+    const crystal = document.createElement("span");
+    crystal.className = "bol-weather-frost-corner bol-weather-frost-corner--" + corner;
+    frostLayer.appendChild(crystal);
+  }
+  document.body.appendChild(frostLayer);
   const snowfall = document.createElement("div");
   snowfall.className = "bol-weather-snowfall";
   snowfall.setAttribute("aria-hidden", "true");
@@ -57,18 +61,18 @@
   }
   function prepareSnowflakes() {
     if (snowfall.childElementCount > 0) return;
-    const count = window.innerWidth <= 650 ? 22 : 46;
+    const count = window.innerWidth <= 650 ? 14 : 28;
     const glyphs = ["❄", "✻", "❅", "•", "❆", "·"];
     const fragment = document.createDocumentFragment();
     for (let i = 0; i < count; i++) {
       const flake = document.createElement("span");
       flake.className = "bol-weather-snowflake";
       flake.textContent = glyphs[i % glyphs.length];
-      const size = 6 + Math.floor(seeded(i, 2) * 15);
-      const duration = (10 + seeded(i, 3) * 14).toFixed(2);
+      const size = 5 + Math.floor(seeded(i, 2) * 9);
+      const duration = (14 + seeded(i, 3) * 12).toFixed(2);
       const delay = (-seeded(i, 4) * 27).toFixed(2);
-      const opacity = (.23 + seeded(i, 5) * .49).toFixed(2);
-      const drift = Math.round((seeded(i, 6) * 2 - 1) * 110);
+      const opacity = (.16 + seeded(i, 5) * .28).toFixed(2);
+      const drift = Math.round((seeded(i, 6) * 2 - 1) * 65);
       const initial = Math.round(seeded(i, 7) * 90);
       flake.style.setProperty("--flake-x", (seeded(i, 1) * 100).toFixed(2) + "%");
       flake.style.setProperty("--flake-size", size + "px");
