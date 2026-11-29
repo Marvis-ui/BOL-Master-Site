@@ -860,26 +860,21 @@ button.planner-event{cursor:pointer}button.planner-event:hover{outline:1px solid
 @media(prefers-reduced-motion:reduce){.home-photo-hero>img,.hero-rays:before,.hero-glow,.hero-light-sweep:after,.home-photo-hero .home-welcome-copy h1,.home-photo-hero .home-welcome-copy p,.home-photo-hero .hero-actions{animation:none}}
 
 @media (max-width: 720px) {
-    .site-header {
-        position: relative;
-    }
-
     .site-header .logo,
     .site-header .theme-switch {
         max-width: 100%;
         flex-wrap: wrap;
     }
 
-    .site-header .site-nav .nav-more[open] {
-        flex-basis: 100%;
-        min-width: 0;
+    .site-header .site-nav .nav-more {
+        position: static;
     }
 
     .site-header .site-nav .nav-more-menu {
-        position: static;
-        width: 100%;
-        max-width: 100%;
-        margin-block: .25rem;
+        position: absolute;
+        inset: 100% .85rem auto;
+        width: auto;
+        max-width: none;
     }
 
     .site-header .site-nav .nav-more-menu a {
