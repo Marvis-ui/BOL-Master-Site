@@ -5,6 +5,11 @@
 const form=document.getElementById("bol-contact-form");
 if(!form)return;
 const topic=document.getElementById("topic");
+// Keep the information panel compact: opening one item closes the others.
+const disclosures=[...document.querySelectorAll(".contact-disclosure")];
+disclosures.forEach(detail=>detail.addEventListener("toggle",()=>{
+  if(detail.open)disclosures.forEach(other=>{if(other!==detail&&other.open)other.open=false;});
+}));
 const tiles=[...document.querySelectorAll(".contact-topic")];
 function selectTopic(value){
   if([...topic.options].some(option=>option.value===value))topic.value=value;
