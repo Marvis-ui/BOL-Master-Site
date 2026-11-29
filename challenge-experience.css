@@ -316,3 +316,34 @@ body.challenge-experience .challenge-floating-nav #challenge-nav-welcome:hover{
 @media(prefers-reduced-motion:reduce){
   body.challenge-experience #challenge-doors .challenge-door.challenge-day-glow{animation:none!important}
 }
+
+@media (max-width: 720px) {
+    #challenge-rules-scroll .challenge-scroll-sheet {
+        height: calc(100dvh - 88px);
+        display: grid;
+        grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+        row-gap: .65rem;
+    }
+
+    #challenge-rules-scroll #challenge-scroll-body,
+    #challenge-rules-scroll .challenge-scroll-actions {
+        height: auto;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-wrap: anywhere;
+        overscroll-behavior: contain;
+    }
+
+    #challenge-rules-scroll .challenge-scroll-actions {
+        position: static;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        border-top: 1px solid #c7ad7d;
+    }
+
+    #challenge-rules-scroll .challenge-scroll-actions > * {
+        flex: none;
+    }
+}
