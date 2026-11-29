@@ -9,35 +9,51 @@
     
     <link rel="stylesheet" href="page-banners.css">
 <link rel="stylesheet" href="contact-redesign.css?v=20261129-6">
-<!-- Contact left-panel theme: page-level critical styling avoids stale external stylesheet colours. -->
-<style id="bol-contact-forest-theme">
-  body.contact-experience #main .contact-grid > section.info-card {
-    background: #193f34 !important;
-    background-image: linear-gradient(145deg, #183c33 0%, #204a3d 65%, #285445 100%) !important;
-    border-color: #486c5b !important;
-    color: #f5f6ec !important;
+<style id="contact-theme-colors">
+  body.contact-experience {
+    --contact-ink: var(--ink);
+    --contact-muted: var(--muted);
+    --contact-deep: var(--hero-a);
+    --contact-gold: var(--accent);
+    --contact-line: var(--line);
+    --contact-soft: var(--accent-soft);
+    --contact-white: var(--surface);
   }
-  body.contact-experience #main .info-card .contact-left-head h2 {
-    color: #fff7e9 !important;
+  #main .contact-grid > .info-card {
+    background: linear-gradient(145deg, var(--hero-a), var(--hero-b));
+    border-color: var(--hero-b);
+    color: var(--on-hero);
   }
-  body.contact-experience #main .info-card .contact-eyebrow,
-  body.contact-experience #main .info-card .contact-reveal-heading {
-    color: #e9c792 !important;
+  #main .info-card .contact-left-head h2,
+  #main .info-card .contact-left-footer { color: var(--on-hero); }
+  #main .info-card .contact-left-head p:not(.contact-eyebrow) { color: var(--hero-muted); }
+  #main .info-card .contact-eyebrow,
+  #main .info-card .contact-reveal-heading { color: var(--hero-highlight); }
+  #main .contact-footer-dot { background: var(--accent); }
+  #main .contact-essential, #main .contact-disclosure, #main .contact-disclosure-content {
+    color: var(--ink);
+    background: var(--surface);
+    border-color: var(--line);
   }
-  body.contact-experience #main .info-card .contact-left-head p:not(.contact-eyebrow) {
-    color: #e3ebe3 !important;
+  #main .contact-essential strong, #main .contact-summary-copy strong,
+  #main .contact-disclosure-content p, #main .contact-facts dd { color: var(--ink); }
+  #main .contact-disclosure-content a, #main .contact-request-help a,
+  #main .contact-essential svg { color: var(--hero-b); }
+  #main .contact-line-icon, #main .contact-disclosure > summary::after,
+  #main .contact-topic-icon, #main button.contact-topic[aria-pressed="true"] .contact-topic-icon {
+    background: var(--accent-soft);
+    color: var(--hero-a);
+    border-color: var(--line);
   }
-  body.contact-experience #main .info-card .contact-left-footer {
-    color: #f1f5eb !important;
-    border-top-color: rgba(255,255,255,.24) !important;
+  #main .contact-disclosure[open] > summary, #main .contact-disclosure > summary:hover,
+  #main button.contact-topic:hover, #main button.contact-topic[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
   }
-  body.contact-experience #main .info-card .contact-essential,
-  body.contact-experience #main .info-card .contact-disclosure {
-    background: #fffdf7 !important;
-  }
-  body.contact-experience #main .info-card .contact-essential strong,
-  body.contact-experience #main .info-card .contact-summary-copy strong {
-    color: #173b36 !important;
+  #main .contact-directions, #main .submit-btn {
+    background: linear-gradient(95deg, var(--hero-b), var(--hero-a));
+    border-color: var(--hero-a);
+    color: var(--on-hero);
   }
 </style>
     
