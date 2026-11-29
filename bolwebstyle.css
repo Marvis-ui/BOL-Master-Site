@@ -858,3 +858,49 @@ button.planner-event{cursor:pointer}button.planner-event:hover{outline:1px solid
 .upcoming-section .upcoming-more{margin-top:.6rem}
 @media(max-width:560px){.upcoming-section{padding:.9rem}.upcoming-slider{padding:0 12px}.upcoming-section .upcoming-card{flex-basis:87%}.hero-rays:before{top:-60vw}}
 @media(prefers-reduced-motion:reduce){.home-photo-hero>img,.hero-rays:before,.hero-glow,.hero-light-sweep:after,.home-photo-hero .home-welcome-copy h1,.home-photo-hero .home-welcome-copy p,.home-photo-hero .hero-actions{animation:none}}
+
+@media (max-width: 720px) {
+    .site-header {
+        position: relative;
+    }
+
+    .site-header .logo,
+    .site-header .theme-switch {
+        max-width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .site-header .site-nav .nav-more[open] {
+        flex-basis: 100%;
+        min-width: 0;
+    }
+
+    .site-header .site-nav .nav-more-menu {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+        margin-block: .25rem;
+    }
+
+    .site-header .site-nav .nav-more-menu a {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    main .section-heading {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    body.challenge-experience nav.challenge-floating-nav {
+        position: static;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    body.challenge-experience nav.challenge-floating-nav > * {
+        flex: 1 1 8rem;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
