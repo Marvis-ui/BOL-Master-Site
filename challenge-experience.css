@@ -215,10 +215,7 @@ dialog.challenge-scroll-dialog{position:fixed;inset:auto;top:50%;left:50%;right:
 }
 @media(prefers-reduced-motion:reduce){.challenge-experience .challenge-intro:before{animation:none!important}}
 
-/* BOL fixed challenge theme & current veil — 28 November 2026.
-   Confine overrides to this page so the rest of the BOL website keeps its own saved theme. */
-body.challenge-experience,
-body.challenge-experience[data-theme="olive"]{
+body.challenge-experience[data-theme="midnight"]{
   --ink:#102e3b;
   --muted:#425760;
   --surface:#fffaf0;
@@ -234,32 +231,30 @@ body.challenge-experience[data-theme="olive"]{
   --hero-c:#092a3b;
   --theme-color:#082b32;
 }
-/* An Olive & Clay preference elsewhere must not recolor or obscure this challenge. */
-body.challenge-experience .site-header .theme-switch{display:none!important}
-body.challenge-experience .site-header{background:#082b32!important;color:#fff7df!important;border-bottom:1px solid #cfa865!important}
-body.challenge-experience .site-header .site-nav > a,
-body.challenge-experience .site-header .site-nav .nav-more > summary{
+body.challenge-experience[data-theme="midnight"] .site-header{background:#082b32!important;color:#fff7df!important;border-bottom:1px solid #cfa865!important}
+body.challenge-experience[data-theme="midnight"] .site-header .site-nav > a,
+body.challenge-experience[data-theme="midnight"] .site-header .site-nav .nav-more > summary{
   color:#fff7e5!important;
   background:transparent;
   font-weight:760;
   text-shadow:none!important;
 }
-body.challenge-experience .site-header .site-nav > a:hover,
-body.challenge-experience .site-header .site-nav > a.active,
-body.challenge-experience .site-header .site-nav .nav-more > summary:hover,
-body.challenge-experience .site-header .site-nav .nav-more > summary.active,
-body.challenge-experience .site-header .site-nav .nav-more[open] > summary{
+body.challenge-experience[data-theme="midnight"] .site-header .site-nav > a:hover,
+body.challenge-experience[data-theme="midnight"] .site-header .site-nav > a.active,
+body.challenge-experience[data-theme="midnight"] .site-header .site-nav .nav-more > summary:hover,
+body.challenge-experience[data-theme="midnight"] .site-header .site-nav .nav-more > summary.active,
+body.challenge-experience[data-theme="midnight"] .site-header .site-nav .nav-more[open] > summary{
   background:#f0d7a9!important;
   color:#102c35!important;
 }
-body.challenge-experience .site-header .site-nav .nav-more-menu{
+body.challenge-experience[data-theme="midnight"] .site-header .site-nav .nav-more-menu{
   background:#fffaf0!important;
   border:2px solid #c4a06a!important;
   box-shadow:0 14px 32px #06182670!important;
   z-index:250!important;
 }
-body.challenge-experience .site-header .site-nav .nav-more-menu a,
-body.challenge-experience .site-header .site-nav .nav-more-menu a:visited{
+body.challenge-experience[data-theme="midnight"] .site-header .site-nav .nav-more-menu a,
+body.challenge-experience[data-theme="midnight"] .site-header .site-nav .nav-more-menu a:visited{
   color:#15313c!important;
   background:transparent;
   text-shadow:none!important;
@@ -267,12 +262,32 @@ body.challenge-experience .site-header .site-nav .nav-more-menu a:visited{
   opacity:1!important;
   line-height:1.45;
 }
-body.challenge-experience .site-header .site-nav .nav-more-menu a:hover,
-body.challenge-experience .site-header .site-nav .nav-more-menu a:focus-visible,
-body.challenge-experience .site-header .site-nav .nav-more-menu a.active{
+body.challenge-experience[data-theme="midnight"] .site-header .site-nav .nav-more-menu a:hover,
+body.challenge-experience[data-theme="midnight"] .site-header .site-nav .nav-more-menu a:focus-visible,
+body.challenge-experience[data-theme="midnight"] .site-header .site-nav .nav-more-menu a.active{
   background:#f1dfbd!important;
   color:#082b32!important;
   border-radius:10px;
+}
+
+body.challenge-experience[data-theme="olive"] {
+    background: linear-gradient(155deg, var(--hero-b), var(--hero-a));
+}
+body.challenge-experience[data-theme="olive"] .site-header {
+    background: var(--hero-a);
+    border-color: var(--accent);
+}
+body.challenge-experience[data-theme="olive"] .site-nav .nav-more-menu a { color: var(--ink); }
+body.challenge-experience[data-theme="olive"] .site-nav > a,
+body.challenge-experience[data-theme="olive"] .nav-more > summary { color: var(--on-hero); }
+body.challenge-experience[data-theme="olive"] .site-nav :is(a, summary):is(:hover, .active),
+body.challenge-experience[data-theme="olive"] .nav-more[open] > summary { color: var(--ink); background: var(--accent-soft); }
+.challenge-experience .site-header .theme-btn { color: var(--ink); }
+.challenge-experience .site-header .theme-btn[aria-pressed="true"] { color: var(--on-hero); background: var(--hero-a); }
+body.challenge-experience[data-theme="olive"] :is(.challenge-panel, .challenge-rules, .challenge-leaderboard) {
+    background: var(--surface);
+    border-color: var(--accent);
+    color: var(--ink);
 }
 /* Golden glowing current veil. This is a visual calendar marker, NOT an unlocked question. */
 body.challenge-experience #challenge-doors .challenge-door.challenge-day-glow{

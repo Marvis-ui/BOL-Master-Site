@@ -14,8 +14,6 @@
   const RULES_KEY="bol-challenge-rules-read-2026-v1";
   const RULES_CUTOFF="2026-12-02 00:00"; // After Tuesday 1 December 2026, 23:59 Vienna time.
   let chosenVeil=null,passThrough=false,mustAcknowledge=false,reachedEnd=false,returnFocus=null;
-  // The challenge owns one fixed, high-contrast theme. Do not overwrite the visitor’s site-wide preference.
-  document.body.setAttribute("data-theme","midnight");
 
   function storageRead(key){try{return localStorage.getItem(key)||""}catch{return ""}}
   function storageWrite(key,val){try{localStorage.setItem(key,val)}catch{}}

@@ -83,7 +83,7 @@
 
     // Website-wide Vienna winter effect: only active when Open-Meteo reports snow
     // or temperatures below freezing. No configurator or geolocation access.
-    if (!window.__BOL_WEATHER_BOOTSTRAP) {
+    if (!window.location.pathname.startsWith("/admin/") && !window.__BOL_WEATHER_BOOTSTRAP) {
         window.__BOL_WEATHER_BOOTSTRAP = true;
         if (!document.querySelector('link[href*="home-vienna-weather.css"]')) {
             var weatherStyles = document.createElement("link");
