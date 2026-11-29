@@ -6,218 +6,12 @@
     <title>Contact & Prayer Requests | Beacon of Light Vienna</title>
 <meta name="description" content="Visit Beacon of Light Christian Fellowship in Vienna or prepare a prayer request, visit enquiry or message.">
     <link rel="stylesheet" href="bolwebstyle.css">
-    <style>
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-            gap: 1.75rem;
-            align-items: start;
-        }
-        .info-card {
-            background: linear-gradient(135deg, var(--hero-a) 0%, var(--hero-b) 100%);
-            color: var(--on-hero);
-            border-radius: 18px;
-            padding: 2.25rem;
-            box-shadow: 0 10px 25px color-mix(in srgb, var(--ink) 12%, transparent);
-        }
-        .info-card h2 {
-            color: var(--accent);
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-        .info-row {
-            padding: 1rem 0;
-            border-bottom: 1px solid color-mix(in srgb, var(--on-hero) 12%, transparent);
-        }
-        .info-row:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-        .info-label {
-            font-size: 0.75rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            color: var(--hero-highlight);
-            display: block;
-            margin-bottom: 4px;
-        }
-        .form-card {
-            background: var(--surface-raised);
-            border-radius: 18px;
-            padding: 2.25rem;
-            box-shadow: 0 4px 15px color-mix(in srgb, var(--ink) 3%, transparent);
-        }
-        .form-group {
-            margin-bottom: 1.15rem;
-        }
-        .form-group label {
-            display: block;
-            font-weight: 700;
-            font-size: 0.88rem;
-            color: var(--ink);
-            margin-bottom: 6px;
-        }
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 11px 14px;
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            font-size: 0.95rem;
-            color: var(--ink);
-            background: var(--green-soft);
-            font-family: inherit;
-        }
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--green);
-            background: var(--surface-raised);
-        }
-        .submit-btn {
-            width: 100%;
-            background-color: var(--hero-a);
-            color: var(--on-hero);
-            padding: 13px;
-            border: none;
-            border-radius: 10px;
-            font-size: 0.98rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background 0.15s ease;
-        }
-        .submit-btn:hover {
-            background-color: var(--green);
-        }
-        .success-box {
-            display: none;
-            background: var(--success-soft);
-            border-left: 5px solid var(--green);
-            color: var(--ink);
-            padding: 1.25rem;
-            border-radius: 12px;
-            margin-top: 1rem;
-            font-weight: 600;
-        }
-     
-        .meeting-line {display:grid;gap:.1rem;margin:.65rem 0}
-        .meeting-line span,.info-card .online-note {color:var(--on-hero);font-size:.9rem}
-        .info-card .online-note {margin:.85rem 0 .3rem;opacity:.94}
-        .contact-channels {display:grid;gap:.8rem}
-        .channel {display:flex;align-items:flex-start;gap:.85rem;padding:1rem;border-radius:13px;min-width:0}
-        .channel > div {min-width:0}
-        .channel strong {display:block;margin-bottom:.3rem}
-        .info-card .channel p {color:inherit;font-size:.88rem;margin:.25rem 0}
-        .channel a {display:inline-block;color:inherit;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
-        .channel-icon {display:grid;place-items:center;width:42px;height:42px;border-radius:12px;flex:none}
-        .whatsapp-channel {background:#e5f7e9;color:#164b30}
-        .whatsapp-channel .channel-icon {background:#168447;color:white}
-        .email-channel {background:#e9eef8;color:#213f68}
-        .email-channel .channel-icon {background:#365a87;color:white}
-        @media(max-width:420px){.contact-grid{grid-template-columns:minmax(0,1fr)}.info-card,.form-card{padding:1.25rem}}
-    </style>
+    
     <link rel="stylesheet" href="page-banners.css">
-<link rel="stylesheet" href="contact-redesign.css?v=20261129">
-    <style>
-      /* Only Contact uses the actual entrance image. Other page banners remain unchanged. */
-      #main .photo-banner.banner-contact {
-        --banner-photo: url("images/rennweg-79-entrance.webp");
-        --banner-position: center 64%;
-        min-height: 365px;
-        border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
-      }
-      #main .photo-banner.banner-contact .entrance-banner-kicker {
-        display: inline-block;
-        position: relative;
-        z-index: 2;
-        margin-bottom: .75rem;
-        font-size: .82rem;
-        font-weight: 850;
-        letter-spacing: .11em;
-        color: #ffe5ac;
-        text-shadow: 0 2px 4px rgb(0 0 0 / 80%);
-      }
-      .visit-map-section {
-        margin: 2rem 0 .4rem;
-        border: 1px solid var(--line);
-        border-radius: 20px;
-        padding: clamp(1rem, 3vw, 2rem);
-        background: var(--surface-raised);
-        box-shadow: var(--shadow);
-      }
-      .visit-map-header {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: flex-end;
-        gap: 1rem;
-        margin-bottom: 1.2rem;
-      }
-      .visit-map-header .map-eyebrow {
-        display: block;
-        color: var(--green);
-        font-weight: 850;
-        letter-spacing: .08em;
-        font-size: .83rem;
-        text-transform: uppercase;
-        margin-bottom: .3rem;
-      }
-      .visit-map-header h2 {
-        color: var(--ink);
-        font: 700 clamp(1.6rem, 3vw, 2.1rem)/1.2 Georgia, serif;
-        margin: .1rem 0 .4rem;
-      }
-      .visit-map-header p { color: var(--muted); margin: 0; line-height: 1.6; }
-      .map-directions-link {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: .4rem;
-        padding: .85rem 1.25rem;
-        border-radius: 100px;
-        border: 1px solid var(--accent);
-        background: var(--green);
-        color: #fff!important;
-        text-decoration: none;
-        font-weight: 800;
-        white-space: nowrap;
-      }
-      .map-directions-link:hover { filter: brightness(1.11); }
-      .map-directions-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-      .visit-map-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(230px, .9fr); gap: 1.1rem; }
-      .visit-map-frame {
-        min-height: 345px;
-        overflow: hidden;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        background: var(--green-soft);
-      }
-      .visit-map-frame iframe { width: 100%; height: 100%; min-height: 345px; border: 0; display: block; }
-      .visit-map-details {
-        padding: 1.15rem;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        background: var(--green-soft);
-        color: var(--ink);
-      }
-      .visit-map-details h3 { margin: 0 0 .85rem; font-size: 1.15rem; color: var(--ink); }
-      .visit-map-details p { margin: 0 0 1rem; color: var(--ink); line-height: 1.65; }
-      .visit-map-details a { color: var(--green); font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
-      @media(max-width: 850px) {
-        .visit-map-grid { grid-template-columns: minmax(0, 1fr); }
-        .visit-map-frame, .visit-map-frame iframe { min-height: 315px; }
-      }
-      @media(max-width: 650px) {
-        #main .photo-banner.banner-contact { --banner-position: center 62%; min-height: 310px; }
-        .visit-map-header { align-items: stretch; }
-        .map-directions-link { width: 100%; }
-      }
-    </style>
+<link rel="stylesheet" href="contact-redesign.css?v=20261129-4">
+    
 </head>
-<body>
+<body class="contact-experience">
     <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
     <a class="logo" href="index.html" aria-label="Beacon of Light home">
@@ -250,33 +44,92 @@
 
 <div class="contact-grid">
 
-<section class="info-card" aria-labelledby="connect-title"><div class="contact-left-head"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5m-3-2h6M3 11l9-6 9 6v10H3zM9 21v-8h6v8"/></svg><div><h2 id="connect-title">Visit &amp; Connect</h2><p>WORSHIP · FELLOWSHIP · COMMUNITY IN VIENNA</p></div></div>
-<div class="contact-accordion">
-<details class="contact-disclosure" open><summary><span class="contact-line-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2zM17 8a3 3 0 0 1 0 6m0 3a4 4 0 0 1 4 3"/></svg></span><span>Visit & Worship With Us</span><span class="contact-chevron" aria-hidden="true">⌄</span></summary><div class="contact-disclosure-content"><p>Whether you're visiting for the first time or looking for a church community, you're warmly welcome on Sunday. Come as you are, worship with us and get to know the fellowship.</p><div class="contact-highlight-row"><span><strong>Every Sunday</strong>Worship and fellowship</span><span><strong>All are welcome</strong>Individuals, families and young people</span></div></div></details>
-<details class="contact-disclosure" id="church-location"><summary><span class="contact-line-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Our Vienna Location</span><span class="contact-chevron" aria-hidden="true">⌄</span></summary><div class="contact-disclosure-content"><p><strong>Rennweg 79–81</strong><br>1030 Vienna, Austria</p><p>Look for the entrance shown in the photograph above. <a href="https://www.google.com/maps/search/?api=1&amp;query=Rennweg%2079-81%2C%201030%20Wien" target="_blank" rel="noopener noreferrer">See the location on Google Maps ↗</a></p></div></details>
-<details class="contact-disclosure"><summary><span class="contact-line-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3"/></svg></span><span>Sunday Service Times</span><span class="contact-chevron" aria-hidden="true">⌄</span></summary><div class="contact-disclosure-content"><p><strong>Sunday worship:</strong> 10:00 AM (Vienna time)</p><p><strong>Hour of Power (Youth):</strong> After Sunday worship</p><p><strong>Monthly thanksgiving:</strong> First Sunday of each month</p></div></details>
-<details class="contact-disclosure" id="online-gatherings"><summary><span class="contact-line-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M8 21h8m-4-3v3"/></svg></span><span>Online Meetings</span><span class="contact-chevron" aria-hidden="true">⌄</span></summary><div class="contact-disclosure-content"><p><strong>Bible Study:</strong> Thursdays at 8:00 PM</p><p><strong>Night Vigil:</strong> First Friday of each month at 10:30 PM</p><p><strong>Revival Prayer:</strong> Last Saturday of each month at 6:30 PM</p><p>All times are Vienna time. Meetings take place on Zoom. <a href="mailto:bol.viennacfc@gmail.com?subject=Online%20Meeting%20Access">Request an invitation by email ↗</a></p></div></details>
-<details class="contact-disclosure"><summary><span class="contact-line-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg></span><span>Call, Email & Connect</span><span class="contact-chevron" aria-hidden="true">⌄</span></summary><div class="contact-disclosure-content"><p><strong>Email:</strong> <a href="mailto:bol.viennacfc@gmail.com">bol.viennacfc@gmail.com</a></p><p><a href="mailto:bol.viennacfc@gmail.com?subject=WhatsApp%20Church%20Group%20Access">Request to join our WhatsApp community ↗</a></p><p><a href="https://www.facebook.com/share/1HRLXTqRF5/" target="_blank" rel="noopener noreferrer">Visit our Facebook page ↗</a></p><p>For telephone enquiries, contact the church team by email.</p></div></details>
-<details class="contact-disclosure"><summary><span class="contact-line-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg></span><span>Map & Directions</span><span class="contact-chevron" aria-hidden="true">⌄</span></summary><div class="contact-disclosure-content"><p><strong>Rennweg 79–81, 1030 Vienna, Austria</strong></p><p><strong>Public transport:</strong> Oberzellergasse (tram 71 / bus 77A) is nearby. Check your route and walking distance before travelling.</p><p><a class="map-directions-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rennweg%2079-81%2C%201030%20Wien%2C%20Austria" target="_blank" rel="noopener noreferrer">Get directions ↗</a></p><div class="visit-map-frame"><iframe title="Map showing Rennweg 79–81, Vienna" src="https://www.google.com/maps?q=Rennweg%2079-81%2C%201030%20Wien%2C%20Austria&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><p><a href="https://www.location-finder.at/de/locations/rennweg-79" target="_blank" rel="noopener noreferrer">Venue information ↗</a></p></div></details>
-</div></section>
+<section class="info-card" aria-labelledby="connect-title">
+ <div class="contact-left-head">
+  <p class="contact-eyebrow">WELCOME TO OUR COMMUNITY</p>
+  <h2 id="connect-title">Plan your visit</h2>
+  <p>Everything you need to join us in Vienna — simply select a topic below.</p>
+ </div>
+ <div class="contact-essential-grid" aria-label="At a glance">
+  <div class="contact-essential"><span class="contact-essential-label"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h4m3 0h3"/></svg> Sunday worship</span><strong>10:00 AM</strong><small>Vienna time</small></div>
+  <div class="contact-essential"><span class="contact-essential-label"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Find us</span><strong>Rennweg 79–81</strong><small>1030 Vienna</small></div>
+ </div>
+ <h3 class="contact-reveal-heading">Helpful information</h3>
+ <div class="contact-accordion">
+  
+<details class="contact-disclosure" >
+  <summary><span class="contact-line-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6m-3-3h6M4 11l8-5 8 5v10H4zM9 21v-8h6v8"/></svg></span><span class="contact-summary-copy"><strong>Visiting for the first time</strong><small>What to expect on Sunday</small></span></summary>
+  <div class="contact-disclosure-content"><p>Whether you are visiting for the first time or looking for a church community, you are warmly welcome. Join us for worship and fellowship — families and visitors are welcome.</p></div>
+</details>
+  
+<details class="contact-disclosure" id="church-location">
+  <summary><span class="contact-line-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="contact-summary-copy"><strong>Our Vienna location</strong><small>Entrance and address</small></span></summary>
+  <div class="contact-disclosure-content"><p><strong>Rennweg 79–81, 1030 Vienna, Austria.</strong> Look for the entrance shown in the photograph above.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Rennweg%2079-81%2C%201030%20Wien" target="_blank" rel="noopener noreferrer">View our address on Google Maps ↗</a></p></div>
+</details>
+  
+<details class="contact-disclosure" >
+  <summary><span class="contact-line-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h4m3 0h3"/></svg></span><span class="contact-summary-copy"><strong>Sunday services</strong><small>Worship and monthly thanksgiving</small></span></summary>
+  <div class="contact-disclosure-content"><dl class="contact-facts"><div><dt>Sunday worship</dt><dd>10:00 AM (Vienna time)</dd></div><div><dt>Hour of Power (Youth)</dt><dd>After Sunday service</dd></div><div><dt>Monthly thanksgiving</dt><dd>First Sunday of each month</dd></div></dl></div>
+</details>
+  
+<details class="contact-disclosure" id="online-gatherings">
+  <summary><span class="contact-line-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="14" rx="2"/><path d="M8 21h8m-4-3.5V21"/></svg></span><span class="contact-summary-copy"><strong>Meetings online</strong><small>Bible study and prayer gatherings</small></span></summary>
+  <div class="contact-disclosure-content"><dl class="contact-facts"><div><dt>Bible study</dt><dd>Thursdays at 8:00 PM</dd></div><div><dt>Night vigil</dt><dd>First Friday at 10:30 PM</dd></div><div><dt>Revival prayer</dt><dd>Last Saturday at 6:30 PM</dd></div></dl><p>All times are Vienna time. <a href="mailto:bol.viennacfc@gmail.com?subject=Online%20Meeting%20Access">Ask for the Zoom invitation ↗</a></p></div>
+</details>
+  
+<details class="contact-disclosure" >
+  <summary><span class="contact-line-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 7 8.5 7 8.5-7"/></svg></span><span class="contact-summary-copy"><strong>Contact the church</strong><small>Email, WhatsApp and social links</small></span></summary>
+  <div class="contact-disclosure-content"><p><strong>Email:</strong> <a href="mailto:bol.viennacfc@gmail.com">bol.viennacfc@gmail.com</a></p><p><a href="mailto:bol.viennacfc@gmail.com?subject=WhatsApp%20Church%20Group%20Access">Request access to our WhatsApp community ↗</a></p><p><a href="https://www.facebook.com/share/1HRLXTqRF5/" target="_blank" rel="noopener noreferrer">Visit our Facebook page ↗</a></p><p>For telephone enquiries, please contact the church by email.</p></div>
+</details>
+  
+<details class="contact-disclosure" >
+  <summary><span class="contact-line-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 9 3l6 3 6-2.5v15L15 21l-6-3-6 2.5zM9 3v15m6-12v15"/></svg></span><span class="contact-summary-copy"><strong>Map & directions</strong><small>Transport and route planner</small></span></summary>
+  <div class="contact-disclosure-content"><p><strong>Rennweg 79–81, 1030 Vienna.</strong> Oberzellergasse (tram 71 / bus 77A) is nearby. Check your preferred journey and accessibility before travelling.</p><a class="contact-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rennweg%2079-81%2C%201030%20Wien%2C%20Austria" target="_blank" rel="noopener noreferrer">Get directions ↗</a><div class="contact-embedded-map"><iframe title="Map of Rennweg 79–81, 1030 Vienna" src="https://www.google.com/maps?q=Rennweg%2079-81%2C%201030%20Wien%2C%20Austria&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><p><a href="https://www.location-finder.at/de/locations/rennweg-79" target="_blank" rel="noopener noreferrer">Venue information ↗</a></p></div>
+</details>
+ </div>
+ <div class="contact-left-footer"><span class="contact-footer-dot" aria-hidden="true"></span><span>We look forward to welcoming you.</span></div>
+</section>
 
 <section class="form-card" aria-labelledby="contact-form-title">
-<h2 id="contact-form-title">Send a Message or Prayer Request</h2>
-<p class="form-intro">Have a question, prayer request or plans to visit? Choose a topic and prepare an email for our church team.</p>
-<div class="contact-topics" role="group" aria-label="Reason for contacting BOL">
-<button type="button" class="contact-topic" data-topic="Prayer Request" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8m-4 1 4 3 4-3m-9-8 1 7-5 6 3 3 6-5 6 5 3-3-5-6 1-7"/></svg><strong>Prayer Request</strong><small>Let us pray with you.</small></button>
-<button type="button" class="contact-topic" data-topic="First-Time Visit" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3"/></svg><strong>Planning a Sunday Visit</strong><small>Tell us when you're coming.</small></button>
-<button type="button" class="contact-topic" data-topic="General Question" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a8 8 0 0 1-8 8H7l-4 3 1-6a8 8 0 1 1 17-5Z"/></svg><strong>General Enquiry</strong><small>Church, ministries or community.</small></button>
-</div>
-<form id="bol-contact-form">
-<div class="contact-form-row"><div class="form-group"><label for="sender-name">Your name *</label><input id="sender-name" type="text" placeholder="Enter your name" maxlength="100" autocomplete="name" required></div>
-<div class="form-group"><label for="sender-email">Email or phone number *</label><input id="sender-email" type="text" placeholder="How can we reach you?" maxlength="120" required></div></div>
-<div class="form-group"><label for="topic">What is your message about? *</label><select id="topic" required>
-<option value="Prayer Request" selected>Prayer Request</option><option value="First-Time Visit">Planning a Sunday Visit</option><option value="General Question">General Enquiry</option><option value="Hour of Power Youth">Hour of Power (Youth Fellowship)</option><option value="Birthday / Calendar Update">Add a Birthday to BOL Calendar</option><option value="Chess Tournament">Chess Tournament</option><option value="Bible Study Access">Bible Study Meeting Access</option><option value="Night Vigil Access">Night Vigil Meeting Access</option><option value="Revival Prayer Access">Revival Prayer Meeting Access</option><option value="WhatsApp Church Group Access">Join the Church WhatsApp Group</option></select></div>
-<div class="form-group"><label for="sender-message">Your message *</label><textarea id="sender-message" rows="5" maxlength="8000" placeholder="Share your request, question or message with us…" required></textarea></div>
-<div class="contact-form-actions"><button class="submit-btn" type="submit">✉ Prepare email to BOL</button><p class="contact-email-disclaimer">This opens a draft in your email app. <strong>You must press Send there.</strong> This website does not send your message.</p></div></form>
-<div class="success-box" id="contact-success" role="status" aria-live="polite"></div>
-<p class="contact-request-help">No email app? Contact <a href="mailto:bol.viennacfc@gmail.com">bol.viennacfc@gmail.com</a> directly.</p></section>
+ <div class="contact-form-header">
+  <span class="contact-form-eyebrow">WE'RE HERE TO LISTEN</span>
+  <h2 id="contact-form-title">Send a message or prayer request</h2>
+  <p>Choose what you would like to discuss, then tell us how we can help.</p>
+ </div>
+ <div class="contact-topic-heading" id="contact-topic-label">What brings you here?</div>
+ <div class="contact-topics" role="group" aria-labelledby="contact-topic-label">
+  <button type="button" class="contact-topic" data-topic="Prayer Request" aria-pressed="true"><span class="contact-topic-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8m-3-3 3 3 3-3M8 12l-4 5 4 4 4-5 4 5 4-4-4-5"/></svg></span><span class="contact-topic-copy"><strong>Prayer request</strong><small>Let us pray with you</small></span></button>
+  <button type="button" class="contact-topic" data-topic="First-Time Visit" aria-pressed="false"><span class="contact-topic-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h4m3 0h3"/></svg></span><span class="contact-topic-copy"><strong>Plan a visit</strong><small>Coming on Sunday?</small></span></button>
+  <button type="button" class="contact-topic" data-topic="General Question" aria-pressed="false"><span class="contact-topic-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a8 8 0 0 1-8 8H7l-4 3 1-6a8 8 0 1 1 17-5Z"/></svg></span><span class="contact-topic-copy"><strong>General enquiry</strong><small>Ask our team</small></span></button>
+ </div>
+ <form id="bol-contact-form">
+  <div class="contact-form-row">
+   <div class="form-group"><label for="sender-name">Your name <span aria-hidden="true">*</span></label><input id="sender-name" name="sender-name" type="text" placeholder="Your full name" maxlength="100" autocomplete="name" required></div>
+   <div class="form-group"><label for="sender-email">Email or phone <span aria-hidden="true">*</span></label><input id="sender-email" name="sender-email" type="text" placeholder="How can we reach you?" maxlength="120" autocomplete="email" required></div>
+  </div>
+  <details class="contact-more-topics"><summary>Another enquiry topic? <span>Choose from more subjects</span></summary>
+   <div class="form-group"><label for="topic">Select a subject</label><select id="topic" name="topic" required>
+    <option value="Prayer Request" selected>Prayer Request</option>
+    <option value="First-Time Visit">Planning a Sunday Visit</option>
+    <option value="General Question">General Enquiry</option>
+    <option value="Hour of Power Youth">Hour of Power (Youth Fellowship)</option>
+    <option value="Birthday / Calendar Update">Add a Birthday to BOL Calendar</option>
+    <option value="Chess Tournament">Chess Tournament</option>
+    <option value="Bible Study Access">Bible Study Meeting Access</option>
+    <option value="Night Vigil Access">Night Vigil Meeting Access</option>
+    <option value="Revival Prayer Access">Revival Prayer Meeting Access</option>
+    <option value="WhatsApp Church Group Access">Join the Church WhatsApp Group</option>
+   </select></div>
+  </details>
+  <div class="form-group contact-message-group"><label for="sender-message">Your message <span aria-hidden="true">*</span></label><textarea id="sender-message" name="sender-message" rows="6" maxlength="8000" placeholder="Write your message here…" required></textarea></div>
+  <div class="contact-form-actions">
+   <button class="submit-btn" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 7 8.5 7 8.5-7"/></svg> <span>Prepare your message</span><span class="submit-arrow" aria-hidden="true">↗</span></button>
+   <p class="contact-email-disclaimer">Opens a draft in your email app. <strong>Nothing is sent until you press Send.</strong></p>
+  </div>
+ </form>
+ <div class="success-box" id="contact-success" role="status" aria-live="polite"></div>
+ <p class="contact-request-help">Prefer to email us directly? <a href="mailto:bol.viennacfc@gmail.com">bol.viennacfc@gmail.com</a></p>
+</section>
 </div>
     </div>
 
@@ -286,6 +139,6 @@
 
     
     <script src="bolsite.js?v=20261129-3"></script>
-<script src="contact-redesign.js?v=20261129"></script>
+<script src="contact-redesign.js?v=20261129-4"></script>
 </body>
 </html>
