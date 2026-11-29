@@ -8,7 +8,38 @@
     <link rel="stylesheet" href="bolwebstyle.css">
     
     <link rel="stylesheet" href="page-banners.css">
-<link rel="stylesheet" href="contact-redesign.css?v=20261129-5">
+<link rel="stylesheet" href="contact-redesign.css?v=20261129-6">
+<!-- Contact left-panel theme: page-level critical styling avoids stale external stylesheet colours. -->
+<style id="bol-contact-forest-theme">
+  body.contact-experience #main .contact-grid > section.info-card {
+    background: #193f34 !important;
+    background-image: linear-gradient(145deg, #183c33 0%, #204a3d 65%, #285445 100%) !important;
+    border-color: #486c5b !important;
+    color: #f5f6ec !important;
+  }
+  body.contact-experience #main .info-card .contact-left-head h2 {
+    color: #fff7e9 !important;
+  }
+  body.contact-experience #main .info-card .contact-eyebrow,
+  body.contact-experience #main .info-card .contact-reveal-heading {
+    color: #e9c792 !important;
+  }
+  body.contact-experience #main .info-card .contact-left-head p:not(.contact-eyebrow) {
+    color: #e3ebe3 !important;
+  }
+  body.contact-experience #main .info-card .contact-left-footer {
+    color: #f1f5eb !important;
+    border-top-color: rgba(255,255,255,.24) !important;
+  }
+  body.contact-experience #main .info-card .contact-essential,
+  body.contact-experience #main .info-card .contact-disclosure {
+    background: #fffdf7 !important;
+  }
+  body.contact-experience #main .info-card .contact-essential strong,
+  body.contact-experience #main .info-card .contact-summary-copy strong {
+    color: #173b36 !important;
+  }
+</style>
     
 </head>
 <body class="contact-experience">
