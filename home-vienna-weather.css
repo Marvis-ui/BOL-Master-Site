@@ -1,128 +1,74 @@
-/* Site-wide weather-responsive decoration; no visitor controls.
- * Powered by current conditions for central Vienna from Open-Meteo.
- * Snow = active snowfall; frost = dry conditions below 0°C; otherwise normal.
- */
+/* BOL sitewide weather decoration: restrained and genuinely weather-driven.
+   Actual snowfall = small drifting flakes; below 0°C but dry = fine corner frost.
+   No winter decorations are forced simply because of the month. */
 .bol-weather-assistive{
  position:absolute!important;width:1px!important;height:1px!important;
  padding:0!important;margin:-1px!important;overflow:hidden!important;
  clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
 }
-.bol-weather-anchor .bol-weather-ice{
- position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
- background-image:url("images/home-vienna-frost.svg");
- background-repeat:no-repeat;background-position:center;background-size:100% 100%;
- filter:drop-shadow(0 0 8px #d3f2ff38);
- transition:opacity 1.25s ease;
-}
-body[data-vienna-weather="frost"] .bol-weather-anchor .bol-weather-ice{opacity:.92}
-body[data-vienna-weather="snow"] .bol-weather-anchor .bol-weather-ice{opacity:.58}
-body[data-vienna-weather="frost"] .bol-weather-anchor{
- border:2px solid #d6f0ff;
- box-shadow:0 0 0 1px #d8f2ff80,0 0 24px #a7d9ee55,inset 0 0 40px #e6f9ff36,0 18px 48px #092d3826;
-}
-body[data-vienna-weather="snow"] .bol-weather-anchor{
- border:2px solid #d6ebf6;
- box-shadow:0 0 18px #c3e9fa45,inset 0 0 28px #e7f9ff2b,0 18px 48px #092d3826;
-}
-.bol-weather-snowfall{
- display:none;position:fixed;inset:0;z-index:80;overflow:hidden;
+/* Retain the existing stage anchor without a large frame or stretched ice. */
+.bol-weather-anchor{position:relative;isolation:isolate}
+.bol-weather-anchor .bol-weather-ice{display:none!important}
+/* Delicate frost appears in the four corners, not across body text or photos. */
+.bol-weather-frost-layer{
+ position:fixed;inset:0;z-index:76;
  pointer-events:none;user-select:none;-webkit-user-select:none;
- contain:layout paint;isolation:isolate;
+ opacity:0;visibility:hidden;
+ transition:opacity 1.2s ease,visibility 1.2s ease;
+ contain:layout style;
+}
+body[data-vienna-weather="frost"] .bol-weather-frost-layer,
+body[data-vienna-weather="snow"] .bol-weather-frost-layer{
+ opacity:1;visibility:visible;
+}
+.bol-weather-frost-corner{
+ position:absolute;width:clamp(74px,10vw,148px);height:clamp(74px,10vw,148px);
+ background:url("images/frost-corner-delicate.svg") top left/contain no-repeat;
+ opacity:.22;
+ filter:drop-shadow(0 0 3px #aed9e62c);
+ animation:bolSoftFrostLight 14s ease-in-out infinite alternate;
+ transform-origin:center;
+}
+.bol-weather-frost-corner--tl{top:0;left:0}
+.bol-weather-frost-corner--tr{top:0;right:0;transform:scaleX(-1);animation-delay:-4s}
+.bol-weather-frost-corner--bl{bottom:0;left:0;transform:scaleY(-1);animation-delay:-7s}
+.bol-weather-frost-corner--br{bottom:0;right:0;transform:scale(-1);animation-delay:-10s}
+body[data-vienna-weather="snow"] .bol-weather-frost-corner{opacity:.12}
+@keyframes bolSoftFrostLight{
+ from{opacity:.14;filter:drop-shadow(0 0 2px #e8f8ff1c)}
+ to{opacity:.29;filter:drop-shadow(0 0 5px #d8f5ff4d)}
+}
+/* Fine, calm snowfall, with no input blocking or visual clutter. */
+.bol-weather-snowfall{
+ display:none;position:fixed;inset:0;z-index:77;
+ pointer-events:none;overflow:hidden;user-select:none;-webkit-user-select:none;
+ contain:layout paint;
 }
 body[data-vienna-weather="snow"] .bol-weather-snowfall{display:block}
 .bol-weather-snowflake{
  position:absolute;top:-12vh;left:var(--flake-x,50%);
- color:#fff9f0;font-size:var(--flake-size,12px);font-family:Georgia,serif;
- font-weight:400;line-height:1;opacity:var(--flake-opacity,.55);
- text-shadow:0 0 5px #c7edffb8,0 0 11px #e5f9ff63;
- animation:bolViennaSnowfall var(--flake-time,16s) linear infinite;
- animation-delay:var(--flake-delay,-5s);will-change:transform;
+ color:#f4fbff;font-size:var(--flake-size,10px);
+ font:400 var(--flake-size,10px)/1 Georgia,serif;
+ opacity:var(--flake-opacity,.31);
+ text-shadow:0 0 4px #d4efff6e;
+ animation:bolViennaSnowfall var(--flake-time,18s) linear infinite;
+ animation-delay:var(--flake-delay,-5s);
+ will-change:transform;
 }
-.bol-weather-snowflake:nth-child(3n){color:#e6f6ff}
-.bol-weather-snowflake:nth-child(5n){text-shadow:0 0 8px #ffffff88}
+.bol-weather-snowflake:nth-child(3n){color:#e3f4fc}
+.bol-weather-snowflake:nth-child(4n){text-shadow:none}
 @keyframes bolViennaSnowfall{
- from{transform:translate3d(0,-12vh,0) rotate(-15deg)}
- to{transform:translate3d(var(--flake-drift,35px),114vh,0) rotate(280deg)}
+ from{transform:translate3d(0,-12vh,0) rotate(-10deg)}
+ to{transform:translate3d(var(--flake-drift,30px),114vh,0) rotate(150deg)}
 }
 @media(max-width:650px){
- .bol-weather-snowflake{opacity:calc(var(--flake-opacity,.55) * .85)}
- .bol-weather-anchor .bol-weather-ice{background-size:100% 100%}
+ .bol-weather-frost-corner{width:clamp(64px,14vw,96px);height:clamp(64px,14vw,96px)}
+ .bol-weather-frost-corner{opacity:.18}
+ .bol-weather-snowflake{opacity:calc(var(--flake-opacity,.31) * .8)}
 }
 @media(prefers-reduced-motion:reduce){
+ .bol-weather-frost-layer{transition:none!important}
+ .bol-weather-frost-corner{animation:none!important;opacity:.16}
  .bol-weather-snowflake{animation:none!important;top:var(--flake-initial,35vh);will-change:auto}
- .bol-weather-snowfall{opacity:.34}
- .bol-weather-anchor .bol-weather-ice{transition:none!important}
-}
-
-/* Apply a tasteful fixed corner frost to every page, not only the homepage. */
-.bol-weather-anchor{position:relative;isolation:isolate}
-.bol-weather-anchor .bol-weather-ice{
-  z-index:2;pointer-events:none;border-radius:inherit;
-  background-size:100% 100%;
-}
-body[data-vienna-weather="frost"]::after,
-body[data-vienna-weather="snow"]::after{
-  content:"";position:fixed;inset:0;z-index:78;pointer-events:none;
-  background-image:url("images/home-vienna-frost.svg");
-  background-size:100% 100%;background-repeat:no-repeat;
-  opacity:.36;filter:drop-shadow(0 0 5px #daf2ff50);
-}
-body[data-vienna-weather="snow"]::after{opacity:.22}
-@media(max-width:650px){
- body[data-vienna-weather="frost"]::after{opacity:.22}
- body[data-vienna-weather="snow"]::after{opacity:.14}
-}
-@media(prefers-reduced-motion:reduce){
- body[data-vienna-weather="snow"] .bol-weather-snowfall{display:none}
-}
-
-/* WINTER VISIBILITY FIX — all pages, November–February in Vienna.
- * Pale on-brand ice artwork remains on every page; only actual snow animates. */
-body[data-bol-season="winter"]::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 76; /* below navigation, dialogs and all important controls */
-  pointer-events: none;
-  user-select: none;
-  background-image: url("images/home-vienna-frost.svg");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100% 100%;
-  opacity: .64;
-  filter: drop-shadow(0 0 3px #276c8966);
-}
-/* Even on a milder winter day, the hero has a visible seasonal edge. */
-body[data-bol-season="winter"] .bol-weather-anchor .bol-weather-ice {
-  opacity: .52;
-  filter: drop-shadow(0 0 5px #4b99b855);
-}
-body[data-bol-season="winter"] .bol-weather-anchor {
-  outline: 1px solid #aed0df9c;
-  outline-offset: 0;
-}
-body[data-bol-season="winter"][data-vienna-weather="frost"] .bol-weather-anchor .bol-weather-ice {
-  opacity: .96;
-}
-body[data-bol-season="winter"][data-vienna-weather="snow"] .bol-weather-anchor .bol-weather-ice {
-  opacity: .77;
-}
-/* Strengthen genuine weather effects while keeping the text and navigation clear. */
-body[data-vienna-weather="frost"]::after {
-  opacity: .5;
-  filter: drop-shadow(0 0 5px #407f9f8c);
-}
-body[data-vienna-weather="snow"]::after {
-  opacity: .32;
-}
-body[data-bol-season="winter"] .bol-weather-snowfall { pointer-events: none; }
-@media (max-width: 650px) {
-  body[data-bol-season="winter"]::before { opacity: .58; }
-  body[data-vienna-weather="frost"]::after { opacity: .33; }
-  body[data-vienna-weather="snow"]::after { opacity: .21; }
-  body[data-bol-season="winter"] .bol-weather-anchor .bol-weather-ice { opacity: .49; }
-}
-/* Keep visual motion off for visitors who request reduced motion. */
-@media (prefers-reduced-motion: reduce) {
-  body[data-vienna-weather="snow"] .bol-weather-snowfall { display:none!important; }
+ .bol-weather-snowfall{opacity:.26}
 }
