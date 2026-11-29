@@ -88,12 +88,12 @@
         if (!document.querySelector('link[href*="home-vienna-weather.css"]')) {
             var weatherStyles = document.createElement("link");
             weatherStyles.rel = "stylesheet";
-            weatherStyles.href = "home-vienna-weather.css?v=20261129-3";
+            weatherStyles.href = "home-vienna-weather.css?v=20261129-4";
             document.head.appendChild(weatherStyles);
         }
         if (!document.querySelector('script[src*="home-vienna-weather.js"]')) {
             var weatherScript = document.createElement("script");
-            weatherScript.src = "home-vienna-weather.js?v=20261129-3";
+            weatherScript.src = "home-vienna-weather.js?v=20261129-4";
             weatherScript.defer = true;
             document.body.appendChild(weatherScript);
         }
