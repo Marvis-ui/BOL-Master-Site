@@ -324,3 +324,37 @@ body.contact-experience #main :is(button,input,select,textarea,a,summary):focus-
  body.contact-experience .contact-disclosure>summary::after,
  body.contact-experience .submit-btn{transition:none}
 }
+
+/* Contact page: restore the signature BOL forest-green visit panel.
+   Only the LEFT information card is recoloured; form, layout and interactions stay unchanged. */
+body.contact-experience .info-card{
+  background:linear-gradient(145deg,#173b32 0%,#214b3e 62%,#285a49 100%);
+  border-color:#426f5e;
+  color:#f5f8f2;
+  box-shadow:0 14px 32px #142f271f;
+}
+body.contact-experience .info-card .contact-left-head .contact-eyebrow,
+body.contact-experience .info-card .contact-reveal-heading{
+  color:#e7c58d;
+}
+body.contact-experience .info-card .contact-left-head h2{
+  color:#fff8e9;
+}
+body.contact-experience .info-card .contact-left-head p:not(.contact-eyebrow){
+  color:#e0ede5;
+}
+body.contact-experience .info-card .contact-left-footer{
+  color:#edf6ee;
+  border-top-color:#ffffff38;
+}
+body.contact-experience .info-card .contact-footer-dot{
+  background:#e2c18b;
+}
+/* The pale cream buttons remain readable and distinct against the restored dark panel. */
+body.contact-experience .info-card .contact-disclosure{
+  background:#fffdf8;
+  border-color:#c7d8c9;
+}
+body.contact-experience .info-card .contact-disclosure[open]{
+  border-color:#c39e63;
+}
