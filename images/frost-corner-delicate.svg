@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Delicate ice crystals">
+<defs><linearGradient id="ice" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffffff" stop-opacity=".82"/><stop offset=".55" stop-color="#b2e0f3" stop-opacity=".64"/><stop offset="1" stop-color="#7bbbdc" stop-opacity=".23"/></linearGradient></defs>
+<g fill="none" stroke="url(#ice)" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="1.8" d="M1 130Q31 94 48 74T100 18M1 99L41 47M1 62L26 34M1 32L13 17M56 66L70 92M78 43L103 54M25 91L5 76M42 77L33 57M56 60L56 40M60 58L85 67M29 61L16 48M33 56L43 42M80 41L82 24M81 44L99 37"/>
+<path stroke-width="1.1" d="M40 46L30 42M40 46L40 34M26 34L17 34M48 74L58 80M58 80L58 89M70 92L80 95M70 92L77 80M103 54L113 50M103 54L114 59M5 76L4 68M33 57L25 53M85 67L91 77M85 67L96 62M16 48L9 48M43 42L51 36M82 24L75 18M99 37L108 33M103 18L111 15"/>
+<path stroke-width="1.35" d="M2 24L20 5M2 46L41 5M55 3L44 15M8 10L26 26M15 6L28 18M2 20L15 23M26 26L28 38M41 5L50 13"/>
+<path stroke-width="1.2" d="M4 134L20 110M6 119L17 123M20 110L29 119M5 153L20 132M20 132L34 136"/>
+</g>
+<g stroke="url(#ice)" stroke-width=".85" fill="none"><path d="M22 32l7-7m-7 7l-2-8m25-5l8-1m-8 1l2 9M98 27l7 3m-7-3l1-8M17 124l4-6m-4 6l7 4"/></g>
+<g fill="#e4f7ff" opacity=".54"><circle cx="61" cy="27" r="1.2"/><circle cx="34" cy="104" r="1.4"/><circle cx="114" cy="29" r="1"/><circle cx="16" cy="141" r=".9"/></g>
+</svg>
