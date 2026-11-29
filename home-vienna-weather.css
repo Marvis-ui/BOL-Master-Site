@@ -17,8 +17,7 @@
  transition:opacity 1.2s ease,visibility 1.2s ease;
  contain:layout style;
 }
-body[data-vienna-weather="frost"] .bol-weather-frost-layer,
-body[data-vienna-weather="snow"] .bol-weather-frost-layer{
+body[data-vienna-weather="frost"] .bol-weather-frost-layer{
  opacity:1;visibility:visible;
 }
 .bol-weather-frost-corner{
@@ -33,7 +32,6 @@ body[data-vienna-weather="snow"] .bol-weather-frost-layer{
 .bol-weather-frost-corner--tr{top:0;right:0;transform:scaleX(-1);animation-delay:-4s}
 .bol-weather-frost-corner--bl{bottom:0;left:0;transform:scaleY(-1);animation-delay:-7s}
 .bol-weather-frost-corner--br{bottom:0;right:0;transform:scale(-1);animation-delay:-10s}
-body[data-vienna-weather="snow"] .bol-weather-frost-corner{opacity:.12}
 @keyframes bolSoftFrostLight{
  from{opacity:.14;filter:drop-shadow(0 0 2px #e8f8ff1c)}
  to{opacity:.29;filter:drop-shadow(0 0 5px #d8f5ff4d)}
