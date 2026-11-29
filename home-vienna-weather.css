@@ -75,3 +75,54 @@ body[data-vienna-weather="snow"]::after{opacity:.22}
 @media(prefers-reduced-motion:reduce){
  body[data-vienna-weather="snow"] .bol-weather-snowfall{display:none}
 }
+
+/* WINTER VISIBILITY FIX — all pages, November–February in Vienna.
+ * Pale on-brand ice artwork remains on every page; only actual snow animates. */
+body[data-bol-season="winter"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 76; /* below navigation, dialogs and all important controls */
+  pointer-events: none;
+  user-select: none;
+  background-image: url("images/home-vienna-frost.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  opacity: .64;
+  filter: drop-shadow(0 0 3px #276c8966);
+}
+/* Even on a milder winter day, the hero has a visible seasonal edge. */
+body[data-bol-season="winter"] .bol-weather-anchor .bol-weather-ice {
+  opacity: .52;
+  filter: drop-shadow(0 0 5px #4b99b855);
+}
+body[data-bol-season="winter"] .bol-weather-anchor {
+  outline: 1px solid #aed0df9c;
+  outline-offset: 0;
+}
+body[data-bol-season="winter"][data-vienna-weather="frost"] .bol-weather-anchor .bol-weather-ice {
+  opacity: .96;
+}
+body[data-bol-season="winter"][data-vienna-weather="snow"] .bol-weather-anchor .bol-weather-ice {
+  opacity: .77;
+}
+/* Strengthen genuine weather effects while keeping the text and navigation clear. */
+body[data-vienna-weather="frost"]::after {
+  opacity: .5;
+  filter: drop-shadow(0 0 5px #407f9f8c);
+}
+body[data-vienna-weather="snow"]::after {
+  opacity: .32;
+}
+body[data-bol-season="winter"] .bol-weather-snowfall { pointer-events: none; }
+@media (max-width: 650px) {
+  body[data-bol-season="winter"]::before { opacity: .58; }
+  body[data-vienna-weather="frost"]::after { opacity: .33; }
+  body[data-vienna-weather="snow"]::after { opacity: .21; }
+  body[data-bol-season="winter"] .bol-weather-anchor .bol-weather-ice { opacity: .49; }
+}
+/* Keep visual motion off for visitors who request reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  body[data-vienna-weather="snow"] .bol-weather-snowfall { display:none!important; }
+}
