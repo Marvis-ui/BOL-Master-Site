@@ -362,3 +362,30 @@ body.challenge-experience .challenge-floating-nav #challenge-nav-welcome:hover{
         flex: none;
     }
 }
+
+@media (max-width: 720px) {
+  #challenge-doors {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.75rem), 1fr));
+  }
+  #challenge-doors .challenge-door {
+    min-width: 0;
+    aspect-ratio: auto;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    padding: .45rem .25rem;
+  }
+  #challenge-doors .challenge-door small {
+    max-width: 100%;
+    font-size: .75rem !important;
+    line-height: 1.25;
+    letter-spacing: .025em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  body.challenge-experience #challenge-doors .challenge-door.challenge-day-glow::after {
+    position: static;
+    grid-row: 1;
+    justify-self: center;
+  }
+}
