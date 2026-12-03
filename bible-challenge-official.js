@@ -8,7 +8,7 @@
   const by=id=>document.getElementById(id);
   const doors=by("challenge-doors"),status=by("challenge-calendar-status");
   if(!doors)return;
-  let schedule=null,openCase=null,submissions=new Set(),showing="daily",selectedBoardDay=1;
+  let schedule=null,openCase=null,submissions=new Set(),showing="daily";
   const dialog=by("challenge-official-dialog"),title=by("official-case-title"),prompt=by("official-case-prompt"),
     reading=by("official-case-reading"),hint=by("official-case-hint"),category=by("official-case-category"),
     options=by("official-case-options"),form=by("official-case-form"),review=by("official-case-review"),
@@ -108,7 +108,7 @@
     final.disabled=true;final.textContent="Saving your final answer…";announcement("");
     try{
       await request("submit",{day:openCase.day,option:chosen.value,token:safeToken()});
-      submissions.add(openCase.day);review.hidden=true;result.hidden=false;result.textContent="Your answer is recorded and locked. No correct answer is revealed during the competition. Scores are published after this day closes.";
+      submissions.add(openCase.day);review.hidden=true;result.hidden=false;result.textContent="Your answer is recorded and locked. No correct answer is revealed during the competition. Daily scores become visible after the first 24 hours or at the deadline, whichever comes first.";
       const door=[...doors.querySelectorAll(".challenge-door")].find(x=>Number(x.querySelector("span")?.textContent)===openCase.day);
       if(door){door.dataset.completed="true";door.querySelector("small").textContent="SUBMITTED";}
       by("challenge-case").textContent="Day "+openCase.day+" · Answer submitted and locked.";
@@ -173,15 +173,19 @@
     try{
       const results=await request("leaderboard",{day:Number(picker?.value)||undefined});
       const finished=results.finalized_days||[];
-      if(boardStatus)boardStatus.textContent=finished.length?"FINALIZED SCORES":"AWAITING FIRST CLOSED CASE";
+      const provisional=results.provisional_days||[];
+      const visible=new Set([...finished,...provisional]);
+      const selected=results.selected_day;
+      const isDaily=showing==="daily";
+      const hasScores=isDaily?visible.has(selected):finished.length>0;
+      if(boardStatus)boardStatus.textContent=hasScores?(isDaily&&provisional.includes(selected)?"PROVISIONAL SCORES":"FINALIZED SCORES"):(isDaily?"AWAITING FIRST SCORES":"AWAITING FIRST CLOSED CASE");
       if(picker&&picker.options.length){
-        for(const opt of picker.options){const d=Number(opt.value);opt.disabled=!finished.includes(d)}
-        if(finished.length&&!finished.includes(Number(picker.value)))picker.value=String(finished[finished.length-1]);
-        selectedBoardDay=Number(picker.value)||1;
+        for(const opt of picker.options)opt.disabled=!visible.has(Number(opt.value));
+        if(visible.has(selected))picker.value=String(selected);
       }
-      const rows=showing==="daily"?(results.daily||[]):(results.overall||[]);
+      const rows=isDaily?(results.daily||[]):(results.overall||[]);
       boardRows(rows);
-      if(boardMessage)boardMessage.textContent=rows.length?results.message:(finished.length?"No scored entries to show for this selection.":results.message);
+      if(boardMessage)boardMessage.textContent=hasScores?"No scored entries to show for this selection.":(isDaily?results.message:"Overall rankings begin once the first submission window closes.");
     }catch(e){boardRows([]);if(boardMessage)boardMessage.textContent=explain(e);}
   }
   function setBoard(view){
