@@ -17,7 +17,7 @@
     <script src="bolsite.js?v=20261129-5" defer></script>
     <script src="bible-challenge-preview.js?v=20261129-rehearsal" defer></script>
     <script src="challenge-experience.js?v=20261128-6" defer></script>
-    <script src="bible-challenge-official.js?v=20261129-1" defer></script>
+    <script src="bible-challenge-official.js?v=20261203-1" defer></script>
 <style>
 .challenge-intro{position:relative;isolation:isolate;overflow:hidden;border:2px solid #c6a063;border-radius:25px;background:radial-gradient(circle at 82% 20%,#3b5d8285,transparent 50%),linear-gradient(120deg,#0c203b,#0d3152 55%,#07162c);padding:clamp(2rem,6vw,5rem);color:#fff;box-shadow:0 20px 50px #102b412a}
 .challenge-intro:before{position:absolute;content:"";inset:-40%;z-index:-1;background:conic-gradient(from 0deg,transparent 0deg,#e7c88420 15deg,transparent 35deg,transparent 180deg,#d1a75c1f 200deg,transparent 225deg);animation:challengeSweep 20s linear infinite}
@@ -303,8 +303,8 @@ body.challenge-focus{overflow:hidden}
       </section>
       <section class="challenge-leaderboard" id="challenge-leaderboard" aria-labelledby="challenge-leaderboard-title">
         <div class="challenge-leaderboard-head">
-          <div><span class="eyebrow">THE RACE THROUGH SCRIPTURE</span><h2 id="challenge-leaderboard-title">Challenge Leaderboard</h2><p>Daily and overall standings use confirmed scores from cases whose submission windows have closed, without revealing answers while people are playing.</p></div>
-          <span class="challenge-board-status">AWAITING FIRST CLOSED CASE</span>
+          <div><span class="eyebrow">THE RACE THROUGH SCRIPTURE</span><h2 id="challenge-leaderboard-title">Challenge Leaderboard</h2><p>Daily scores appear after the first 24 hours and update until the submission deadline. Overall rankings count scores from closed days.</p></div>
+          <span class="challenge-board-status">AWAITING FIRST SCORES</span>
         </div>
         <div class="challenge-board-controls">
           <div class="challenge-board-tabs" role="group" aria-label="Leaderboard view">
@@ -315,7 +315,7 @@ body.challenge-focus{overflow:hidden}
         </div>
         <div class="challenge-board-table" role="table" aria-label="Bible Challenge leaderboard">
           <div class="challenge-board-row challenge-board-header" role="row"><span role="columnheader">Rank</span><span role="columnheader">Participant</span><span role="columnheader">Score</span></div>
-          <div class="challenge-board-empty" role="row"><p id="challenge-board-message" role="cell">No cases have reached the end of their submission window. Scores appear after each case closes.</p></div>
+          <div class="challenge-board-empty" role="row"><p id="challenge-board-message" role="cell">Daily scores appear 24 hours after a case opens or when it closes, whichever comes first.</p></div>
         </div>
         <p class="challenge-board-note">No example scores or made-up participant names are shown as real results. Day 0 practice does not affect rankings.</p>
       </section>
@@ -332,7 +332,7 @@ body.challenge-focus{overflow:hidden}
           <article><strong>01</strong><h3>Investigate</h3><p>A new Scripture investigation opens daily at 7:00 AM Vienna time. The challenge covers forgotten stories, unusual characters and biblical details.</p></article>
           <article><strong>02</strong><h3>Choose with evidence</h3><p>Read carefully and select the one multiple-choice statement fully supported by Scripture. Your name creates a participant pass and the website generates a private recovery code. Returning devices are recognized automatically; no email registration is required.</p></article>
           <article><strong>03</strong><h3>One final entry</h3><p>Each participant may submit once per day. The submission window is 72 hours after each 7:00 AM opening, except where the Christmas Day cutoff makes it shorter. All remaining cases close at 7:00 AM on 25 December.</p></article>
-          <article><strong>04</strong><h3>Discover the truth</h3><p>Solutions remain private until 25 December at 7:00 AM Vienna time. Leaderboards publish scores only after each case closes.</p></article>
+          <article><strong>04</strong><h3>Discover the truth</h3><p>Solutions remain private until 25 December at 7:00 AM Vienna time. Daily scores are provisional after the first 24 hours and become final at the submission deadline. Overall rankings count finalized scores.</p></article>
         </div>
         <p class="challenge-disclaimer"><strong>Competition readiness:</strong> Day 0 remains unscored practice. The approved 24-question programme is stored securely; official days open automatically on schedule. One point is awarded per correct official answer (maximum 24). The server enforces the 72-hour window and Christmas Day cutoff.</p>
         <p><button type="button" class="button-secondary" id="challenge-review-rules" aria-haspopup="dialog" aria-controls="challenge-rules-scroll">Review the full Challenge rules</button></p>
@@ -405,7 +405,7 @@ detail.append(msg);
     </section>
     <div id="official-case-result" class="official-case-result" role="status" hidden></div>
     <p id="official-case-alert" class="official-case-alert" role="alert" hidden></p>
-    <p class="official-case-footer">Bible Challenge 2026 · One confirmed entry per participant per day · Scores count only after the submission window closes.</p>
+    <p class="official-case-footer">Bible Challenge 2026 · One confirmed entry per participant per day · Daily scores can appear before the deadline. Overall rankings count finalized scores.</p>
   </div>
 </dialog>
 
