@@ -64,25 +64,35 @@
       label.append(input,mark,words);options.append(label);
     }
   }
+  function showSubmittedAnswer(choice, caseOptions){
+    form.hidden=true;review.hidden=true;result.hidden=false;
+    result.textContent="Your submitted answer: "+choice+". "+caseOptions[choice]+" This answer is locked.";
+  }
+  let caseRequest=0;
   async function showOfficial(day){
-    if(!safeToken()){status.textContent="Create or recover your Challenge Identity before opening a veil.";return}
+    const token=safeToken(),requestId=++caseRequest;
+    if(!token){status.textContent="Create or recover your Challenge Identity before opening a veil.";return}
     const detail=by("challenge-case");detail.textContent="Loading Day "+day+" from the secure question service…";
     try{
-      const [response]=await Promise.all([request("case",{day,token:safeToken()}),refreshSubmissions()]);
+      const response=await request("case",{day,token});
+      if(requestId!==caseRequest||token!==safeToken())return;
       openCase=response.case;
       category.textContent="DAY "+day+" · "+openCase.category;
       title.textContent=openCase.title;reading.textContent="Reading: "+openCase.reading;
       prompt.textContent=openCase.prompt;hint.textContent=openCase.hint;
       renderOptions(openCase.options);
       resetStages();
-      const closed=response.status==="closed",done=submissions.has(day);
+      const closed=response.status==="closed",answer=response.submitted_answer,done=["A","B","C","D"].includes(answer);
+      if(done)submissions.add(day);
       const info=by("official-case-info");
       info.textContent=closed?"This case's submission window has closed.":done?"You have already submitted your final answer for this day.":"One final answer per participant. You have until "+new Date(response.closes_at).toLocaleString("en-GB",{timeZone:"Europe/Vienna",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" Vienna time.";
       form.hidden=closed||done;
-      if(closed||done){result.hidden=false;result.textContent=done?"Your previous answer is safely recorded. It cannot be changed or submitted again.":"This case is available to read, but no new answers are accepted.";}
+      if(done)showSubmittedAnswer(answer,openCase.options);
+      else if(closed){result.hidden=false;result.textContent="The submission window closed without a recorded answer for this day.";}
       detail.textContent="Day "+day+" · "+openCase.title+". "+(closed?"Submission window closed.":done?"Already submitted.":"Question is open for investigation.");
       setDialog(true);
     }catch(e){
+      if(requestId!==caseRequest||token!==safeToken())return;
       if(e?.status===403&&e.message==="case_not_open"){detail.textContent="Day "+day+" opens on "+day+" December 2026 at 7:00 AM Vienna time."}
       else detail.textContent=explain(e);
     }
@@ -105,17 +115,23 @@
     if(!openCase||final.disabled)return;
     const chosen=form.querySelector('input[name="official-answer"]:checked');
     if(!chosen){announcement("Please choose an option.");return}
+    const submittedCase=openCase,token=safeToken();
     final.disabled=true;final.textContent="Saving your final answer…";announcement("");
     try{
-      await request("submit",{day:openCase.day,option:chosen.value,token:safeToken()});
-      submissions.add(openCase.day);review.hidden=true;result.hidden=false;result.textContent="Your answer is recorded and locked. No correct answer is revealed during the competition. Daily scores become visible after the first 24 hours or at the deadline, whichever comes first.";
-      const door=[...doors.querySelectorAll(".challenge-door")].find(x=>Number(x.querySelector("span")?.textContent)===openCase.day);
+      await request("submit",{day:submittedCase.day,option:chosen.value,token});
+      if(token!==safeToken())return;
+      submissions.add(submittedCase.day);
+      if(openCase===submittedCase)showSubmittedAnswer(chosen.value,submittedCase.options);
+      const door=[...doors.querySelectorAll(".challenge-door")].find(x=>Number(x.querySelector("span")?.textContent)===submittedCase.day);
       if(door){door.dataset.completed="true";door.querySelector("small").textContent="SUBMITTED";}
-      by("challenge-case").textContent="Day "+openCase.day+" · Answer submitted and locked.";
+      if(openCase===submittedCase)by("challenge-case").textContent="Day "+submittedCase.day+" · Answer submitted and locked.";
       refreshLeaderboard();
     }catch(e){
-      if(e.status===409){submissions.add(openCase.day);review.hidden=true;result.hidden=false;result.textContent="Your answer was already submitted and remains locked.";}
-      else announcement(explain(e));
+      if(openCase!==submittedCase||token!==safeToken())return;
+      if(e.status===409||e.message==="submission_window_closed"){
+        form.hidden=true;review.hidden=true;result.hidden=false;result.textContent=explain(e);
+        await showOfficial(submittedCase.day);
+      }else announcement(explain(e));
     }finally{final.disabled=false;final.textContent="Yes, lock my final answer";}
   });
   dismiss.addEventListener("click",()=>{setDialog(false);openCase=null});
