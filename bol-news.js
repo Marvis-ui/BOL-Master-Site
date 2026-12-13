@@ -98,15 +98,13 @@
     if(!r.ok)throw Error();
     set('push-linked',remove?'':fingerprint);
   }
-  let sub=await registration.pushManager.getSubscription();
-  async function relink(){
-    if(sub)await sync(sub).catch(()=>{});
+  let sub=null, busy=false, failed=false;
+  const manager=registration.pushManager;
+  const allowed=()=>Notification.permission==='granted';
+  const stopped=()=>get('ask-after')==='never';
+  function canAsk(){
+    return Notification.permission==='default'&&!sub&&!busy&&!failed&&!stopped()&&Date.now()>Number(get('ask-after'));
   }
-  window.addEventListener('bol-identity',relink);
-  window.addEventListener('bol-submitted',relink);
-  if(sub)await relink();
-  window.addEventListener('bol-identity',load);
-  if(Notification.permission==='denied')return;
   const prompt=document.createElement('aside');
   prompt.id='bol-ask';prompt.hidden=true;
   prompt.innerHTML='<strong>Stay connected with Beacon of Light</strong><p>Get church reminders and Bible Challenge alerts. We’ll use your Challenge identity to skip days you’ve submitted.</p>';
@@ -117,31 +115,70 @@
   later.type='button';later.textContent='Maybe later';
   function reset(){
     prompt.hidden=true;
-    permission.hidden=false;
+    permission.hidden=Notification.permission==='denied';
     permission.replaceChildren(action);
-    action.textContent=sub?'Stop push notifications':'Enable notifications';
-    action.disabled=false;
+    action.disabled=busy;
+    action.textContent=busy?'Updating alerts…':failed?'Retry setup':sub?'Stop push notifications':'Enable notifications';
+    if(failed)permission.prepend('Alert setup is incomplete. ');
   }
-  reset();
+  async function connect(){
+    if(busy)return;
+    busy=true;
+    failed=false;
+    reset();
+    try{
+      sub=await manager.getSubscription();
+      if(!sub){
+        const raw=key.replace(/-/g,'+').replace(/_/g,'/');
+        const applicationServerKey=Uint8Array.from(atob(raw),c=>c.charCodeAt(0));
+        sub=await manager.subscribe({userVisibleOnly:true,applicationServerKey});
+        set('push-linked','');
+      }
+      await sync(sub);
+    }catch{failed=true}
+    finally{busy=false;reset()}
+  }
+  function relink(){
+    if(sub&&!busy&&!stopped()&&allowed())connect();
+  }
+  window.addEventListener('bol-identity',relink);
+  window.addEventListener('bol-submitted',relink);
+  window.addEventListener('bol-identity',load);
   later.onclick=()=>{set('ask-after',Date.now()+604800000);reset()};
   action.onclick=async()=>{
+    if(busy)return;
+    if(sub&&!failed){
+      busy=true;
+      reset();
+      try{
+        await sync(sub,true);
+        set('ask-after','never');
+        try{await sub.unsubscribe()}finally{sub=null}
+      }catch{
+        busy=false;reset();if(sub)permission.prepend('Couldn’t stop alerts. Please try again. ');return;
+      }
+      busy=false;reset();return;
+    }
     action.disabled=true;
     try{
-      if(sub){
-        await sync(sub,true);await sub.unsubscribe();sub=null;set('ask-after','never');
-      }else{
+      if(!allowed()){
         const result=await Notification.requestPermission();
-        if(result!=='granted'){later.click();if(result==='denied')permission.hidden=true;return}
-        const fresh=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
-        try{await sync(fresh)}catch(e){await fresh.unsubscribe();throw e}
-        sub=fresh;
+        if(result!=='granted'){later.click();return}
       }
-      reset();
-    }catch{reset();permission.prepend('Couldn’t update alerts. Please try again. ');show(true)}
+      set('ask-after','0');
+      await connect();
+    }catch{failed=true;reset()}
+    if(failed)show(true);
   };
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!prompt.hidden)later.click()});
-  if(!sub&&Date.now()>Number(get('ask-after')))setTimeout(()=>{
-    if(Date.now()<=Number(get('ask-after'))||get('ask-after')==='never'||sub||!panel.hidden||document.hidden||document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select'))return;
+  if(Notification.permission==='denied')return;
+  if(allowed()&&!stopped()){
+    await connect();
+    return;
+  }
+  reset();
+  if(canAsk())setTimeout(()=>{
+    if(!canAsk()||!panel.hidden||document.hidden||document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select'))return;
     prompt.append(action,later);prompt.hidden=false;
   },6000);
 })().catch(()=>{});
