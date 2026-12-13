@@ -6,7 +6,7 @@
   root.innerHTML=`<button id="bol-bell" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="bol-news">
     <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0c0 6 2 6 2 8H3c0-2 2-2 2-8ZM9 20q3 4 6 0"/></svg></button>
     <section id="bol-news" hidden aria-label="Notifications"><div class="bol-news-head"><strong>Notifications</strong><button type="button" id="bol-read">Mark all as read</button></div>
-    <div id="bol-list">Loading announcements…</div><div id="bol-permission" hidden></div></section>`;
+    <div id="bol-list">Loading announcements…</div><button id="bol-stop-chess" type="button" hidden>Stop chess alerts</button><div id="bol-permission" hidden></div></section>`;
   header.append(root);
   const el=id=>document.getElementById(id);
   const bell=el('bol-bell'),panel=el('bol-news'),list=el('bol-list'),all=el('bol-read'),permission=el('bol-permission');
@@ -46,7 +46,19 @@
     }
     return null;
   }
+  const stopChess=el('bol-stop-chess');
+  stopChess.onclick=()=>{
+    const choice=chessChoice();
+    if(!choice)return;
+    const name='chess-alerts-'+choice.year;
+    set(name,'no');
+    if(get(name)!=='no'){stopChess.textContent='Couldn’t stop chess alerts. Retry';return}
+    window.dispatchEvent(new Event('bol-chess'));
+    bell.focus();
+  };
+  stopChess.hidden=!chessChoice();
   function render(){
+    stopChess.hidden=!chessChoice();
     list.replaceChildren();
     let count=0;
     const year=season(), registered=player(year);

@@ -15,26 +15,35 @@
   alerts.type='button';
   hint.setAttribute('role','status');
   $('registration-state').after(alerts,hint);
-  alerts.hidden=true;
+  alerts.style.display='none';
+  hint.hidden=true;
   const read=k=>{try{return localStorage.getItem('bol-'+k)}catch{return null}};
-  function alertSettings(toggle=false){
+  let timer;
+  function notify(text){
+    clearTimeout(timer);
+    hint.hidden=false;
+    hint.textContent=text;
+    timer=setTimeout(()=>{hint.hidden=true;hint.textContent=''},4000);
+  }
+  function alertSettings(enable=false){
     if(!state)return;
     const player=!!read('chess-player-'+state.year);
     const year=state.year+(state.phase==='finished'&&!player?1:0);
-    alerts.hidden=!state.registrationOpen&&!player&&year===state.year;
-    hint.hidden=true;
-    if(alerts.hidden)return;
-    const name='chess-alerts-'+year;
-    let on=read(name)==='yes';
-    if(toggle){
-      try{localStorage.setItem('bol-'+name,on?'no':'yes');on=!on}
-      catch{hint.hidden=false;hint.textContent='Allow site storage to save your reminder.';return}
+    const name='bol-chess-alerts-'+year;
+    const available=state.registrationOpen||player||year!==state.year;
+    if(enable && available){
+      try{localStorage.setItem(name,'yes')}
+      catch{notify('Allow site storage to save your reminder.');return}
+      notify('✓ Chess reminders enabled for '+year+'.');
+      window.dispatchEvent(new Event('bol-chess'));
     }
-    alerts.textContent=on?'Stop chess alerts':player?'Get tournament updates':'Remind me to register';
-    alerts.setAttribute('aria-pressed',String(on));
-    if(toggle)window.dispatchEvent(new Event('bol-chess'));
+    const on=read('chess-alerts-'+year)==='yes';
+    if(!on)hint.hidden=true;
+    alerts.style.display=available&&!on?'':'none';
+    alerts.textContent=player?'Get tournament updates':'Remind me to register';
   }
   alerts.onclick=()=>alertSettings(true);
+  window.addEventListener('bol-chess',()=>alertSettings());
   window.addEventListener('storage',()=>alertSettings());
   function render() {
     alertSettings();
