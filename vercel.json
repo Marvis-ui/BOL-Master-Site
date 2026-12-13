@@ -1,5 +1,6 @@
 {
   "functions": {
+    "api/sermons.js": {"maxDuration":60},
     "api/reminders/*.js": {
       "includeFiles": "{calendar-editor-data.js,chess-tournament.json,daily-verses.js,sermons-data.js,gallery-albums.js,church-library.json}",
       "maxDuration": 60

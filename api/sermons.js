@@ -257,10 +257,21 @@ module.exports = async function handler(req, res) {
       const index=new Map(current.map(row=>[study?row.date:row.id,row]));
       for(const row of changes){const key=study?row.date:row.id;if(study&&index.has(key)&&body.replaceExisting!==true)continue;index.set(key,row);}
       const next=[...index.values()].sort((a,b)=>a.date.localeCompare(b.date));
+      const notices=study?[]:require('../lib/calendar-notices').changesFor(current,next,changes,Date.now());
       const json=JSON.stringify(next,null,2).replace(/</g,"\\u003c");
       const content=raw.slice(0,start)+marker+json+";\n"+(study?raw.slice(end):"");
       const saved=await githubCall(url,target,{method:"PUT",body:{message:study?"Update Bible Study curriculum":"Update church calendar",branch:target.branch,sha:file.sha,content:Buffer.from(content).toString("base64")}});
-      return send(res,200,{records:next,revision:saved.content.sha,message:"Saved to GitHub. Public content updates after deployment."});
+      let message="Saved to GitHub. Public content updates after deployment.";
+      if(notices.length && process.env.VERCEL_ENV==='production'){
+        try{
+          const result=await require('../lib/deliver-notices')(notices);
+          if(result.failed)message+=" Some push alerts could not be delivered.";
+        }catch(error){
+          console.error('Calendar push failed',error.name);
+          message+=" Push delivery could not be confirmed.";
+        }
+      }
+      return send(res,200,{records:next,revision:saved.content.sha,message});
     }catch(error){return send(res,error.status===409||error.status===422?409:400,{error:error.message||"Unable to save; no reset performed."});}
   }
 
