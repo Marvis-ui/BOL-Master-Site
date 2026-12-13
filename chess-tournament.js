@@ -22,19 +22,16 @@
     const player=!!read('chess-player-'+state.year);
     const year=state.year+(state.phase==='finished'&&!player?1:0);
     alerts.hidden=!state.registrationOpen&&!player&&year===state.year;
-    hint.hidden=alerts.hidden;
+    hint.hidden=true;
     if(alerts.hidden)return;
     const name='chess-alerts-'+year;
     let on=read(name)==='yes';
     if(toggle){
       try{localStorage.setItem('bol-'+name,on?'no':'yes');on=!on}
-      catch{hint.textContent='Allow site storage to save your reminder.';return}
+      catch{hint.hidden=false;hint.textContent='Allow site storage to save your reminder.';return}
     }
     alerts.textContent=on?'Stop chess alerts':player?'Get tournament updates':'Remind me to register';
     alerts.setAttribute('aria-pressed',String(on));
-    hint.textContent=on ? year+' chess alerts saved in the bell on this browser. '+
-      (read('push-linked')?'Push alerts use your existing church subscription.':'Enable church notifications in the bell for push alerts where supported.')
-      : player?'Get matchups and results on this browser.':year+' youth chess · Two reminders before July 31, then tournament updates if you register here.';
     if(toggle)window.dispatchEvent(new Event('bol-chess'));
   }
   alerts.onclick=()=>alertSettings(true);
