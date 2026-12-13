@@ -104,7 +104,11 @@ module.exports=async function handler(req,res) {
     }
     if(!process.env.CRON_SECRET || req.headers.authorization!=='Bearer '+process.env.CRON_SECRET || req.method!=='GET')return res.status(401).end();
     const now=Date.now();
-    const items=feed(now).filter(i=>i.audience!=='bell' && now-i.at<3600000);
+    // The opening stays public in the bell. Only interested devices get a push.
+    const items=feed(now).filter(i=>now-i.at<3600000)
+      .map(i=>i.audience==='bell' && i.id==='chess-open-'+i.year
+        ? {...i,audience:'interested'} : i)
+      .filter(i=>i.audience!=='bell');
     return res.json(await dispatch(items));
   }catch(error){console.error('Reminder operation failed',job,error.name);return res.status(503).json({error:'Unavailable'})}
 };
