@@ -1,14 +1,14 @@
 {
   "functions": {
     "api/reminders/*.js": {
-      "includeFiles": "{calendar-editor-data.js,chess-tournament.json}",
+      "includeFiles": "{calendar-editor-data.js,chess-tournament.json,daily-verses.js,sermons-data.js,gallery-albums.js,church-library.json}",
       "maxDuration": 60
     }
   },
   "crons": [
     {
-      "path": "/api/reminders/send-1",
-      "schedule": "0 1 * * *"
+      "path": "/api/reminders/send-19",
+      "schedule": "0 19 * * *"
     },
     {
       "path": "/api/reminders/send-6",

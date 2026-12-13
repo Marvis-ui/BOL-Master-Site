@@ -5,6 +5,31 @@ const feed = require('../../lib/notification-feed');
 const origin = 'https://bolchristianfellowship.eu';
 const participantApi = 'https://xmirodkkhuvkplwcwhyl.supabase.co/functions/v1/bol-challenge-participants';
 const privateBlob = {access:'private',addRandomSuffix:false};
+const publications=require('../../lib/publications');
+const baseline=require('../../lib/published-baseline.json');
+const snapshotPath='publications/history-v1.json';
+const viennaHour=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Vienna',hour:'2-digit',hourCycle:'h23'});
+let cached;
+async function uploads(now,scheduled){
+  const check=scheduled && ['08','18'].includes(viennaHour.format(now));
+  if(scheduled&&!check)return [];
+  try{
+    if(!check && cached && now-cached.at<60000)return cached.items;
+    const entries=publications.catalog();
+    const file=await get(snapshotPath,{access:'private',useCache:false});
+    let snapshot=file?await new Response(file.stream).json():baseline;
+    if(check){
+      const next=publications.update(snapshot,entries,now);
+      if(JSON.stringify(next)!==JSON.stringify(snapshot)){
+        await put(snapshotPath,JSON.stringify(next),{...privateBlob,allowOverwrite:true});
+      }
+      snapshot=next;
+    }
+    const items=publications.announcements(snapshot,entries);
+    cached={at:now,items};
+    return items;
+  }catch(e){console.error('Publication check failed',e.name);return []}
+}
 function valid(sub) {
   try {
     const u = new URL(sub.endpoint);
@@ -83,7 +108,9 @@ module.exports=async function handler(req,res) {
   const job=req.query.job;
   try {
     if(job==='feed' && req.method==='GET'){
-      return res.json({items:feed(),key:process.env.BLOB_READ_WRITE_TOKEN?process.env.BOL_PUSH_PUBLIC:null});
+      const now=Date.now();
+      const items=feed(now).concat(await uploads(now,false)).sort((a,b)=>b.at-a.at);
+      return res.json({items,key:process.env.BLOB_READ_WRITE_TOKEN?process.env.BOL_PUSH_PUBLIC:null});
     }
     if(job==='device' && req.method==='POST'){
       if(req.headers.origin!==origin || !req.headers['content-type']?.startsWith('application/json'))return res.status(403).end();
@@ -105,10 +132,11 @@ module.exports=async function handler(req,res) {
     if(!process.env.CRON_SECRET || req.headers.authorization!=='Bearer '+process.env.CRON_SECRET || req.method!=='GET')return res.status(401).end();
     const now=Date.now();
     // The opening stays public in the bell. Only interested devices get a push.
-    const items=feed(now).filter(i=>now-i.at<3600000)
+    const items=feed(now).concat(await uploads(now,true)).filter(i=>now-i.at<3600000)
       .map(i=>i.audience==='bell' && i.id==='chess-open-'+i.year
         ? {...i,audience:'interested'} : i)
       .filter(i=>i.audience!=='bell');
     return res.json(await dispatch(items));
   }catch(error){console.error('Reminder operation failed',job,error.name);return res.status(503).json({error:'Unavailable'})}
 };
+
