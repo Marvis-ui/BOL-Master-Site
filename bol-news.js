@@ -35,10 +35,33 @@
     }
   }catch{}
   const time=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Vienna',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  const season=()=>Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Vienna',year:'numeric'}).format(Date.now()));
+  function player(year){
+    try{return JSON.parse(get('chess-player-'+year))}catch{return null}
+  }
+  function chessChoice(){
+    const year=season();
+    for(const y of [year,year+1]){
+      if(get('chess-alerts-'+y)==='yes')return {year:y,...player(y)};
+    }
+    return null;
+  }
   function render(){
     list.replaceChildren();
     let count=0;
-    for(const n of items){
+    const year=season(), registered=player(year);
+    const notices=items.slice();
+    if(registered?.at>Date.now()-30*86400000){
+      notices.push({id:'chess-confirm-'+year,at:registered.at,title:'Chess registration confirmed',
+        body:'You’re on the '+year+' youth tournament roster.',url:'/chess.html#roster-list'});
+      notices.sort((a,b)=>b.at-a.at);
+    }
+    for(const n of notices){
+      if(n.audience){
+        const joined=player(n.year);
+        if(n.audience==='bell'){if(joined)continue}
+        else if(get('chess-alerts-'+n.year)!=='yes'||(n.audience==='player')!==!!joined||n.end<=Date.now())continue;
+      }
       let title=n.title;
       if(n.days){
         const left=n.days.filter(d=>done&&!done.has(d));
@@ -82,6 +105,8 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   window.addEventListener('bol-submitted',e=>{if(done)done.add(e.detail);render()});
   setInterval(()=>{if(!document.hidden)load()},300000);
+  window.addEventListener('bol-chess',render);
+  window.addEventListener('storage',e=>{if(e.key?.startsWith('bol-chess-'))window.dispatchEvent(new Event('bol-chess'))});
   await load();
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(ios&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches){
@@ -91,10 +116,10 @@
   const registration=await navigator.serviceWorker.register('/bol-push.js');
   await navigator.serviceWorker.ready;
   async function sync(sub,remove=false){
-    const t=token();
-    const fingerprint=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sub.endpoint+t)))).join('.');
+    const t=token(),chess=chessChoice();
+    const fingerprint=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sub.endpoint+t+(chess?JSON.stringify(chess):""))))).join('.');
     if(!remove&&get('push-linked')===fingerprint)return;
-    const r=await fetch('/api/reminders/device',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub,remove,token:remove?'':t})});
+    const r=await fetch('/api/reminders/device',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub,remove,chess,token:remove?'':t})});
     if(!r.ok)throw Error();
     set('push-linked',remove?'':fingerprint);
   }
@@ -121,6 +146,7 @@
     action.textContent=busy?'Updating alerts…':failed?'Retry setup':sub?'Stop push notifications':'Enable notifications';
     if(failed)permission.prepend('Alert setup is incomplete. ');
   }
+  let pendingChess=false;
   async function connect(){
     if(busy)return;
     busy=true;
@@ -136,11 +162,15 @@
       }
       await sync(sub);
     }catch{failed=true}
-    finally{busy=false;reset()}
+    finally{busy=false;reset();if(pendingChess){pendingChess=false;relink()}}
   }
   function relink(){
     if(sub&&!busy&&!stopped()&&allowed())connect();
   }
+  window.addEventListener('bol-chess',()=>{
+    if(busy)pendingChess=true;
+    else relink();
+  });
   window.addEventListener('bol-identity',relink);
   window.addEventListener('bol-submitted',relink);
   window.addEventListener('bol-identity',load);

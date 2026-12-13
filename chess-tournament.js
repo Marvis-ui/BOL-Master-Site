@@ -10,7 +10,37 @@
     if (!response.ok) throw new Error(data.error || 'Tournament could not be loaded.');
     return data;
   }
+  const alerts=el('button', '', 'btn');
+  const hint=el('p', '', 'muted');
+  alerts.type='button';
+  hint.setAttribute('role','status');
+  $('registration-state').after(alerts,hint);
+  alerts.hidden=true;
+  const read=k=>{try{return localStorage.getItem('bol-'+k)}catch{return null}};
+  function alertSettings(toggle=false){
+    if(!state)return;
+    const player=!!read('chess-player-'+state.year);
+    const year=state.year+(state.phase==='finished'&&!player?1:0);
+    alerts.hidden=!state.registrationOpen&&!player&&year===state.year;
+    hint.hidden=alerts.hidden;
+    if(alerts.hidden)return;
+    const name='chess-alerts-'+year;
+    let on=read(name)==='yes';
+    if(toggle){
+      try{localStorage.setItem('bol-'+name,on?'no':'yes');on=!on}
+      catch{hint.textContent='Allow site storage to save your reminder.';return}
+    }
+    alerts.textContent=on?'Stop chess alerts':player?'Get tournament updates':'Remind me to register';
+    alerts.setAttribute('aria-pressed',String(on));
+    hint.textContent=on ? year+' chess alerts saved in the bell on this browser. '+
+      (read('push-linked')?'Push alerts use your existing church subscription.':'Enable church notifications in the bell for push alerts where supported.')
+      : player?'Get matchups and results on this browser.':year+' youth chess · Two reminders before July 31, then tournament updates if you register here.';
+    if(toggle)window.dispatchEvent(new Event('bol-chess'));
+  }
+  alerts.onclick=()=>alertSettings(true);
+  window.addEventListener('storage',()=>alertSettings());
   function render() {
+    alertSettings();
     $('chess-year').textContent = state.year;
     const open = state.registrationOpen;
     $('chess-signup').hidden = !open;
@@ -65,7 +95,15 @@
     try {
       const data = await request({ ...body, year: state.year, revision: state.revision });
       if (body.action === 'login' || body.action === 'logout') state = await request(); else state = data;
-      message(success); if (body.action === 'register') $('chess-signup').reset();
+      message(success); if (body.action === 'register') {
+        $('chess-signup').reset();
+        try{
+          localStorage.setItem('bol-chess-player-'+state.year,JSON.stringify({
+            player:state.players.at(-1).id,receipt:state.receipt,at:Date.now()
+          }));
+          window.dispatchEvent(new Event('bol-chess'));
+        }catch{message('Registered. This browser could not save your reminder settings.',true)}
+      }
       if (body.action === 'login') $('chess-password').value = '';
     } catch (error) {
       message(error.message, true);

@@ -89,9 +89,24 @@ module.exports = async (req, res) => {
       const now = new Date();
       if (req.method === 'GET') return send(res, 200, { ...engine.view(state, now), authenticated: organizer });
       const view = engine.apply(state, body, organizer, now);
+      if(body.action !== 'register'){
+        const season=state.seasons[view.year];
+        const local=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Vienna',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).format(now);
+        const date=new Date(local.slice(0,10)+'T12:00Z');
+        if(Number(local.slice(11,13))>=9)date.setUTCDate(date.getUTCDate()+1);
+        season.news ||= {};
+        season.news[date.toISOString().slice(0,10)]=view.phase;
+      }
       const payload = { branch: config.branch, message: `Update ${view.year} chess tournament`, content: Buffer.from(JSON.stringify(state, null, 2) + '\n').toString('base64') };
       if (sha) payload.sha = sha;
-      try { await call(config, 'chess-tournament.json', 'PUT', payload); return send(res, 200, { ...view, authenticated: organizer }); }
+      try { await call(config, 'chess-tournament.json', 'PUT', payload);
+        const response={ ...view, authenticated: organizer };
+        if(body.action==='register' && process.env.BOL_PUSH_ENCRYPTION){
+          response.receipt=crypto.createHmac('sha256',process.env.BOL_PUSH_ENCRYPTION)
+            .update('chess-player:'+view.year+':'+view.players.at(-1).id).digest('base64url');
+        }
+        return send(res,200,response);
+      }
       catch (error) {
         if ([409, 422].includes(error.status) && attempt < 3) continue;
         throw error;

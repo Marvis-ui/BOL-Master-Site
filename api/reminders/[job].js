@@ -38,6 +38,7 @@ async function deliver(name,items) {
   const entry=await readSubscription(name);
   if(!entry) return;
   for(const item of items) {
+    if(item.audience && (entry.chess?.year!==item.year || entry.chess.role!==item.audience))continue;
     if(entry.since>item.at) continue;
     const message={...item};
     if(item.days) {
@@ -88,14 +89,22 @@ module.exports=async function handler(req,res) {
       if(req.headers.origin!==origin || !req.headers['content-type']?.startsWith('application/json'))return res.status(403).end();
       const {sub,token,remove}=req.body||{};
       if(!valid(sub)||JSON.stringify(req.body).length>4096 || (token && typeof token!=='string'))return res.status(400).end();
+      let chess=null;
+      const choice=req.body.chess;
+      if(choice && Number.isInteger(choice.year)){
+        const {year,player,receipt}=choice;
+        if(!player)chess={year,role:'interested'};
+        else if(typeof player==='string' && receipt===crypto.createHmac('sha256',process.env.BOL_PUSH_ENCRYPTION)
+          .update('chess-player:'+year+':'+player).digest('base64url'))chess={year,role:'player'};
+      }
       const name='devices/'+crypto.createHash('sha256').update(sub.endpoint+'|'+sub.keys.auth).digest('hex')+'.bin';
       if(remove)await del(name);
-      else await put(name,protect({sub:{endpoint:sub.endpoint,keys:sub.keys},token:token||'',since:Date.now()}),{...privateBlob,allowOverwrite:true});
+      else await put(name,protect({chess,sub:{endpoint:sub.endpoint,keys:sub.keys},token:token||'',since:Date.now()}),{...privateBlob,allowOverwrite:true});
       return res.status(204).end();
     }
     if(!process.env.CRON_SECRET || req.headers.authorization!=='Bearer '+process.env.CRON_SECRET || req.method!=='GET')return res.status(401).end();
     const now=Date.now();
-    const items=feed(now).filter(i=>now-i.at<3600000);
+    const items=feed(now).filter(i=>i.audience!=='bell' && now-i.at<3600000);
     return res.json(await dispatch(items));
   }catch(error){console.error('Reminder operation failed',job,error.name);return res.status(503).json({error:'Unavailable'})}
 };

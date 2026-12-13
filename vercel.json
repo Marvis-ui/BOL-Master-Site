@@ -1,7 +1,7 @@
 {
   "functions": {
     "api/reminders/*.js": {
-      "includeFiles": "calendar-editor-data.js",
+      "includeFiles": "{calendar-editor-data.js,chess-tournament.json}",
       "maxDuration": 60
     }
   },
