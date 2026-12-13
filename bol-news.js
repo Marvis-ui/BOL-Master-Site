@@ -222,5 +222,5 @@
   if(canAsk())setTimeout(()=>{
     if(!canAsk()||!panel.hidden||document.hidden||document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select'))return;
     prompt.append(action,later);prompt.hidden=false;
-  },6000);
+  },2000);
 })().catch(()=>{});
