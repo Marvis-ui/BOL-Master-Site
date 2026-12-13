@@ -121,6 +121,7 @@
       await request("submit",{day:submittedCase.day,option:chosen.value,token});
       if(token!==safeToken())return;
       submissions.add(submittedCase.day);
+      window.dispatchEvent(new CustomEvent("bol-submitted",{detail:submittedCase.day}));
       if(openCase===submittedCase)showSubmittedAnswer(chosen.value,submittedCase.options);
       const door=[...doors.querySelectorAll(".challenge-door")].find(x=>Number(x.querySelector("span")?.textContent)===submittedCase.day);
       if(door){door.dataset.completed="true";door.querySelector("small").textContent="SUBMITTED";}

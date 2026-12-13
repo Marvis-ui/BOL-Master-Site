@@ -1,0 +1,21 @@
+#bol-inbox{flex:none;display:flex;align-items:center}
+#bol-inbox [hidden],#bol-ask[hidden]{display:none}
+#bol-inbox button,#bol-ask button{cursor:pointer;font:inherit;font-weight:700;color:var(--ink);border:0;background:transparent;padding:.55rem}
+#bol-inbox #bol-bell{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--line)}
+#bol-bell.has-news:after,#bol-list a.unread:before{content:"";position:absolute;background:#cf2735;border-radius:50%;width:9px;height:9px}
+#bol-bell.has-news:after{top:3px;right:4px;box-shadow:0 0 0 2px var(--surface)}
+#bol-news,#bol-ask{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 45px #06182635;width:min(390px,calc(100vw - 24px));font-size:.92rem;text-align:left;line-height:1.45;overflow-wrap:anywhere}
+#bol-news{position:absolute;z-index:300;top:100%;right:12px;max-height:min(65dvh,570px);overflow:auto;overscroll-behavior:contain}
+.bol-news-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:var(--surface);padding:.7rem 1rem;border-bottom:1px solid var(--line);z-index:1}
+#bol-inbox #bol-read{font-size:.8rem;color:var(--green)}
+#bol-list{padding:.5rem}
+#bol-inbox #bol-list a{position:relative;display:grid;gap:4px;background:var(--surface);border-radius:12px;padding:.8rem .7rem .8rem 1.4rem;color:var(--ink);text-decoration:none;font-size:.88rem}
+#bol-inbox #bol-list a:hover,#bol-inbox #bol-list a.unread{background:var(--accent-soft)}
+#bol-list a.unread:before{left:7px;top:19px;width:7px;height:7px}
+#bol-list small,#bol-list span{color:var(--muted)}
+#bol-permission{padding:.6rem 1rem;border-top:1px solid var(--line);font-size:.84rem}
+#bol-ask{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));right:12px;z-index:550;padding:1.15rem;max-height:80dvh;overflow:auto}
+#bol-ask p{margin:.5rem 0 1rem;color:var(--muted)}
+#bol-ask button:first-of-type{background:var(--hero-a);color:white;border-radius:24px;padding:.7rem 1rem}
+@media(max-height:600px){#bol-news{max-height:44dvh}}
+@media(max-width:720px){#bol-inbox{margin-inline:auto}#bol-news{max-height:min(51dvh,440px)}}

@@ -1,0 +1,34 @@
+{
+  "functions": {
+    "api/reminders/*.js": {
+      "includeFiles": "calendar-editor-data.js",
+      "maxDuration": 60
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/reminders/send-1",
+      "schedule": "0 1 * * *"
+    },
+    {
+      "path": "/api/reminders/send-6",
+      "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/reminders/send-7",
+      "schedule": "0 7 * * *"
+    },
+    {
+      "path": "/api/reminders/send-8",
+      "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/reminders/send-16",
+      "schedule": "0 16 * * *"
+    },
+    {
+      "path": "/api/reminders/send-17",
+      "schedule": "0 17 * * *"
+    }
+  ]
+}

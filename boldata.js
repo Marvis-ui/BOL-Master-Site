@@ -43,3 +43,7 @@ const bolFlexibleMonthlyEvents = {
         "December Brunch (Date TBA)"
     ]
 };
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {bolWeeklyService, bolRuleEvents, bolFixedEvents, bolBirthdays, bolFlexibleMonthlyEvents};
+}

@@ -23,7 +23,7 @@ const panels=[signup,recover,newCode,welcome];
 function panel(target){panels.forEach(el=>el.hidden=el!==target);loading.hidden=true}
 function notice(message){error.hidden=!message;error.textContent=message||""}
 function getSaved(key){try{return localStorage.getItem(key)||""}catch{return ""}}
-function save(key,value){try{if(value)localStorage.setItem(key,value);else localStorage.removeItem(key)}catch{}}
+function save(key,value){try{if(value)localStorage.setItem(key,value);else localStorage.removeItem(key);if(key===TOKEN_KEY)window.dispatchEvent(new Event("bol-identity"))}catch{}}
 function getPending(){try{return sessionStorage.getItem(PENDING_CODE_KEY)||""}catch{return ""}}
 function savePending(value){try{if(value)sessionStorage.setItem(PENDING_CODE_KEY,value);else sessionStorage.removeItem(PENDING_CODE_KEY)}catch{}}
 async function request(action,data={}){

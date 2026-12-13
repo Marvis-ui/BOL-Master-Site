@@ -81,6 +81,18 @@
         year.textContent = String(new Date().getFullYear());
     });
 
+    if (!location.pathname.startsWith('/admin/') && document.querySelector('.site-header')) {
+        for (const [rel, href] of [['stylesheet','/bol-news.css'],['manifest','/bol.webmanifest']]) {
+            const link = document.createElement('link');
+            link.rel = rel;
+            link.href = href;
+            document.head.append(link);
+        }
+        const news = document.createElement('script');
+        news.src = '/bol-news.js';
+        document.head.append(news);
+    }
+
     // Website-wide Vienna winter effect: only active when Open-Meteo reports snow
     // or temperatures below freezing. No configurator or geolocation access.
     if (!window.location.pathname.startsWith("/admin/") && !window.__BOL_WEATHER_BOOTSTRAP) {

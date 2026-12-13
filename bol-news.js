@@ -1,0 +1,147 @@
+(async function(){
+  const header=document.querySelector('.site-header');
+  if(!header || document.querySelector('#bol-bell'))return;
+  const root=document.createElement('div');
+  root.id='bol-inbox';
+  root.innerHTML=`<button id="bol-bell" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="bol-news">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0c0 6 2 6 2 8H3c0-2 2-2 2-8ZM9 20q3 4 6 0"/></svg></button>
+    <section id="bol-news" hidden aria-label="Notifications"><div class="bol-news-head"><strong>Notifications</strong><button type="button" id="bol-read">Mark all as read</button></div>
+    <div id="bol-list">Loading announcements…</div><div id="bol-permission" hidden></div></section>`;
+  header.append(root);
+  const el=id=>document.getElementById(id);
+  const bell=el('bol-bell'),panel=el('bol-news'),list=el('bol-list'),all=el('bol-read'),permission=el('bol-permission');
+  const get=k=>{try{return localStorage.getItem('bol-'+k)}catch{return null}};
+  const set=(k,v)=>{try{localStorage.setItem('bol-'+k,v)}catch{}};
+  const token=()=>get('challenge-participant-token-v1')||'';
+  const query=new URL(location.href);
+  const clicked=query.searchParams.get('notice');
+  if(clicked && /^[a-z0-9-]{1,60}$/.test(clicked)){
+    set('seen-'+clicked,Date.now());
+    query.searchParams.delete('notice');
+    history.replaceState(history.state,'',query);
+  }
+  let items=[],key,done=null;
+  function show(open){
+    panel.hidden=!open;
+    bell.setAttribute('aria-expanded',String(open));
+    if(open)header.querySelectorAll('details[open]').forEach(x=>x.open=false);
+  }
+  bell.onclick=()=>show(panel.hidden);
+  document.addEventListener('click',e=>{if(!root.contains(e.target))show(false)});
+  document.addEventListener('keydown',e=>{if(!panel.hidden&&e.key==='Escape'){show(false);bell.focus()}});
+  try{
+    for(const k of Object.keys(localStorage)){
+      if(k.startsWith('bol-seen-') && Number(localStorage.getItem(k))<Date.now()-30*86400000)localStorage.removeItem(k);
+    }
+  }catch{}
+  const time=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Vienna',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  function render(){
+    list.replaceChildren();
+    let count=0;
+    for(const n of items){
+      let title=n.title;
+      if(n.days){
+        const left=n.days.filter(d=>done&&!done.has(d));
+        if(!left.length||n.end<=Date.now())continue;
+        title=(left.length===1?'Day ':'Days ')+left.join(', ')+' closing soon';
+      }
+      const a=document.createElement('a');
+      a.href=n.url;
+      if(!get('seen-'+n.id)&&n.at>Number(get('news-before'))){
+        a.className='unread';count++;
+      }
+      for(const [tag,value] of [['strong',title],['span',n.body],['small',time.format(n.at)]]){
+        const node=document.createElement(tag);node.textContent=value;a.append(node);
+      }
+      a.onclick=()=>{set('seen-'+n.id,Date.now());a.classList.remove('unread');if(!list.querySelector('.unread')){bell.classList.remove('has-news');all.hidden=true}};
+      list.append(a);
+    }
+    if(!list.children.length)list.textContent='You’re all caught up.';
+    all.hidden=!count;
+    bell.classList.toggle('has-news',count>0);
+    bell.setAttribute('aria-label',count?'Notifications, '+count+' unread':'Notifications');
+  }
+  all.onclick=()=>{set('news-before',Date.now());render()};
+  window.addEventListener('storage',e=>{if(e.key?.startsWith('bol-seen-')||e.key==='bol-news-before')render()});
+  async function load(){
+    try{
+      const response=await fetch('/api/reminders/feed',{cache:'no-store'});
+      if(!response.ok)throw Error();
+      const data=await response.json();
+      key=data.key;items=data.items;
+      if(!get('news-before'))set('news-before',Date.now()-86400000);
+      done=null;render();
+      if(token()&&items.some(n=>n.days&&n.end>Date.now())){
+        const r=await fetch('https://xmirodkkhuvkplwcwhyl.supabase.co/functions/v1/bol-challenge-participants',{
+          method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'me',token:token()})});
+        if(r.ok){done=new Set((await r.json()).submitted.map(x=>Number(x.day)));render()}
+      }
+    }catch{if(!items.length)list.textContent='Announcements are temporarily unavailable.'}
+  }
+  window.addEventListener('pageshow',e=>{if(e.persisted)load()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+  window.addEventListener('bol-submitted',e=>{if(done)done.add(e.detail);render()});
+  setInterval(()=>{if(!document.hidden)load()},300000);
+  await load();
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches){
+    permission.hidden=false;permission.textContent='For phone alerts, use Share → Add to Home Screen, then open the church app.';return;
+  }
+  if(!key||!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return;
+  const registration=await navigator.serviceWorker.register('/bol-push.js');
+  await navigator.serviceWorker.ready;
+  async function sync(sub,remove=false){
+    const t=token();
+    const fingerprint=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sub.endpoint+t)))).join('.');
+    if(!remove&&get('push-linked')===fingerprint)return;
+    const r=await fetch('/api/reminders/device',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub,remove,token:remove?'':t})});
+    if(!r.ok)throw Error();
+    set('push-linked',remove?'':fingerprint);
+  }
+  let sub=await registration.pushManager.getSubscription();
+  async function relink(){
+    if(sub)await sync(sub).catch(()=>{});
+  }
+  window.addEventListener('bol-identity',relink);
+  window.addEventListener('bol-submitted',relink);
+  if(sub)await relink();
+  window.addEventListener('bol-identity',load);
+  if(Notification.permission==='denied')return;
+  const prompt=document.createElement('aside');
+  prompt.id='bol-ask';prompt.hidden=true;
+  prompt.innerHTML='<strong>Stay connected with Beacon of Light</strong><p>Get church reminders and Bible Challenge alerts. We’ll use your Challenge identity to skip days you’ve submitted.</p>';
+  document.body.append(prompt);
+  const action=document.createElement('button');
+  action.type='button';
+  const later=document.createElement('button');
+  later.type='button';later.textContent='Maybe later';
+  function reset(){
+    prompt.hidden=true;
+    permission.hidden=false;
+    permission.replaceChildren(action);
+    action.textContent=sub?'Stop push notifications':'Enable notifications';
+    action.disabled=false;
+  }
+  reset();
+  later.onclick=()=>{set('ask-after',Date.now()+604800000);reset()};
+  action.onclick=async()=>{
+    action.disabled=true;
+    try{
+      if(sub){
+        await sync(sub,true);await sub.unsubscribe();sub=null;set('ask-after','never');
+      }else{
+        const result=await Notification.requestPermission();
+        if(result!=='granted'){later.click();if(result==='denied')permission.hidden=true;return}
+        const fresh=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+        try{await sync(fresh)}catch(e){await fresh.unsubscribe();throw e}
+        sub=fresh;
+      }
+      reset();
+    }catch{reset();permission.prepend('Couldn’t update alerts. Please try again. ');show(true)}
+  };
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!prompt.hidden)later.click()});
+  if(!sub&&Date.now()>Number(get('ask-after')))setTimeout(()=>{
+    if(Date.now()<=Number(get('ask-after'))||get('ask-after')==='never'||sub||!panel.hidden||document.hidden||document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select'))return;
+    prompt.append(action,later);prompt.hidden=false;
+  },6000);
+})().catch(()=>{});

@@ -1,0 +1,13 @@
+{
+  "name": "Beacon of Light Vienna",
+  "short_name": "BOL Vienna",
+  "start_url": "/",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "/images/bol-logo.jpg",
+      "sizes": "any",
+      "type": "image/jpeg"
+    }
+  ]
+}
