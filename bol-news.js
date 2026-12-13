@@ -119,14 +119,58 @@
   setInterval(()=>{if(!document.hidden)load()},300000);
   window.addEventListener('bol-chess',render);
   window.addEventListener('storage',e=>{if(e.key?.startsWith('bol-chess-'))window.dispatchEvent(new Event('bol-chess'))});
-  await load();
+  const initialLoad=load();
+  const stopped=()=>get('ask-after')==='never';
+  function invite(eligible,display){
+    let timer;
+    function check(){
+      if(stopped()||!eligible())return;
+      if(document.hidden)return;
+      if(!panel.hidden||document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select')){
+        timer=setTimeout(check,500);
+        return;
+      }
+      display();
+    }
+    function schedule(){
+      clearTimeout(timer);
+      if(stopped()||window.Notification?.permission==='granted'){
+        const box=document.querySelector('#bol-ask');
+        if(box)box.hidden=true;
+        return;
+      }
+      if(!document.hidden&&!stopped()&&eligible())timer=setTimeout(check,2000);
+    }
+    window.addEventListener('pageshow',e=>{if(e.persisted)schedule()});
+    document.addEventListener('visibilitychange',schedule);
+    schedule();
+  }
+  function guidance(message,eligible){
+    permission.hidden=false;
+    permission.textContent=message;
+    const box=document.createElement('aside');
+    box.id='bol-ask';box.hidden=true;
+    const title=document.createElement('strong');
+    title.textContent='Enable notifications';
+    const note=document.createElement('p');note.textContent=message;
+    const close=document.createElement('button');
+    close.type='button';close.textContent='Maybe later';
+    close.onclick=()=>{box.hidden=true};
+    box.append(title,note,close);
+    document.body.append(box);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')box.hidden=true});
+    invite(()=>box.hidden&&eligible(),()=>{box.hidden=false});
+  }
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(ios&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches){
-    permission.hidden=false;permission.textContent='For phone alerts, use Share → Add to Home Screen, then open the church app.';return;
+    guidance('Use Share → Add to Home Screen, then open the church app to allow alerts.',()=>window.Notification?.permission!=='granted');return;
   }
-  if(!key||!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return;
-  const registration=await navigator.serviceWorker.register('/bol-push.js');
-  await navigator.serviceWorker.ready;
+  if(window.Notification?.permission==='denied'){
+    guidance('Notifications are blocked. Allow notifications for this site in your browser settings, then refresh.',()=>Notification.permission==='denied');
+    return;
+  }
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return;
+  const ready=(async()=>{await navigator.serviceWorker.register('/bol-push.js');return navigator.serviceWorker.ready})().catch(()=>null);
   async function sync(sub,remove=false){
     const t=token(),chess=chessChoice();
     const fingerprint=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sub.endpoint+t+(chess?JSON.stringify(chess):""))))).join('.');
@@ -136,11 +180,10 @@
     set('push-linked',remove?'':fingerprint);
   }
   let sub=null, busy=false, failed=false;
-  const manager=registration.pushManager;
+
   const allowed=()=>Notification.permission==='granted';
-  const stopped=()=>get('ask-after')==='never';
   function canAsk(){
-    return Notification.permission==='default'&&!sub&&!busy&&!failed&&!stopped()&&Date.now()>Number(get('ask-after'));
+    return Notification.permission==='default'&&!sub&&!busy&&!failed&&!stopped()&&prompt.hidden&&!action.disabled;
   }
   const prompt=document.createElement('aside');
   prompt.id='bol-ask';prompt.hidden=true;
@@ -165,8 +208,13 @@
     failed=false;
     reset();
     try{
+      const registration=await ready;
+      if(!registration)throw Error();
+      const manager=registration.pushManager;
       sub=await manager.getSubscription();
       if(!sub){
+        if(!key)await initialLoad;
+        if(!key)throw Error();
         const raw=key.replace(/-/g,'+').replace(/_/g,'/');
         const applicationServerKey=Uint8Array.from(atob(raw),c=>c.charCodeAt(0));
         sub=await manager.subscribe({userVisibleOnly:true,applicationServerKey});
@@ -186,7 +234,7 @@
   window.addEventListener('bol-identity',relink);
   window.addEventListener('bol-submitted',relink);
   window.addEventListener('bol-identity',load);
-  later.onclick=()=>{set('ask-after',Date.now()+604800000);reset()};
+  later.onclick=()=>reset();
   action.onclick=async()=>{
     if(busy)return;
     if(sub&&!failed){
@@ -219,8 +267,8 @@
     return;
   }
   reset();
-  if(canAsk())setTimeout(()=>{
-    if(!canAsk()||!panel.hidden||document.hidden||document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select'))return;
-    prompt.append(action,later);prompt.hidden=false;
-  },2000);
+  invite(canAsk,()=>{
+    prompt.append(action,later);
+    prompt.hidden=false;
+  });
 })().catch(()=>{});
