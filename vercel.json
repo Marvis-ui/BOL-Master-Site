@@ -1,9 +1,22 @@
 {
   "functions": {
-    "api/sermons.js": {"maxDuration":60},
+    "api/sermons.js": {
+      "maxDuration": 60
+    },
     "api/reminders/*.js": {
       "includeFiles": "{calendar-editor-data.js,chess-tournament.json,daily-verses.js,sermons-data.js,gallery-albums.js,church-library.json}",
       "maxDuration": 60
+    },
+    "api/reminder-clock.js": {
+      "maxDuration": 60,
+      "experimentalTriggers": [
+        {
+          "type": "queue/v2beta",
+          "topic": "bol-reminder-clock",
+          "retryAfterSeconds": 30,
+          "maxDeliveries": 5
+        }
+      ]
     }
   },
   "crons": [

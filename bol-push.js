@@ -3,7 +3,7 @@ self.addEventListener('push',event=>{
   const item=event.data.json();
   event.waitUntil(self.registration.showNotification(item.title,{
     body:item.body,icon:'/images/bol-logo.jpg',tag:item.id,
-    data:{url:item.url,id:item.id},timestamp:item.at
+    data:{url:item.url,id:item.id},timestamp:Date.now()
   }));
 });
 self.addEventListener('notificationclick',event=>{

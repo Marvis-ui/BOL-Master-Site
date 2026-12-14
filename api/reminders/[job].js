@@ -70,12 +70,20 @@ module.exports=async function handler(req,res) {
     }
     if(!process.env.CRON_SECRET || req.headers.authorization!=='Bearer '+process.env.CRON_SECRET || req.method!=='GET')return res.status(401).end();
     const now=Date.now();
+    // Each daily cron also prepares future wake-ups. Keep sending if the queue is unavailable.
+    const queued=job==='clock';
+    const planning=!queued && process.env.VERCEL_ENV==='production'
+      ? require('../../lib/reminder-clock').plan(now).catch(e=>console.error('Reminder clock unavailable',e.name))
+      : null;
     // The opening stays public in the bell. Only interested devices get a push.
-    const items=feed(now).concat(await uploads(now,true)).filter(i=>!i.id.startsWith("change-") && now-i.at<3600000 && (!i.end||i.end>now))
+    const items=feed(now).concat(await uploads(now,true)).filter(i=>!i.id.startsWith("change-") && now-i.at<(i.id.startsWith("verse-")?7200000:3600000) && (!i.end||i.end>now))
       .map(i=>i.audience==='bell' && i.id==='chess-open-'+i.year
         ? {...i,audience:'interested'} : i)
       .filter(i=>i.audience!=='bell');
-    return res.json(await dispatch(items));
+    const result=await dispatch(items);
+    console.info('Reminder run',job,items.map(i=>i.id),result);
+    await planning;
+    return res.json(result);
   }catch(error){console.error('Reminder operation failed',job,error.name);return res.status(503).json({error:'Unavailable'})}
 };
 
