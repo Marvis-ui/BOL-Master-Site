@@ -119,12 +119,13 @@
   setInterval(()=>{if(!document.hidden)load()},300000);
   window.addEventListener('bol-chess',render);
   window.addEventListener('storage',e=>{if(e.key?.startsWith('bol-chess-'))window.dispatchEvent(new Event('bol-chess'))});
+  let sub=null, busy=false, failed=false;
   const initialLoad=load();
   const stopped=()=>get('ask-after')==='never';
   function invite(eligible,display){
     let timer;
     function check(){
-      if(stopped()||!eligible())return;
+      if(!eligible())return;
       if(document.hidden)return;
       if(!panel.hidden||document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select')){
         timer=setTimeout(check,500);
@@ -134,15 +135,18 @@
     }
     function schedule(){
       clearTimeout(timer);
-      if(stopped()||window.Notification?.permission==='granted'){
+      if(window.Notification?.permission==='granted'&&!stopped()&&!failed){
         const box=document.querySelector('#bol-ask');
         if(box)box.hidden=true;
         return;
       }
-      if(!document.hidden&&!stopped()&&eligible())timer=setTimeout(check,2000);
+      if(!document.hidden)check();
     }
     window.addEventListener('pageshow',e=>{if(e.persisted)schedule()});
     document.addEventListener('visibilitychange',schedule);
+    navigator.permissions?.query({name:'notifications'}).then(status=>{
+      status.addEventListener('change',schedule);
+    }).catch(()=>{});
     schedule();
   }
   function guidance(message,eligible){
@@ -169,7 +173,10 @@
     guidance('Notifications are blocked. Allow notifications for this site in your browser settings, then refresh.',()=>Notification.permission==='denied');
     return;
   }
-  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return;
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){
+    guidance('Open this site in a browser that supports push notifications to enable alerts.',()=>window.Notification?.permission!=='granted');
+    return;
+  }
   const ready=(async()=>{await navigator.serviceWorker.register('/bol-push.js');return navigator.serviceWorker.ready})().catch(()=>null);
   async function sync(sub,remove=false){
     const t=token(),chess=chessChoice();
@@ -179,11 +186,11 @@
     if(!r.ok)throw Error();
     set('push-linked',remove?'':fingerprint);
   }
-  let sub=null, busy=false, failed=false;
+
 
   const allowed=()=>Notification.permission==='granted';
   function canAsk(){
-    return Notification.permission==='default'&&!sub&&!busy&&!failed&&!stopped()&&prompt.hidden&&!action.disabled;
+    return (Notification.permission==='default'||(allowed()&&(stopped()||failed)))&&(!sub||(failed&&!get('push-linked')))&&!busy&&prompt.hidden&&!action.disabled;
   }
   const prompt=document.createElement('aside');
   prompt.id='bol-ask';prompt.hidden=true;
@@ -262,12 +269,10 @@
   };
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!prompt.hidden)later.click()});
   if(Notification.permission==='denied')return;
-  if(allowed()&&!stopped()){
-    await connect();
-    return;
-  }
-  reset();
+  if(allowed()&&!stopped())await connect();
+  else reset();
   invite(canAsk,()=>{
+    if(failed)action.textContent='Retry setup';
     prompt.append(action,later);
     prompt.hidden=false;
   });
