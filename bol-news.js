@@ -122,7 +122,9 @@
   let sub=null, busy=false, failed=false;
   const initialLoad=load();
   const stopped=()=>get('ask-after')==='never';
-  function invite(eligible,display){
+  const snoozeKey='notification-snooze-until';
+  function invite(eligible,display,dismiss){
+    let until=Number(get(snoozeKey))||0;
     let timer;
     function check(){
       if(!eligible())return;
@@ -135,6 +137,12 @@
     }
     function schedule(){
       clearTimeout(timer);
+      const remaining=until-Date.now();
+      if(remaining>0){
+        dismiss();
+        timer=setTimeout(schedule,remaining);
+        return;
+      }
       if(window.Notification?.permission==='granted'&&!stopped()&&!failed){
         const box=document.querySelector('#bol-ask');
         if(box)box.hidden=true;
@@ -147,7 +155,17 @@
     navigator.permissions?.query({name:'notifications'}).then(status=>{
       status.addEventListener('change',schedule);
     }).catch(()=>{});
+    window.addEventListener('storage',e=>{
+      if(e.key!=='bol-'+snoozeKey)return;
+      until=Number(get(snoozeKey))||0;
+      schedule();
+    });
     schedule();
+    return ()=>{
+      until=Date.now()+12*60*60*1000;
+      set(snoozeKey,until);
+      schedule();
+    };
   }
   function guidance(message,eligible){
     permission.hidden=false;
@@ -159,11 +177,10 @@
     const note=document.createElement('p');note.textContent=message;
     const close=document.createElement('button');
     close.type='button';close.textContent='Maybe later';
-    close.onclick=()=>{box.hidden=true};
     box.append(title,note,close);
     document.body.append(box);
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')box.hidden=true});
-    invite(()=>box.hidden&&eligible(),()=>{box.hidden=false});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close.click()});
+    close.onclick=invite(()=>box.hidden&&eligible(),()=>{box.hidden=false},()=>{box.hidden=true});
   }
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(ios&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches){
@@ -241,7 +258,6 @@
   window.addEventListener('bol-identity',relink);
   window.addEventListener('bol-submitted',relink);
   window.addEventListener('bol-identity',load);
-  later.onclick=()=>reset();
   action.onclick=async()=>{
     if(busy)return;
     if(sub&&!failed){
@@ -271,9 +287,9 @@
   if(Notification.permission==='denied')return;
   if(allowed()&&!stopped())await connect();
   else reset();
-  invite(canAsk,()=>{
+  later.onclick=invite(canAsk,()=>{
     if(failed)action.textContent='Retry setup';
     prompt.append(action,later);
     prompt.hidden=false;
-  });
+  },reset);
 })().catch(()=>{});
