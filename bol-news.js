@@ -31,7 +31,7 @@
   document.addEventListener('keydown',e=>{if(!panel.hidden&&e.key==='Escape'){show(false);bell.focus()}});
   try{
     for(const k of Object.keys(localStorage)){
-      if(k.startsWith('bol-seen-') && Number(localStorage.getItem(k))<Date.now()-30*86400000)localStorage.removeItem(k);
+      if(k.startsWith('bol-seen-') && Number(localStorage.getItem(k))<Date.now()-7*86400000)localStorage.removeItem(k);
     }
   }catch{}
   const time=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Vienna',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
@@ -62,8 +62,8 @@
     list.replaceChildren();
     let count=0;
     const year=season(), registered=player(year);
-    const notices=items.slice();
-    if(registered?.at>Date.now()-30*86400000){
+    const notices=items.filter(n=>n.at>Date.now()-7*86400000);
+    if(registered?.at>Date.now()-7*86400000){
       notices.push({id:'chess-confirm-'+year,at:registered.at,title:'Chess registration confirmed',
         body:'You’re on the '+year+' youth tournament roster.',url:'/chess.html#roster-list'});
       notices.sort((a,b)=>b.at-a.at);
