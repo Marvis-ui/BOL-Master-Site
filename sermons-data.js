@@ -237,5 +237,29 @@ window.BOL_SERMONS = [
     "pdfUrl": "https://bolchristianfellowship.eu/sermon-pdfs/2026-11-28-the-audacity-of-hope-in-waiting.pdf",
     "body": "",
     "pdfPublic": true
+  },
+  {
+    "id": "cecilia-2026-12-13",
+    "title": "Anchored in the Wait",
+    "speaker": "Pastor Cecilia Fayefunmi",
+    "date": "2026-12-13",
+    "category": "Sermon",
+    "scripture": "Galatians 4:4–5",
+    "summary": "",
+    "pdfUrl": "https://bolchristianfellowship.eu/sermon-pdfs/2026-12-13-anchored-in-the-wait.pdf",
+    "body": "",
+    "pdfPublic": true
+  },
+  {
+    "id": "cecilia-2026-11-29",
+    "title": "Waiting in the Silence",
+    "speaker": "Pastor Cecilia Fayefunmi",
+    "date": "2026-11-29",
+    "category": "Sermon",
+    "scripture": "Luke 1:5–7",
+    "summary": "",
+    "pdfUrl": "https://bolchristianfellowship.eu/sermon-pdfs/2026-11-29-waiting-in-the-silence.pdf",
+    "body": "",
+    "pdfPublic": true
   }
 ];
