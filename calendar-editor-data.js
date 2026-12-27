@@ -16,5 +16,23 @@ window.BOL_CALENDAR_EDITS = [
     "place": "",
     "mode": "replace",
     "original": "December Brunch (Date TBA)"
+  },
+  {
+    "id": "2026-12-31-crossover-service",
+    "date": "2026-12-31",
+    "title": "Cross Over Service",
+    "time": "10:00 PM",
+    "place": "Onsite",
+    "mode": "replace",
+    "original": "Weekly Bible Study · 8:00 PM · Online"
+  },
+  {
+    "id": "2026-12-31-crossover-generic",
+    "date": "2026-12-31",
+    "title": "Crossover Watchnight Service",
+    "time": "",
+    "place": "",
+    "mode": "cancel",
+    "original": "Crossover Watchnight Service"
   }
 ];
