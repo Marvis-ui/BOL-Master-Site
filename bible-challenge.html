@@ -15,9 +15,9 @@
     <meta name="twitter:card" content="summary">
     <link rel="stylesheet" href="bolwebstyle.css">
     <script src="bolsite.js?v=20261129-5" defer></script>
-    <script src="bible-challenge-preview.js?v=20261227-results" defer></script>
-    <script src="challenge-experience.js?v=20261128-6" defer></script>
-    <script src="bible-challenge-official.js?v=20261227-question-review" defer></script>
+    <script src="bible-challenge-preview.js?v=20261227-public-review" defer></script>
+    <script src="challenge-experience.js?v=20261227-public-review" defer></script>
+    <script src="bible-challenge-official.js?v=20261227-public-review" defer></script>
 <style>
 .challenge-intro{position:relative;isolation:isolate;overflow:hidden;border:2px solid #c6a063;border-radius:25px;background:radial-gradient(circle at 82% 20%,#3b5d8285,transparent 50%),linear-gradient(120deg,#0c203b,#0d3152 55%,#07162c);padding:clamp(2rem,6vw,5rem);color:#fff;box-shadow:0 20px 50px #102b412a}
 .challenge-intro:before{position:absolute;content:"";inset:-40%;z-index:-1;background:conic-gradient(from 0deg,transparent 0deg,#e7c88420 15deg,transparent 35deg,transparent 180deg,#d1a75c1f 200deg,transparent 225deg);animation:challengeSweep 20s linear infinite}
@@ -241,7 +241,7 @@ body.challenge-focus{overflow:hidden}
             <input id="challenge-recover-code" type="text" required autocomplete="off" spellcheck="false" maxlength="25" placeholder="BOL-XXXX-XXXX-XXXX-XXXX"/>
             <button type="submit">Restore my participant pass</button>
           </form>
-          <button type="button" id="challenge-show-signup" class="challenge-text-button">First time? Create a new participant pass</button>
+          <button type="button" id="challenge-show-signup" hidden class="challenge-text-button">First time? Create a new participant pass</button>
         </div>
         <div id="challenge-new-code" hidden>
           <h3>Welcome to the challenge!</h3>
@@ -253,7 +253,7 @@ body.challenge-focus{overflow:hidden}
         </div>
         <div id="challenge-welcome" hidden>
           <h3 id="challenge-welcome-name"></h3>
-          <p>You're recognized on this device. Your previous answers remain locked and your next challenge is ready when its veil is lifted.</p>
+          <p>You're recognized on this device. Open any numbered day to review your submitted answer.</p>
           <p id="challenge-submitted-days" class="challenge-submitted-days">Checking your submission record…</p>
           <button type="button" id="challenge-switch-account" class="challenge-text-button">Different person using this device?</button>
         </div>
@@ -265,7 +265,7 @@ body.challenge-focus{overflow:hidden}
           <div><span class="eyebrow">YOUR 24-DAY INVESTIGATION</span><h2 id="calendar-title">Lift the Veil of Revelation</h2></div>
           <p id="challenge-calendar-status" role="status" aria-live="polite">The countdown begins on 1 December.</p>
         </div>
-        <div class="challenge-doors" id="challenge-doors" aria-label="Day 0 practice and 24 numbered Bible Challenge veils"><button id="challenge-practice-door" type="button" class="challenge-door challenge-door-practice" aria-pressed="false" aria-label="Day 0 practice case"><span>0</span><small>PRACTICE</small></button></div>
+        <div class="challenge-doors" id="challenge-doors" data-archive aria-label="Day 0 practice and 24 numbered Bible Challenge veils"><button id="challenge-practice-door" type="button" class="challenge-door challenge-door-practice" aria-pressed="false" aria-label="Day 0 practice case"><span>0</span><small>PRACTICE</small></button></div>
         <section class="challenge-day-zero" id="challenge-day-zero" role="dialog" aria-modal="true" aria-labelledby="day-zero-title" tabindex="-1" hidden>
           <span class="challenge-practice-label">UNSCORED PRACTICE · SUBMISSIONS CLOSED</span>
           <h3 id="day-zero-title">Day 0 — The Borrowed Iron</h3>
@@ -298,7 +298,7 @@ body.challenge-focus{overflow:hidden}
           <p class="day-zero-note">Day 0 was unscored practice. Practice submissions are closed.</p>
         </section>
         <div class="challenge-case" id="challenge-case" aria-live="polite">
-          <p class="challenge-case-state">Sign in with your Challenge Identity and open a numbered day to review your entry. Official Days 1–24 are approved and open automatically at 7:00 AM Vienna time on their scheduled dates.</p>
+          <p class="challenge-case-state">Open a numbered day to read the question, correct answer, and Scripture evidence. Submissions are closed.</p>
         </div>
       </section>
       <section class="challenge-leaderboard" id="challenge-leaderboard" aria-labelledby="challenge-leaderboard-title">
@@ -322,7 +322,7 @@ body.challenge-focus{overflow:hidden}
       <section class="challenge-rules" id="challenge-solutions" aria-labelledby="challenge-solutions-title" hidden>
         <span class="eyebrow">CHRISTMAS DAY · THE TRUTH REVEALED</span>
         <h2 id="challenge-solutions-title">Official Answers &amp; Scripture Evidence</h2>
-        <p>The approved solutions are released only after the competition closes at 7:00 AM Vienna time on 25 December 2026. You can now compare the correct answers and Scripture references.</p>
+        <p>Expand any day to see the original question, the correct answer, and the supporting Scripture.</p>
         <div id="challenge-solutions-list" class="challenge-solution-list"></div>
       </section>
       <section class="challenge-rules" id="challenge-rules" aria-labelledby="rules-title">
@@ -372,7 +372,7 @@ detail.append(msg);
 <nav class="challenge-floating-nav" aria-label="Challenge quick navigation">
   <button type="button" id="challenge-nav-welcome" aria-haspopup="dialog" aria-controls="challenge-welcome-scroll"><span aria-hidden="true">✦</span> Welcome</button>
   <a href="#challenge-panel" class="active" aria-label="Go to the numbered challenge veils"><span aria-hidden="true">📖</span> Challenge</a>
-  <button type="button" id="challenge-nav-identity" aria-haspopup="dialog" aria-controls="challenge-identity-modal"><span aria-hidden="true">👤</span> Identity</button>
+  <button type="button" id="challenge-nav-identity" aria-haspopup="dialog" aria-controls="challenge-identity-modal"><span aria-hidden="true">👤</span> My entries</button>
   <a href="#challenge-leaderboard"><span aria-hidden="true">🏆</span> Leaderboard</a>
   <a href="#challenge-rules"><span aria-hidden="true">📜</span> Rules</a>
   <a href="#challenge-top"><span aria-hidden="true">⌃</span> Top</a>
