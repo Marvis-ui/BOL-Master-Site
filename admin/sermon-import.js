@@ -54,7 +54,7 @@
   input.addEventListener('change', async () => {
     const file=input.files[0]; if(!file) return;
     const status=document.getElementById('import-status');
-    status.textContent='Reading your Word document.'; status.classList.remove('error'); input.disabled=true;
+    status.textContent='Selected: '+file.name+'. Reading your Word document…'; status.classList.remove('error'); input.disabled=true;
     try {
       if(!/\.docx$/i.test(file.name)) throw new Error('Choose a .docx file. Older .doc and PDF files cannot be imported.');
       if(file.size>10*1024*1024) throw new Error('Choose a Word document under 10 MB.');
@@ -64,7 +64,7 @@
       document.getElementById('sermon-form').dispatchEvent(new Event('input',{bubbles:true}));
       status.textContent='Imported. Review the fields, optionally add your PDF link, then choose Preview sermon. Text and paragraph breaks are imported; images and Word styling are not.';
     } catch(error) { status.textContent=error.message || 'Could not read the document. Save it as .docx and try again.'; status.classList.add('error'); }
-    finally { input.disabled=false; input.value=''; }
+    finally { input.disabled=false; }
   });
 })(typeof window !== 'undefined' ? window : this);
 
