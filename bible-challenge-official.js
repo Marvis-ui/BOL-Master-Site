@@ -8,6 +8,7 @@
   const by=id=>document.getElementById(id);
   const doors=by("challenge-doors"),status=by("challenge-calendar-status");
   if(!doors)return;
+  const archived=doors.hasAttribute("data-archive");
   let schedule=null,openCase=null,submissions=new Set(),showing="daily";
   const dialog=by("challenge-official-dialog"),title=by("official-case-title"),prompt=by("official-case-prompt"),
     reading=by("official-case-reading"),hint=by("official-case-hint"),category=by("official-case-category"),
@@ -73,6 +74,7 @@
   let caseRequest=0;
   async function showOfficial(day){
     const token=safeToken(),requestId=++caseRequest;
+    if(archived&&!token){await openSolution(day,requestId);return}
     if(!token){status.textContent="Create or recover your Challenge Identity before opening a veil.";return}
     const detail=by("challenge-case");detail.textContent="Loading Day "+day+" from the secure question service…";
     try{
@@ -95,6 +97,7 @@
       setDialog(true);
     }catch(e){
       if(requestId!==caseRequest||token!==safeToken())return;
+      if(archived&&e?.status===401){await openSolution(day,requestId);return}
       if(e?.status===403&&e.message==="case_not_open"){detail.textContent="Day "+day+" opens on "+day+" December 2026 at 7:00 AM Vienna time."}
       else detail.textContent=explain(e);
     }
@@ -140,16 +143,30 @@
   dismiss.addEventListener("click",()=>{setDialog(false);openCase=null});
   dialog.addEventListener("cancel",()=>{document.body.classList.remove("challenge-official-active");openCase=null});
   let solutionsShown=false;
+  async function openSolution(day,requestId){
+    await refreshSolutions();
+    if(requestId!==caseRequest)return;
+    const entry=by("challenge-solution-"+day);
+    if(!entry){
+      by("challenge-case").textContent="The official answer is temporarily unavailable. Please try again.";
+      return;
+    }
+    by("challenge-case").textContent="Day "+day+" is open in Official Answers & Scripture Evidence.";
+    entry.open=true;
+    const summary=entry.querySelector("summary");
+    summary.focus({preventScroll:true});
+    summary.scrollIntoView({block:"start"});
+  }
   async function refreshSolutions(){
-    if(solutionsShown||!schedule||Date.parse(schedule.server_time)<Date.parse(schedule.finale_at))return;
+    if(solutionsShown||(!archived&&(!schedule||Date.parse(schedule.server_time)<Date.parse(schedule.finale_at))))return;
     const host=by("challenge-solutions"),list=by("challenge-solutions-list");
     if(!host||!list)return;
     try{
       const data=await request("solutions");
-      if(!data.released||!Array.isArray(data.solutions)||data.solutions.length!==24)return;
+      if(solutionsShown||!data.released||!Array.isArray(data.solutions)||data.solutions.length!==24)return;
       list.replaceChildren();
       for(const item of data.solutions){
-        const details=document.createElement("details");details.className="official-solution";
+        const details=document.createElement("details");details.className="official-solution";details.id="challenge-solution-"+item.day;
         const summary=document.createElement("summary");summary.textContent="Day "+item.day+" · "+item.title+" — "+item.correct_option;
         const note=document.createElement("p");note.textContent=item.verification_note;
         details.append(summary);
@@ -184,7 +201,7 @@
       refreshSolutions();
       const nowOpen=data.days.filter(x=>x.status==="open").map(x=>x.day);
       const finished=Date.parse(data.server_time)>=Date.parse(data.finale_at);
-      status.textContent=finished?"The challenge has ended. Open any day to review your entry.":nowOpen.length?"Open for investigation: "+nowOpen.map(x=>"Day "+x).join(", ")+". New challenges at 7:00 AM Vienna time.":"New cases open daily at 7:00 AM Vienna time, 1–24 December 2026.";
+      status.textContent=finished?"The challenge has ended. Open any day to review the question and official answer.":nowOpen.length?"Open for investigation: "+nowOpen.map(x=>"Day "+x).join(", ")+". New challenges at 7:00 AM Vienna time.":"New cases open daily at 7:00 AM Vienna time, 1–24 December 2026.";
     }catch(e){status.textContent="Live calendar unavailable. Refresh to check the official challenge opening times."}
   }
   function boardRows(rows){
