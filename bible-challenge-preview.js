@@ -102,6 +102,13 @@ async function openPractice(){
  practice.classList.remove("is-revealing");void practice.offsetWidth;practice.classList.add("is-revealing");
  by("day-zero-player").textContent="Playing as "+participant.name;
  try{await refreshStatus()}catch(e){notice(friendly(e));closePractice();return}
+ if(Date.now()>=Date.UTC(2026,11,25,6)){
+   form.hidden=true;confirmBox.hidden=true;feedback.hidden=false;
+   feedback.textContent=submitted.has(0)?"Your Day 0 practice entry is recorded. Practice submissions are closed.":"Day 0 practice submissions are closed.";
+   const leave=document.createElement("button");
+   leave.type="button";leave.className="day-zero-submit";leave.textContent="Return to the calendar";leave.onclick=closePractice;
+   feedback.append(leave);focusInto(feedback);return;
+ }
  if(submitted.has(0)&&!rehearsal){showThanks();return}
  form.hidden=false;confirmBox.hidden=true;feedback.hidden=true;focusInto(form);
 }
