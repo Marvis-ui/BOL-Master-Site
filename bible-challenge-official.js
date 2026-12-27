@@ -152,7 +152,18 @@
         const details=document.createElement("details");details.className="official-solution";
         const summary=document.createElement("summary");summary.textContent="Day "+item.day+" · "+item.title+" — "+item.correct_option;
         const note=document.createElement("p");note.textContent=item.verification_note;
-        details.append(summary,note);list.append(details);
+        details.append(summary);
+        if(item.prompt){
+          const question=document.createElement("p");question.textContent=item.prompt;
+          details.append(question);
+        }
+        if(item.correct_answer){
+          const answer=document.createElement("p");
+          const label=document.createElement("strong");label.textContent="Correct answer: ";
+          answer.append(label,item.correct_option+". "+item.correct_answer);
+          details.append(answer);
+        }
+        details.append(note);list.append(details);
       }
       host.hidden=false;solutionsShown=true;
     }catch(_error){/* Keep answers private if the server declines the reveal. */}
