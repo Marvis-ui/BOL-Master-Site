@@ -6,6 +6,7 @@ const by=id=>document.getElementById(id);
 const signup=by("challenge-signup"),recover=by("challenge-recover"),newCode=by("challenge-new-code"),welcome=by("challenge-welcome"),loading=by("challenge-account-loading"),error=by("challenge-account-error");
 const practice=by("challenge-day-zero"),door=by("challenge-practice-door"),doors=by("challenge-doors"),form=by("day-zero-form"),confirmBox=by("day-zero-confirm"),summary=by("day-zero-confirm-summary"),feedback=by("day-zero-feedback");
 if(!signup||!practice||!form)return;
+const archived=doors.hasAttribute("data-archive");
 /* Never solicit participant access codes over an insecure custom domain. */
 if(location.protocol!=="https:"&&!["localhost","127.0.0.1"].includes(location.hostname)){
  const warning=document.getElementById("challenge-account-loading");
@@ -55,7 +56,7 @@ async function refreshStatus(){
 function showWelcome(){panel(welcome);notice("");if(participant)by("challenge-welcome-name").textContent="Welcome back, "+participant.name+"!"}
 async function start(){
  const saved=getSaved(TOKEN_KEY);const pending=getPending();
- if(!saved){panel(signup);return}
+ if(!saved){panel(archived?recover:signup);return}
  accessToken=saved;
  try{await refreshStatus();if(pending){pendingCode=pending;showCode()}else showWelcome()}
  catch(e){if(e.status===401){save(TOKEN_KEY,"");accessToken="";participant=null;panel(recover);notice(friendly(e))}else{loading.hidden=false;loading.textContent=friendly(e);notice(friendly(e))}}
@@ -67,7 +68,7 @@ by("challenge-saved-code").onchange=()=>by("challenge-code-continue").disabled=!
 by("challenge-copy-code").onclick=async()=>{try{await navigator.clipboard.writeText(pendingCode);by("challenge-copy-code").textContent="Code copied ✓"}catch{by("challenge-copy-code").textContent="Select the code above and copy it manually"}};
 by("challenge-code-continue").onclick=async()=>{if(!by("challenge-saved-code").checked)return;savePending("");pendingCode="";by("challenge-code-display").textContent="";showWelcome();try{await refreshStatus()}catch(e){notice(friendly(e))}};
 by("challenge-signup-form").onsubmit=async e=>{
- e.preventDefault();if(busy)return;notice("");busy=true;const btn=e.currentTarget.querySelector("button");btn.disabled=true;
+ e.preventDefault();if(archived||busy)return;notice("");busy=true;const btn=e.currentTarget.querySelector("button");btn.disabled=true;
  try{const name=by("challenge-signup-name").value.trim();const result=await request("register",{name});
  setSession(result);pendingCode=result.recovery_code;savePending(pendingCode);showCode();
  }catch(err){notice(friendly(err))}finally{busy=false;btn.disabled=false}
@@ -96,6 +97,15 @@ function showThanks(){
 }
 async function openPractice(){
  rehearsal=false;
+ if(archived){
+   practice.hidden=false;document.body.classList.add("challenge-focus");
+   door.setAttribute("aria-pressed","true");
+   form.hidden=true;confirmBox.hidden=true;feedback.hidden=false;
+   feedback.textContent="Correct answer: B. Elisha cut a stick and threw it into the water. The iron floated, and the worker recovered it.";
+   const leave=document.createElement("button");
+   leave.type="button";leave.className="day-zero-submit";leave.textContent="Return to the calendar";leave.onclick=closePractice;
+   feedback.append(leave);focusInto(feedback);return;
+ }
  if(!participant||!accessToken){notice("Please create or recover your participant pass before opening Day 0.");by("challenge-account-title").scrollIntoView({behavior:"smooth"});return}
  doors.querySelectorAll(".challenge-door").forEach(b=>b.setAttribute("aria-pressed",String(b===door)));
  practice.hidden=false;document.body.classList.add("challenge-focus");
