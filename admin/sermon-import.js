@@ -24,7 +24,18 @@
     if (!category) throw new Error('Service type must be Sunday Service, Hour of Power or Thanksgiving.');
     result.category = category; return result;
   }
+  function readFileBuffer(file) {
+    if (file && typeof file.arrayBuffer === 'function') return file.arrayBuffer();
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error('Your browser could not read this file. Try downloading the Word document to your device first.'));
+      reader.readAsArrayBuffer(file);
+    });
+  }
   async function readDocx(buffer, Zip, Parser) {
+    if (!Zip || typeof Zip.loadAsync !== 'function') throw new Error('The Word document reader did not load. Refresh the page and try again.');
+    if (!Parser) throw new Error('Your browser does not support Word document reading. Please update your browser.');
     if (buffer.byteLength > 10*1024*1024) throw new Error('Choose a Word document under 10 MB.');
     const zip = await Zip.loadAsync(buffer);
     const entry = zip.file('word/document.xml');
@@ -52,13 +63,13 @@
   root.BOLSermonImport={parseParagraphs,readDocx};
   const input=document.getElementById('sermon-word');
   input.addEventListener('change', async () => {
-    const file=input.files[0]; if(!file) return;
+    const file=input.files && input.files[0]; if(!file) { status.textContent='No document was selected. Please choose the .docx file again.'; return; }
     const status=document.getElementById('import-status');
-    status.textContent='Selected: '+file.name+'. Reading your Word document…'; status.classList.remove('error'); input.disabled=true;
+    status.textContent='Reading '+file.name+'…'; status.classList.remove('error'); input.disabled=true;
     try {
       if(!/\.docx$/i.test(file.name)) throw new Error('Choose a .docx file. Older .doc and PDF files cannot be imported.');
       if(file.size>10*1024*1024) throw new Error('Choose a Word document under 10 MB.');
-      const record=await readDocx(await file.arrayBuffer(),root.JSZip,root.DOMParser);
+      const buffer=await readFileBuffer(file);\n      const record=await readDocx(buffer,root.JSZip,root.DOMParser);
       if (['title','speaker','scripture','summary','body'].some(k=>document.getElementById('sermon-'+k).value.trim()) && !root.confirm('Replace the current message fields with this Word document? Your PDF link will be kept.')) { status.textContent='Import cancelled. Your draft is unchanged.'; return; }
       for(const [,key] of fields) document.getElementById('sermon-'+key).value=record[key];
       document.getElementById('sermon-form').dispatchEvent(new Event('input',{bubbles:true}));
