@@ -18,6 +18,15 @@ window.BOL_CALENDAR_EDITS = [
     "original": "December Brunch (Date TBA)"
   },
   {
+    "id": "d618b7b6-4213-4adc-bd83-8249139a017f",
+    "date": "2026-12-24",
+    "title": "",
+    "time": "",
+    "place": "",
+    "mode": "cancel",
+    "original": "Not happening"
+  },
+  {
     "id": "2026-12-31-crossover-service",
     "date": "2026-12-31",
     "title": "Cross Over Service",
