@@ -10,6 +10,7 @@
   const identitySummary=by("challenge-identity-summary"),identityName=by("challenge-identity-name"),account=by("challenge-account-title")?.closest(".challenge-account");
   const doors=by("challenge-doors"),reviewRules=by("challenge-review-rules");
   if(!welcome||!rules||!identity||!account||!doors||!rulesBody||!rulesAck||!rulesContinue)return;
+  const archived=doors.hasAttribute("data-archive");
   const WELCOME_SEEN_KEY="bol-challenge-welcome-seen-2026-v1";
   const RULES_KEY="bol-challenge-rules-read-2026-v1";
   const RULES_CUTOFF="2026-12-02 00:00"; // After Tuesday 1 December 2026, 23:59 Vienna time.
@@ -136,7 +137,7 @@
   function openIdentity(veil){
     chosenVeil=veil||null;
     refreshIdentity();
-    showDialog(identity,isRegistered()?identityContinue:by("challenge-signup-name"));
+    showDialog(identity,isRegistered()?identityContinue:by(archived?"challenge-recover-name":"challenge-signup-name"));
   }
   identityClose.addEventListener("click",()=>{chosenVeil=null;closeDialog(identity)});
   identityContinue.addEventListener("click",()=>{
@@ -153,7 +154,7 @@
   by("challenge-nav-identity")?.addEventListener("click",()=>openIdentity(null));
   doors.addEventListener("click",e=>{
     const veil=e.target.closest(".challenge-door");
-    if(!veil||!doors.contains(veil)||passThrough)return;
+    if(archived||!veil||!doors.contains(veil)||passThrough)return;
     e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
     returnFocus=veil;
     openIdentity(veil);
@@ -164,9 +165,9 @@
   // Always present the welcome for every page load and refresh. Only the consent is remembered.
   // A returning visitor enters directly after the welcome without repeating previously approved rules.
   by("challenge-nav-welcome")?.addEventListener("click",()=>showDialog(welcome,welcomeEnter));
-  showDialog(welcome,welcomeEnter);
+  if(!archived)showDialog(welcome,welcomeEnter);
   window.addEventListener("pageshow",event=>{
-    if(event.persisted&&!welcome.open&&!rules.open&&!identity.open)showDialog(welcome,welcomeEnter);
+    if(!archived&&event.persisted&&!welcome.open&&!rules.open&&!identity.open)showDialog(welcome,welcomeEnter);
   });
   window.BOLChallengeExperience={openIdentity:()=>openIdentity(null),showWelcome:()=>showDialog(welcome,welcomeEnter)};
 })();
