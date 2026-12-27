@@ -51,8 +51,9 @@
     form.reset();announcement("");
   }
   async function refreshSubmissions(){
-    const token=safeToken();if(!token)return;
-    try{const m=await request("me",{token});submissions=new Set((m.submitted||[]).map(row=>Number(row.day)))}catch(_e){}
+    const token=safeToken();submissions.clear();
+    if(!token)return;
+    try{const m=await request("me",{token});if(token===safeToken())submissions=new Set((m.submitted||[]).map(row=>Number(row.day)))}catch(_e){}
   }
   function renderOptions(o){
     options.replaceChildren();
@@ -64,9 +65,10 @@
       label.append(input,mark,words);options.append(label);
     }
   }
-  function showSubmittedAnswer(choice, caseOptions){
+  function showSubmittedAnswer(choice, caseOptions, score){
     form.hidden=true;review.hidden=true;result.hidden=false;
-    result.textContent="Your submitted answer: "+choice+". "+caseOptions[choice]+" This answer is locked.";
+    const grade=score===1?"Correct. ":score===0?"Incorrect. ":"";
+    result.textContent=grade+"Your submitted answer: "+choice+". "+caseOptions[choice]+" This answer is locked.";
   }
   let caseRequest=0;
   async function showOfficial(day){
@@ -87,7 +89,7 @@
       const info=by("official-case-info");
       info.textContent=closed?"This case's submission window has closed.":done?"You have already submitted your final answer for this day.":"One final answer per participant. You have until "+new Date(response.closes_at).toLocaleString("en-GB",{timeZone:"Europe/Vienna",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" Vienna time.";
       form.hidden=closed||done;
-      if(done)showSubmittedAnswer(answer,openCase.options);
+      if(done)showSubmittedAnswer(answer,openCase.options,response.submitted_score);
       else if(closed){result.hidden=false;result.textContent="The submission window closed without a recorded answer for this day.";}
       detail.textContent="Day "+day+" · "+openCase.title+". "+(closed?"Submission window closed.":done?"Already submitted.":"Question is open for investigation.");
       setDialog(true);
@@ -112,7 +114,7 @@
   });
   edit.addEventListener("click",()=>{review.hidden=true;form.hidden=false;form.querySelector('input[name="official-answer"]:checked')?.focus()});
   final.addEventListener("click",async()=>{
-    if(!openCase||final.disabled)return;
+    if(!openCase||final.disabled||review.hidden)return;
     const chosen=form.querySelector('input[name="official-answer"]:checked');
     if(!chosen){announcement("Please choose an option.");return}
     const submittedCase=openCase,token=safeToken();
@@ -170,7 +172,8 @@
       });
       refreshSolutions();
       const nowOpen=data.days.filter(x=>x.status==="open").map(x=>x.day);
-      status.textContent=nowOpen.length?"Open for investigation: "+nowOpen.map(x=>"Day "+x).join(", ")+". New challenges at 7:00 AM Vienna time.":"New cases open daily at 7:00 AM Vienna time, 1–24 December 2026.";
+      const finished=Date.parse(data.server_time)>=Date.parse(data.finale_at);
+      status.textContent=finished?"The challenge has ended. Open any day to review your entry.":nowOpen.length?"Open for investigation: "+nowOpen.map(x=>"Day "+x).join(", ")+". New challenges at 7:00 AM Vienna time.":"New cases open daily at 7:00 AM Vienna time, 1–24 December 2026.";
     }catch(e){status.textContent="Live calendar unavailable. Refresh to check the official challenge opening times."}
   }
   function boardRows(rows){
@@ -215,6 +218,12 @@
   }
   async function startup(){await refreshSubmissions();await refreshCalendar();await refreshLeaderboard()}
   startup();
+  window.addEventListener("bol-identity",()=>{
+    caseRequest++;
+    openCase=null;
+    setDialog(false);
+    startup();
+  });
   setInterval(()=>{if(!document.hidden){refreshCalendar();refreshLeaderboard()}},60000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)startup()});
 })();
