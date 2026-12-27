@@ -63,13 +63,14 @@
   root.BOLSermonImport={parseParagraphs,readDocx};
   const input=document.getElementById('sermon-word');
   input.addEventListener('change', async () => {
-    const file=input.files && input.files[0]; if(!file) { status.textContent='No document was selected. Please choose the .docx file again.'; return; }
     const status=document.getElementById('import-status');
+    const file=input.files && input.files[0]; if(!file) { status.textContent='No document was selected. Please choose the .docx file again.'; return; }
     status.textContent='Reading '+file.name+'…'; status.classList.remove('error'); input.disabled=true;
     try {
       if(!/\.docx$/i.test(file.name)) throw new Error('Choose a .docx file. Older .doc and PDF files cannot be imported.');
       if(file.size>10*1024*1024) throw new Error('Choose a Word document under 10 MB.');
-      const buffer=await readFileBuffer(file);\n      const record=await readDocx(buffer,root.JSZip,root.DOMParser);
+      const buffer=await readFileBuffer(file);
+      const record=await readDocx(buffer,root.JSZip,root.DOMParser);
       if (['title','speaker','scripture','summary','body'].some(k=>document.getElementById('sermon-'+k).value.trim()) && !root.confirm('Replace the current message fields with this Word document? Your PDF link will be kept.')) { status.textContent='Import cancelled. Your draft is unchanged.'; return; }
       for(const [,key] of fields) document.getElementById('sermon-'+key).value=record[key];
       document.getElementById('sermon-form').dispatchEvent(new Event('input',{bubbles:true}));
