@@ -14,6 +14,33 @@
     return String(value || '').replace(/\u00a0/g, ' ').replace(/\r/g, '').trim();
   }
 
+  function toISODate(value) {
+    const input = clean(value).replace(/^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\\s+/i, '');
+    let match = /^(\\d{4})-(\\d{1,2})-(\\d{1,2})$/.exec(input);
+    let year, month, day;
+    if (match) {
+      year = Number(match[1]); month = Number(match[2]); day = Number(match[3]);
+    } else {
+      match = /^(\\d{1,2})[.\\/ -](\\d{1,2})[.\\/ -](\\d{4})$/.exec(input);
+      if (match) {
+        day = Number(match[1]); month = Number(match[2]); year = Number(match[3]);
+      } else {
+        const months = { january:1, jan:1, februar:2, february:2, feb:2, märz:3, maerz:3, march:3, mar:3, april:4, apr:4, mai:5, may:5, juni:6, june:6, jun:6, juli:7, july:7, jul:7, august:8, aug:8, september:9, sep:9, oktober:10, october:10, oct:10, november:11, nov:11, dezember:12, december:12, dec:12 };
+        match = /^(\\d{1,2})\\.?\\s+([A-Za-zÄÖÜäöü]+)\\s+(\\d{4})$/.exec(input) ||
+          /^([A-Za-zÄÖÜäöü]+)\\s+(\\d{1,2}),?\\s+(\\d{4})$/.exec(input);
+        if (!match) return '';
+        if (/^\\d/.test(match[1])) {
+          day = Number(match[1]); month = months[match[2].toLowerCase()]; year = Number(match[3]);
+        } else {
+          month = months[match[1].toLowerCase()]; day = Number(match[2]); year = Number(match[3]);
+        }
+      }
+    }
+    const date = new Date(Date.UTC(year, month - 1, day));
+    if (!year || !month || date.getUTCFullYear() !== year || date.getUTCMonth() + 1 !== month || date.getUTCDate() !== day) return '';
+    return [year, String(month).padStart(2, '0'), String(day).padStart(2, '0')].join('-');
+  }
+
   function parseParagraphs(paragraphs) {
     const result = {};
     fields.forEach(([, key]) => { result[key] = ''; });
@@ -59,12 +86,9 @@
       if (result[key].length > max) throw new Error(fields.find(f => f[1] === key)[0] + ' is too long (maximum ' + max + ' characters).');
     }
 
-    const date = result.date;
-    const iso = date.match(/^\d{4}-\d{2}-\d{2}$/) ? date :
-      (date.match(/^\d{1,2}[.\/ -]\d{1,2}[.\/ -]\d{4}$/) ?
-        date.split(/[.\/ -]/).map(v => v.padStart(2, '0')).reverse().join('-') : '');
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || !Number.isFinite(Date.parse(iso + 'T12:00:00Z')) || new Date(iso + 'T12:00:00Z').toISOString().slice(0,10) !== iso) {
-      throw new Error('Enter the preaching date in Word as YYYY-MM-DD (for example 2026-12-27).');
+    const iso = toISODate(result.date);
+    if (!iso) {
+      throw new Error('I could not read the preaching date "' + result.date + '". Use a date such as 2026-12-27 or 27.12.2026 in the Word document.');
     }
     result.date = iso;
 
