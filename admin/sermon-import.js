@@ -162,7 +162,12 @@
       if (pdfInput && pdfInput.value.trim()) {
         try {
           const pdfUrl = new URL(pdfInput.value.trim());
-          if (pdfUrl.protocol !== 'https:' || !['drive.google.com', 'docs.google.com'].includes(pdfUrl.hostname)) {
+          const isDriveLink = pdfUrl.protocol === 'https:' && ['drive.google.com', 'docs.google.com'].includes(pdfUrl.hostname);
+          const isChurchHostedPdf = pdfUrl.protocol === 'https:' &&
+            ['bolchristianfellowship.eu', 'www.bolchristianfellowship.eu'].includes(pdfUrl.hostname) &&
+            pdfUrl.pathname.startsWith('/sermon-pdfs/') && pdfUrl.pathname.toLowerCase().endsWith('.pdf') &&
+            !pdfUrl.username && !pdfUrl.password;
+          if (!isDriveLink && !isChurchHostedPdf) {
             pdfInput.value = '';
             unsupportedPdfLinkCleared = true;
           }
