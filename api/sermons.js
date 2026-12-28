@@ -181,7 +181,12 @@ function validateSermons(value) {
     if (sermon.pdfUrl) {
       let url;
       try { url = new URL(sermon.pdfUrl); } catch { throw new Error("Enter a valid Google Drive PDF URL."); }
-      if (url.protocol !== "https:" || !["drive.google.com", "docs.google.com"].includes(url.hostname)) throw new Error("Only Google Drive document links are supported.");
+      const isDriveLink = url.protocol === "https:" && ["drive.google.com", "docs.google.com"].includes(url.hostname);
+      const isChurchHostedPdf = url.protocol === "https:" &&
+        ["bolchristianfellowship.eu", "www.bolchristianfellowship.eu"].includes(url.hostname) &&
+        url.pathname.startsWith("/sermon-pdfs/") && url.pathname.toLowerCase().endsWith(".pdf") &&
+        !url.username && !url.password;
+      if (!isDriveLink && !isChurchHostedPdf) throw new Error("Use a Google Drive link or a PDF hosted in the church sermon-pdfs folder.");
       if (sermon.pdfUrl.length > 2000) throw new Error("The PDF URL is too long.");
     }
     if (sermon.body.length > 100000) throw new Error("The sermon text must be under 100,000 characters.");
