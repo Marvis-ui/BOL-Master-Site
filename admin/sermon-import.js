@@ -154,6 +154,23 @@
       if (!/\.docx$/i.test(file.name)) throw new Error('Choose the downloaded .docx template. Older .doc and PDF files cannot be imported.');
       if (file.size > 10 * 1024 * 1024) throw new Error('Choose a Word document under 10 MB.');
       const record = await readDocx(await readFileBuffer(file), root.JSZip, root.DOMParser);
+      // A Word sermon is publishable without a PDF. Preserve valid Google Drive
+      // links for the parallel PDF workflow, but remove an unsupported stale URL
+      // because the API correctly rejects non-Google PDF links.
+      const pdfInput = document.getElementById('sermon-pdf-url');
+      let unsupportedPdfLinkCleared = false;
+      if (pdfInput && pdfInput.value.trim()) {
+        try {
+          const pdfUrl = new URL(pdfInput.value.trim());
+          if (pdfUrl.protocol !== 'https:' || !['drive.google.com', 'docs.google.com'].includes(pdfUrl.hostname)) {
+            pdfInput.value = '';
+            unsupportedPdfLinkCleared = true;
+          }
+        } catch (_) {
+          pdfInput.value = '';
+          unsupportedPdfLinkCleared = true;
+        }
+      }
       const keys = fields.map(([, key]) => key);
       const populated = keys.some(key => {
         const element = document.getElementById('sermon-' + key);
@@ -169,7 +186,8 @@
       });
       const form = document.getElementById('sermon-form');
       form.dispatchEvent(new Event('input', { bubbles: true }));
-      status.textContent = 'Import successful. All sermon fields have been filled from the Word document. Check the preview, then publish when ready.';
+      status.textContent = 'Import successful. All sermon fields have been filled from the Word document. Check the preview, then publish when ready.' +
+        (unsupportedPdfLinkCleared ? ' An unsupported PDF link was cleared; the PDF link is optional for Word sermons. Valid Google Drive links are kept.' : '');
       status.classList.remove('error');
       document.getElementById('sermon-title').focus();
     } catch (error) {
