@@ -327,6 +327,17 @@
                     if (url.protocol !== "https:" || !["drive.google.com","docs.google.com"].includes(url.hostname)) throw new Error();
                 } catch { setStatus(saveStatus, "Use an HTTPS Google Drive PDF link, or leave it blank.", true); return; }
             }
+            const dateParts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(record.date);
+            const dateValue = dateParts ? new Date(Date.UTC(Number(dateParts[1]), Number(dateParts[2]) - 1, Number(dateParts[3]))) : null;
+            if (!dateParts || !dateValue ||
+                dateValue.getUTCFullYear() !== Number(dateParts[1]) ||
+                dateValue.getUTCMonth() + 1 !== Number(dateParts[2]) ||
+                dateValue.getUTCDate() !== Number(dateParts[3])) {
+                const dateInput = document.getElementById("sermon-date");
+                setStatus(saveStatus, "The imported date is not valid. Please re-import the Word document and check its date.", true);
+                dateInput.focus();
+                return;
+            }
             if (!record.title || !record.speaker || !record.scripture) {
                 setStatus(saveStatus, "Complete the title, speaker and Bible passage.", true); return;
             }
