@@ -125,9 +125,9 @@
                         <textarea id="sermon-summary" maxlength="5000"></textarea>
                     </div>
                     <div class="editor-field full">
-                        <label for="sermon-pdf-url">Google Drive sermon PDF link</label>
+                        <label for="sermon-pdf-url">Sermon PDF link (Google Drive or church-hosted PDF)</label>
                         <input id="sermon-pdf-url" type="url" placeholder="https://drive.google.com/file/d/..." aria-describedby="pdf-guidance">
-                        <small id="pdf-guidance">Share the PDF as Viewer with anyone who has the link. No public link is shown until one is entered.</small>
+                        <small id="pdf-guidance">Use a Google Drive PDF link or a PDF already hosted in the church sermon-pdfs folder. This field is optional.</small>
                     </div>
                     <div class="editor-field full">
                         <label for="sermon-body">Full sermon text (optional)</label>
@@ -323,7 +323,12 @@
             if (record.pdfUrl) {
                 try {
                     const url = new URL(record.pdfUrl);
-                    if (url.protocol !== "https:" || !["drive.google.com","docs.google.com"].includes(url.hostname)) throw new Error();
+                    const isDriveLink = url.protocol === "https:" && ["drive.google.com","docs.google.com"].includes(url.hostname);
+                    const isChurchHostedPdf = url.protocol === "https:" &&
+                        ["bolchristianfellowship.eu","www.bolchristianfellowship.eu"].includes(url.hostname) &&
+                        url.pathname.startsWith("/sermon-pdfs/") && url.pathname.toLowerCase().endsWith(".pdf") &&
+                        !url.username && !url.password;
+                    if (!isDriveLink && !isChurchHostedPdf) throw new Error();
                 } catch { setStatus(saveStatus, "Use an HTTPS Google Drive PDF link, or leave it blank.", true); return; }
             }
             const dateParts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(record.date);
