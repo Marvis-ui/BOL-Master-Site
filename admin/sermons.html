@@ -363,7 +363,14 @@
         document.getElementById("confirm-publish").addEventListener("click", async function() {
             if (!pendingRecord || publishing) return;
             publishing=true;
-            const record=pendingRecord;
+            const record = Object.assign({}, pendingRecord, {
+                date: document.getElementById("sermon-date").value || pendingRecord.date || ""
+            });
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(record.date)) {
+                setStatus(saveStatus, "The date field is empty at publish time. Re-import the Word document, then check the date shown in the editor.", true);
+                publishing = false;
+                return;
+            }
             const button=this; button.disabled=true;
             try {
                 const next=sermons.filter(item=>item.id!==record.id);
