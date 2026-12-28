@@ -161,8 +161,13 @@ function validateSermons(value) {
     ids.add(sermon.id);
     if (!sermon.title || sermon.title.length > 180) throw new Error("Enter a title of 1 to 180 characters.");
     if (!sermon.speaker || sermon.speaker.length > 120) throw new Error("Enter a speaker of 1 to 120 characters.");
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(sermon.date) || Number.isNaN(Date.parse(sermon.date + "T12:00:00Z"))) {
-      throw new Error("Choose a valid sermon date.");
+    const dateMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(sermon.date);
+    const parsedDate = dateMatch ? new Date(Date.UTC(Number(dateMatch[1]), Number(dateMatch[2]) - 1, Number(dateMatch[3]))) : null;
+    if (!dateMatch || !parsedDate ||
+        parsedDate.getUTCFullYear() !== Number(dateMatch[1]) ||
+        parsedDate.getUTCMonth() + 1 !== Number(dateMatch[2]) ||
+        parsedDate.getUTCDate() !== Number(dateMatch[3])) {
+      throw new Error("The sermon date is missing or invalid (" + (sermon.date || "empty") + "). Re-import the Word document and check the date field.");
     }
     if (!ALLOWED_CATEGORIES.has(sermon.category)) throw new Error("Choose a listed service type.");
     if (!sermon.scripture || sermon.scripture.length > 180) throw new Error("Enter a Scripture reference.");
