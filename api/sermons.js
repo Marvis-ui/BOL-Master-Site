@@ -161,8 +161,8 @@ function validateSermons(value) {
     ids.add(sermon.id);
     if (!sermon.title || sermon.title.length > 180) throw new Error("Enter a title of 1 to 180 characters.");
     if (!sermon.speaker || sermon.speaker.length > 120) throw new Error("Enter a speaker of 1 to 120 characters.");
-    const legacyUndatedIds = ["cecilia-waiting-upon-lord", "cecilia-marah-to-elim"];
-    const isLegacyUndated = legacyUndatedIds.includes(sermon.id);
+    const isLegacyRecord = sermon.id.startsWith("cecilia-") && sermon.category === "Sermon";
+    const isLegacyUndated = isLegacyRecord && !sermon.date;
     if (sermon.date || !isLegacyUndated) {
       const dateMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(sermon.date);
       const parsedDate = dateMatch ? new Date(Date.UTC(Number(dateMatch[1]), Number(dateMatch[2]) - 1, Number(dateMatch[3]))) : null;
@@ -173,7 +173,7 @@ function validateSermons(value) {
         throw new Error("The sermon date is missing or invalid (" + (sermon.date || "empty") + "). Check the date field.");
       }
     }
-    if (!ALLOWED_CATEGORIES.has(sermon.category) && !(isLegacyUndated && sermon.category === "Sermon")) {
+    if (!ALLOWED_CATEGORIES.has(sermon.category) && !isLegacyRecord) {
       throw new Error("Choose a listed service type.");
     }
     if (!sermon.scripture || sermon.scripture.length > 180) throw new Error("Enter a Scripture reference.");
