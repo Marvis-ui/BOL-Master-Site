@@ -15,21 +15,21 @@
   }
 
   function toISODate(value) {
-    const input = clean(value).replace(/^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\\s+/i, '');
-    let match = /^(\\d{4})-(\\d{1,2})-(\\d{1,2})$/.exec(input);
+    const input = clean(value).replace(/^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+/i, '');
+    let match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(input);
     let year, month, day;
     if (match) {
       year = Number(match[1]); month = Number(match[2]); day = Number(match[3]);
     } else {
-      match = /^(\\d{1,2})[.\\/ -](\\d{1,2})[.\\/ -](\\d{4})$/.exec(input);
+      match = /^(\d{1,2})[.\/ -](\d{1,2})[.\/ -](\d{4})$/.exec(input);
       if (match) {
         day = Number(match[1]); month = Number(match[2]); year = Number(match[3]);
       } else {
         const months = { january:1, jan:1, februar:2, february:2, feb:2, märz:3, maerz:3, march:3, mar:3, april:4, apr:4, mai:5, may:5, juni:6, june:6, jun:6, juli:7, july:7, jul:7, august:8, aug:8, september:9, sep:9, oktober:10, october:10, oct:10, november:11, nov:11, dezember:12, december:12, dec:12 };
-        match = /^(\\d{1,2})\\.?\\s+([A-Za-zÄÖÜäöü]+)\\s+(\\d{4})$/.exec(input) ||
-          /^([A-Za-zÄÖÜäöü]+)\\s+(\\d{1,2}),?\\s+(\\d{4})$/.exec(input);
+        match = /^(\d{1,2})\.?\s+([A-Za-zÄÖÜäöü]+)\s+(\d{4})$/.exec(input) ||
+          /^([A-Za-zÄÖÜäöü]+)\s+(\d{1,2}),?\s+(\d{4})$/.exec(input);
         if (!match) return '';
-        if (/^\\d/.test(match[1])) {
+        if (/^\d/.test(match[1])) {
           day = Number(match[1]); month = months[match[2].toLowerCase()]; year = Number(match[3]);
         } else {
           month = months[match[1].toLowerCase()]; day = Number(match[2]); year = Number(match[3]);
