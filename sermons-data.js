@@ -151,8 +151,7 @@ window.BOL_SERMONS = [
     "scripture": "Isaiah 40:31",
     "summary": "",
     "pdfUrl": "https://drive.google.com/file/d/1H_NFy6HL6LxXM0LMSl-Vl9YAvbmOkcpS/view",
-    "body": "",
-    "pdfPublic": false
+    "body": ""
   },
   {
     "id": "cecilia-marah-to-elim",
@@ -163,8 +162,7 @@ window.BOL_SERMONS = [
     "scripture": "Exodus 15:22–27",
     "summary": "",
     "pdfUrl": "https://drive.google.com/file/d/1E2_K90VGRii85eS0yMIJu7-bhLI6Ik2r/view",
-    "body": "",
-    "pdfPublic": false
+    "body": ""
   },
   {
     "id": "cecilia-getting-to-becoming",
@@ -175,8 +173,7 @@ window.BOL_SERMONS = [
     "scripture": "Matthew 6:33",
     "summary": "",
     "pdfUrl": "https://bolchristianfellowship.eu/sermon-pdfs/2026-08-30-the-pathway-to-true-abundance.pdf",
-    "body": "",
-    "pdfPublic": true
+    "body": ""
   },
   {
     "id": "cecilia-2026-01-03",
@@ -187,8 +184,7 @@ window.BOL_SERMONS = [
     "scripture": "2 Corinthians 1:20",
     "summary": "",
     "pdfUrl": "https://bolchristianfellowship.eu/sermon-pdfs/2026-01-03-maintaining-faith-while-waiting.pdf",
-    "body": "",
-    "pdfPublic": true
+    "body": ""
   },
   {
     "id": "cecilia-2026-06-21",
@@ -199,8 +195,7 @@ window.BOL_SERMONS = [
     "scripture": "Galatians 6:9; 2 Kings 13:14–19",
     "summary": "",
     "pdfUrl": "https://bolchristianfellowship.eu/sermon-pdfs/2026-06-21-keep-striking.pdf",
-    "body": "",
-    "pdfPublic": true
+    "body": ""
   },
   {
     "id": "cecilia-2026-09-06",
@@ -211,8 +206,7 @@ window.BOL_SERMONS = [
     "scripture": "2 Peter 1:3",
     "summary": "",
     "pdfUrl": "https://bolchristianfellowship.eu/sermon-pdfs/2026-09-06-you-have-everything-you-need.pdf",
-    "body": "",
-    "pdfPublic": true
+    "body": ""
   },
   {
     "id": "cecilia-2026-11-08",
@@ -223,8 +217,7 @@ window.BOL_SERMONS = [
     "scripture": "Ecclesiastes 7:8",
     "summary": "",
     "pdfUrl": "https://bolchristianfellowship.eu/sermon-pdfs/2026-11-08-your-miracle-is-still-coming.pdf",
-    "body": "",
-    "pdfPublic": true
+    "body": ""
   },
   {
     "id": "cecilia-2026-11-28",
@@ -235,8 +228,7 @@ window.BOL_SERMONS = [
     "scripture": "Psalm 130:5–6",
     "summary": "",
     "pdfUrl": "https://bolchristianfellowship.eu/sermon-pdfs/2026-11-28-the-audacity-of-hope-in-waiting.pdf",
-    "body": "",
-    "pdfPublic": true
+    "body": ""
   },
   {
     "id": "cecilia-2026-12-13",
@@ -247,8 +239,7 @@ window.BOL_SERMONS = [
     "scripture": "Galatians 4:4–5",
     "summary": "",
     "pdfUrl": "https://bolchristianfellowship.eu/sermon-pdfs/2026-12-13-anchored-in-the-wait.pdf",
-    "body": "",
-    "pdfPublic": true
+    "body": ""
   },
   {
     "id": "cecilia-2026-11-29",
@@ -259,7 +250,17 @@ window.BOL_SERMONS = [
     "scripture": "Luke 1:5–7",
     "summary": "",
     "pdfUrl": "https://bolchristianfellowship.eu/sermon-pdfs/2026-11-29-waiting-in-the-silence.pdf",
-    "body": "",
-    "pdfPublic": true
+    "body": ""
+  },
+  {
+    "id": "sermon-my6pnw33-ebhxdj",
+    "title": "There Was No Room for Him",
+    "speaker": "Marvelous Itoya",
+    "date": "2026-12-27",
+    "category": "Sunday Service",
+    "scripture": "Luke 2:1–7; John 1:10–12; Matthew 2:1–16; Luke 10:38–42; Revelation 3:14–22; Matthew 1:23",
+    "summary": "Christmas is a celebration of the birth of Jesus Christ, but its meaning reaches beyond the songs, gatherings and traditions of the season. Luke’s account of Jesus being laid in a manger invites us to consider a deeper question: while we remember His arrival, have we made room for Him in our everyday lives? This message explores what it means to receive Christ, remain attentive to Him and give Him priority beyond the Christmas season.",
+    "pdfUrl": "",
+    "body": "Introduction\nChristmas is a time when people come together to celebrate. We gather with family and friends, exchange gifts, sing familiar songs and take part in traditions that make the season special. Yet, at the centre of all these celebrations is the birth of Jesus Christ. It is His coming that gives Christmas its deepest meaning.\nThis raises an important question: how can we celebrate the birth of Jesus Christ and still fail to give Him a place in our everyday lives? It is possible to remember the story of His birth, attend a Christmas service and sing songs about Him, while allowing other things to take priority over our relationship with Him.\nIn Luke 2:1–7, we read about the circumstances surrounding the birth of Jesus. Joseph travelled with Mary from Nazareth to Bethlehem because of the census ordered by Caesar Augustus. Joseph belonged to the house and lineage of David, and Bethlehem was the City of David. While they were there, the time came for Mary to give birth. She gave birth to her firstborn son, wrapped Him in cloths and laid Him in a manger, because there was no room for them in the lodging place.\nThe passage does not tell us that the people around them understood who Jesus was or deliberately turned Him away. It simply tells us that there was no room in the lodging place and that the Saviour was laid in a manger. The detail is humble, but the child born in those circumstances was no ordinary child. He was the promised Messiah, the Saviour of the world.\nThe manger gives us a starting point for a question that reaches beyond the circumstances of that night: what place does Jesus have in our lives today? We may not be deciding where to lay a newborn child, but each of us must consider whether we are making room for Christ in our hearts, our choices and our priorities.\nThe Response to the Arrival of Jesus\nJohn 1:10–12 gives us another perspective on the coming of Jesus. John writes that the world was made through Him, yet the world did not recognise Him. He came to His own, but His own did not receive Him. However, those who did receive Him and believe in His name were given the right to become children of God.\nThese verses remind us that people responded to Jesus in different ways. We see this clearly in Matthew 2. The wise men travelled from the East after seeing His star. They came seeking the One who had been born King of the Jews, and when they found Him, they worshipped Him and presented Him with gifts. Herod, however, responded very differently. He viewed the news of a newborn king as a threat to his own position and sought to destroy the child.\nThe wise men came to worship, while Herod resisted the authority of the King. Their responses were very different, even though they were responding to the same news. This contrast invites us to examine our own response to Jesus. It is one thing to know about Him, to speak about Him or to celebrate His birth. It is another thing to receive Him and allow His authority to shape the way we live.\nSometimes the things that compete for our attention are not necessarily bad in themselves. We make time for entertainment, our ambitions, our plans and the many responsibilities of daily life. Yet we can find ourselves struggling to make time for prayer, to read Scripture or to seek God's direction. We may spend a great deal of time on our phones and other activities, while giving very little attention to our relationship with Christ.\nThis is not a challenge directed at others alone. It is something every believer, including the person preaching, must be willing to examine. We can become so occupied with the demands of life that our relationship with God receives whatever time and attention remain. The question is not simply whether Jesus is part of our lives, but whether He has the place He deserves.\nBeing Busy for Christ and Spending Time with Christ\nThe account of Martha and Mary in Luke 10:38–42 helps us understand how easily good responsibilities can become distractions. When Jesus visited their home, Martha welcomed Him and became occupied with the preparations. Mary, meanwhile, sat at the Lord's feet and listened to His teaching.\nMartha's desire to serve was not wrong. Hospitality and service are valuable, and the passage does not teach that practical responsibilities should be neglected. The problem was that Martha became worried and distracted by many things. Jesus gently redirected her attention, explaining that Mary had chosen what was better.\nThere is an important lesson here for the church. We can be involved in many activities connected to our faith. We can preach, sing, play instruments, organise programmes, welcome visitors and serve in different ministries. These responsibilities have their place, but our activity must never replace our relationship with the One we are serving.\nBeing busy for Jesus is not the same as making time for Jesus. We should ask ourselves what our relationship with Him looks like beyond our church responsibilities. Do we seek Him when there is no programme to prepare? Do we make time for His Word when we are not preparing to teach someone else? Do we pray because we desire fellowship with Him, or only when we need something?\nThe lesson of Martha and Mary is not that serving God is unimportant. It is that service must grow out of a life that listens to Christ. We must not become so occupied with the work that we neglect the One who gives that work its meaning.\nMaking Room for Christ\nIf distractions and misplaced priorities can take attention away from Christ, then we must consider what it means to make room for Him. Revelation 3:14–22 records Jesus' message to the church in Laodicea. Although this was a church with an outward religious identity, Jesus challenged its spiritual condition and called it to recognise its need to repent and respond to Him.\nIn Revelation 3:20, Jesus speaks of standing at the door and knocking. He calls for anyone who hears His voice to open the door. In its original setting, this is part of His message to the church in Laodicea. It reminds us that a church must not become complacent or assume that outward activity is enough. It must remain attentive to Christ and responsive to His voice.\nMaking room for Jesus is therefore more than saying that we believe in Him. It means allowing His Word to shape our decisions and His teaching to influence the way we treat others. It means making time for prayer and Scripture, surrendering our own will to God and choosing obedience even when it is uncomfortable.\nIt may also mean recognising attitudes that need to change, extending forgiveness, letting go of habits that draw us away from God or reconsidering decisions that do not reflect His Word. This is not a claim that we will become perfect overnight. It is a commitment to keep turning towards Christ and allowing Him to lead us.\nJesus must have a place not only in our Sunday services, but also in our homes, workplaces, schools, relationships, plans and private decisions. Making room for Him means giving Him priority in the whole of our lives, not only in the parts that are easy for others to see.\nConclusion: After Christmas, What Then?\nMatthew 1:23 tells us that Jesus would be called Emmanuel, meaning 'God with us.' This is at the heart of the Christmas message. God did not leave humanity without hope. He sent His Son into the world. Jesus came to bring salvation, to reconcile us to God and ultimately to give His life for our sins.\nAs we celebrate His birth, we should remember the purpose of His coming. Christmas is not simply a yearly occasion or a story that we revisit for a few days. It points us to God's love and to the salvation made possible through Jesus Christ.\nThe celebrations will eventually come to an end. The decorations will come down, the songs will stop and our routines will return. We will also soon look towards a new year, thanking God for carrying us through the year that has passed and trusting Him with the days ahead. But when the Christmas season is over, what place will Jesus have in our everyday lives?\nWill we make room for Him only during Christmas, or will we seek Him throughout the year? Will He have a place in our decisions, priorities, relationships and plans? Will we continue to listen to His Word and follow His direction when there is no special service or celebration reminding us to do so?\nThis is a question for all of us, myself included: if Jesus were to examine our hearts today, would He find room? Not only room during Christmas, not only room on Sundays, and not only room when life is going well, but room every day.\nMay we not allow the things of this world, our distractions, our ambitions or even our church responsibilities to take the place that belongs to Christ. Let us make room for Him in the way we think, the choices we make and the lives we live. As we move into the new year, may our relationship with Jesus be more than something we talk about, sing about or celebrate. May it be something we genuinely live out every day.\nWe cannot celebrate His arrival while continually refusing His presence. Let us make room for Christ, not only at Christmas, but throughout every season of our lives. Amen."
   }
 ];
