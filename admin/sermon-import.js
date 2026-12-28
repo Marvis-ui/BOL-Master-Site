@@ -11,7 +11,7 @@
   ];
 
   function clean(value) {
-    return String(value || '').replace(/\\u00a0/g, ' ').replace(/\\r/g, '').trim();
+    return String(value || '').replace(/\u00a0/g, ' ').replace(/\r/g, '').trim();
   }
 
   function parseParagraphs(paragraphs) {
@@ -23,14 +23,14 @@
     for (const paragraph of paragraphs) {
       const raw = clean(paragraph);
       if (!raw) {
-        if (current >= 0) result[fields[current][1]] += '\\n';
+        if (current >= 0) result[fields[current][1]] += '\n';
         continue;
       }
 
       const normalized = raw.replace(/[：﹕]$/, ':').trim();
       const headingIndex = fields.findIndex(([heading]) => {
-        const escaped = heading.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');
-        return new RegExp('^' + escaped + '(?:\\\\s*:?\\\\s*|$)', 'i').test(normalized);
+        const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return new RegExp('^' + escaped + '(?:\\s*:?\\s*|$)', 'i').test(normalized);
       });
 
       if (headingIndex >= 0) {
@@ -38,18 +38,18 @@
         current = headingIndex;
         found++;
         const label = fields[current][0];
-        const remainder = normalized.slice(label.length).replace(/^\\s*[:：﹕]?\\s*/, '');
-        if (remainder && !/^\\[Replace:.*\\]$/i.test(remainder)) result[fields[current][1]] += remainder;
+        const remainder = normalized.slice(label.length).replace(/^\s*[:：﹕]?\s*/, '');
+        if (remainder && !/^\[Replace:.*\]$/i.test(remainder)) result[fields[current][1]] += remainder;
         continue;
       }
 
-      if (current >= 0 && !/^\\[Replace:.*\\]$/i.test(raw) && raw !== 'BOL SERMON TEMPLATE') {
-        result[fields[current][1]] += (result[fields[current][1]] ? '\\n' : '') + raw;
+      if (current >= 0 && !/^\[Replace:.*\]$/i.test(raw) && raw !== 'BOL SERMON TEMPLATE') {
+        result[fields[current][1]] += (result[fields[current][1]] ? '\n' : '') + raw;
       }
     }
 
     if (found < fields.length) {
-      const missing = fields.filter((_, index) => !paragraphs.some(p => new RegExp('^\\\\s*' + fields[index][0].replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '(?:\\\\s*:?|$)', 'i').test(clean(p))));
+      const missing = fields.filter((_, index) => !paragraphs.some(p => new RegExp('^\\s*' + fields[index][0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:\\s*:?|$)', 'i').test(clean(p))));
       throw new Error('I could not find these template sections: ' + missing.map(f => f[0]).join(', ') + '. Download a fresh BOL template and keep its headings unchanged.');
     }
 
@@ -60,10 +60,10 @@
     }
 
     const date = result.date;
-    const iso = date.match(/^\\d{4}-\\d{2}-\\d{2}$/) ? date :
-      (date.match(/^\\d{1,2}[.\\/ -]\\d{1,2}[.\\/ -]\\d{4}$/) ?
-        date.split(/[.\\/ -]/).map(v => v.padStart(2, '0')).reverse().join('-') : '');
-    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(iso) || !Number.isFinite(Date.parse(iso + 'T12:00:00Z')) || new Date(iso + 'T12:00:00Z').toISOString().slice(0,10) !== iso) {
+    const iso = date.match(/^\d{4}-\d{2}-\d{2}$/) ? date :
+      (date.match(/^\d{1,2}[.\/ -]\d{1,2}[.\/ -]\d{4}$/) ?
+        date.split(/[.\/ -]/).map(v => v.padStart(2, '0')).reverse().join('-') : '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || !Number.isFinite(Date.parse(iso + 'T12:00:00Z')) || new Date(iso + 'T12:00:00Z').toISOString().slice(0,10) !== iso) {
       throw new Error('Enter the preaching date in Word as YYYY-MM-DD (for example 2026-12-27).');
     }
     result.date = iso;
@@ -101,7 +101,7 @@
       function visit(node) {
         if (node.namespaceURI === ns && node.localName === 'del') return;
         if (node.namespaceURI === ns && node.localName === 't') { value += node.textContent; return; }
-        if (node.namespaceURI === ns && ['br','cr'].includes(node.localName)) value += '\\n';
+        if (node.namespaceURI === ns && ['br','cr'].includes(node.localName)) value += '\n';
         if (node.namespaceURI === ns && node.localName === 'tab') value += ' ';
         for (let child = node.firstChild; child; child = child.nextSibling) visit(child);
       }
@@ -127,7 +127,7 @@
     status.classList.remove('error');
     input.disabled = true;
     try {
-      if (!/\\.docx$/i.test(file.name)) throw new Error('Choose the downloaded .docx template. Older .doc and PDF files cannot be imported.');
+      if (!/\.docx$/i.test(file.name)) throw new Error('Choose the downloaded .docx template. Older .doc and PDF files cannot be imported.');
       if (file.size > 10 * 1024 * 1024) throw new Error('Choose a Word document under 10 MB.');
       const record = await readDocx(await readFileBuffer(file), root.JSZip, root.DOMParser);
       const keys = fields.map(([, key]) => key);
