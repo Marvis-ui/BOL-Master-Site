@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "champions": [
+    {
+      "year": 2026,
+      "name": "Marvelous"
+    },
+    {
+      "year": 2025,
+      "name": "Ify"
+    },
+    {
+      "year": 2024,
+      "name": "Ify"
+    }
+  ],
+  "seasons": {
+    "2027": {
+      "year": 2027,
+      "revision": 1,
+      "phase": "registration",
+      "players": [
+        {
+          "id": "2797a3bd-03ce-4102-8b41-6163c1c28d0a",
+          "name": "Marvelous",
+          "status": "Defending Champion"
+        }
+      ],
+      "matches": [],
+      "winner": null
+    }
+  }
+}
