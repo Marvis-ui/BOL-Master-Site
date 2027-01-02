@@ -37,9 +37,21 @@
  const fmt = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric"});
  host.replaceChildren();
  entries.sort((a,b)=>a.date-b.date||a.title.localeCompare(b.title));
- const selected=entries.slice(0,12);
+ const featured = [
+   { title: "Sunday Worship", matches: "Sunday Worship & Hour of Power" },
+   { title: "Bible Study", matches: "Weekly Bible Study" },
+   { title: "Monthly Worship", matches: "Monthly Worship" }
+ ].flatMap(({title,matches})=>{
+   const event=entries.find(item=>item.title===matches);
+   return event?[{event,title}]:[];
+ });
+ const featuredEvents=new Set(featured.map(item=>item.event));
+ const selected=[
+   ...featured,
+   ...entries.filter(event=>!featuredEvents.has(event)).map(event=>({event,title:event.title}))
+ ].slice(0,12);
  if(!selected.length){host.textContent="Check the full calendar for our gatherings.";return;}
- selected.forEach(item=>{
+ selected.forEach(({event:item,title})=>{
    const article=document.createElement("a");article.className="upcoming-card upcoming-event-link"; article.dataset.kind = /Sunday|Thanksgiving/.test(item.title) ? "sunday" : /Bible Study/.test(item.title) ? "study" : /Revival/.test(item.title) ? "revival" : /Monthly Worship/.test(item.title) ? "worship" : /Vigil/.test(item.title) ? "vigil" : "prayer";
    const online=item.place==="Online";
    const onsite=item.place==="Onsite";
@@ -47,11 +59,10 @@
    
    const action=online ? "Request meeting access" : onsite ? "View church location" : "View activity details";
    article.setAttribute("aria-label",item.title+", "+fmt.format(item.date)+", "+item.time+". "+action);
-   const date=document.createElement("span");date.className="upcoming-date";const day=document.createElement("strong");day.textContent=String(item.date.getDate());const month=document.createElement("small");month.textContent=new Intl.DateTimeFormat("en-GB",{month:"short"}).format(item.date).toUpperCase();date.append(day,month);
-   const h=document.createElement("h3");h.textContent=item.title;
-   const info=document.createElement("p");info.textContent=item.time+" · "+item.place;
+   const h=document.createElement("h3");h.textContent=title;
+   const info=document.createElement("p");info.textContent=fmt.format(item.date)+" · "+item.time+(item.place?" · "+item.place:"");
    const cue=document.createElement("span");cue.className="upcoming-action";cue.textContent=action+" →";
-   const copy=document.createElement("div");copy.className="upcoming-copy";copy.append(h,info,cue);article.append(date,copy);host.appendChild(article);
+   const copy=document.createElement("div");copy.className="upcoming-copy";copy.append(h,info,cue);article.append(copy);host.appendChild(article);
  });
  const prev=document.querySelector(".event-slide-prev"),next=document.querySelector(".event-slide-next");
  const refresh=()=>{if(prev)prev.disabled=host.scrollLeft<2;if(next)next.disabled=host.scrollLeft+host.clientWidth>=host.scrollWidth-2;};
