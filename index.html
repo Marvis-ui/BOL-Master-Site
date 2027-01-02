@@ -16,6 +16,7 @@
     <meta name="twitter:card" content="summary">
     <link rel="stylesheet" href="bolwebstyle.css">
     <link rel="stylesheet" href="homepage-belong.css">
+    <link rel="stylesheet" href="homepage-harvest.css">
     <script src="bolsite.js?v=20261129-5" defer></script>
     <script src="boldata.js" defer></script>
     <script src="calendar-editor-data.js" defer></script>
@@ -56,39 +57,50 @@
     .bol-welcome-stage:not([data-season="regular"]) .bol-welcome-big{font-size:clamp(2.2rem,6.5vw,5.7rem)}
     .bol-welcome-stage:not([data-season="regular"]) .bol-welcome-script{font-size:clamp(2.5rem,7vw,6rem)}
     .bol-welcome-stage:not([data-season="regular"]) .bol-welcome-name{font-size:clamp(.9rem,1.8vw,1.35rem)}
-    .bol-welcome-stage[data-season="gratitude"]{
+    .bol-welcome-stage[data-season="harvest"]{
       background:radial-gradient(ellipse at 8% 100%,#7c562433,transparent 46%),
         radial-gradient(ellipse at 96% 95%,#a374273d,transparent 42%),
         linear-gradient(135deg,#102c25,#061b17 58%,#04120f);
     }
-    .bol-welcome-stage[data-season="gratitude"]::before,
-    .bol-welcome-stage[data-season="gratitude"] .bol-welcome-lights{display:none}
-    .bol-welcome-stage[data-season="gratitude"] h1{display:flex;flex-direction:column;gap:.12em}
-    .bol-welcome-stage[data-season="gratitude"] .bol-welcome-name{
+    .bol-welcome-stage[data-season="harvest"]{
+      background:linear-gradient(180deg,#06171222 35%,#06171233 78%,#06171222),
+        var(--harvest-art, none) center bottom / cover no-repeat,#061b17;
+    }
+    .bol-welcome-stage[data-season="harvest"] .bol-welcome-greeting{
+      color:#ffdb8d;font-size:clamp(.82rem,1.6vw,1.08rem);
+      text-transform:uppercase;letter-spacing:.13em
+    }
+    .bol-welcome-stage[data-season="harvest"] .bol-welcome-script{
+      font-size:clamp(2rem,5.5vw,4.7rem)
+    }
+    .bol-welcome-stage[data-season="harvest"]::before,
+    .bol-welcome-stage[data-season="harvest"] .bol-welcome-lights{display:none}
+    .bol-welcome-stage[data-season="harvest"] h1{display:flex;flex-direction:column;gap:.12em}
+    .bol-welcome-stage[data-season="harvest"] .bol-welcome-name{
       order:-1;margin-bottom:1.2rem;color:#fff4db;text-transform:uppercase;
       font-size:clamp(.65rem,1.3vw,.92rem);letter-spacing:.14em
     }
-    .bol-welcome-stage[data-season="gratitude"] .bol-welcome-big,
-    .bol-welcome-stage[data-season="gratitude"] .bol-welcome-script{
+    .bol-welcome-stage[data-season="harvest"] .bol-welcome-big,
+    .bol-welcome-stage[data-season="harvest"] .bol-welcome-script{
       font:700 clamp(2.2rem,6.4vw,5.4rem)/1.07 Georgia,serif;
       letter-spacing:-.035em;text-shadow:0 3px 14px #0006
     }
-    .bol-welcome-stage[data-season="gratitude"] .bol-welcome-script{
+    .bol-welcome-stage[data-season="harvest"] .bol-welcome-script{
       background:none;color:#f2c56c;filter:none;font-style:italic
     }
-    .bol-welcome-stage[data-season="gratitude"] .bol-welcome-greeting:empty{display:none}
-    .bol-welcome-stage[data-season="gratitude"] .bol-welcome-invite{max-width:49ch;margin-inline:auto}
-    .bol-welcome-stage[data-season="gratitude"] .bol-welcome-content,
-    .bol-welcome-stage[data-season="gratitude"] .bol-welcome-content *,
-    .bol-welcome-stage[data-season="gratitude"] .bol-welcome-content *::after{animation:none}
-    .bol-welcome-stage[data-season="gratitude"] .bol-season-spark{
+    .bol-welcome-stage[data-season="harvest"] .bol-welcome-greeting:empty{display:none}
+    .bol-welcome-stage[data-season="harvest"] .bol-welcome-invite{max-width:49ch;margin-inline:auto}
+    .bol-welcome-stage[data-season="harvest"] .bol-welcome-content,
+    .bol-welcome-stage[data-season="harvest"] .bol-welcome-content *,
+    .bol-welcome-stage[data-season="harvest"] .bol-welcome-content *::after{animation:none}
+    .bol-welcome-stage[data-season="harvest"] .bol-season-spark{
       background:#ffdf91;box-shadow:0 0 12px 2px #e9b14d80;
       opacity:.38;
       animation:bolGratitudeFloat var(--d) linear infinite alternate,
         bolGratitudeTwinkle var(--twinkle) ease-in-out infinite;
       animation-delay:var(--delay)
     }
-    .bol-welcome-stage[data-season="gratitude"] .bol-season-spark:nth-child(6n){filter:blur(2px)}
+    .bol-welcome-stage[data-season="harvest"] .bol-season-spark:nth-child(6n){filter:blur(2px)}
     @keyframes bolGratitudeFloat{
       from{transform:translate(0,12px) scale(.8)}
       to{transform:translate(var(--drift),-75px) scale(1.2)}
@@ -239,7 +251,8 @@
         const p = Object.fromEntries(dateFormatter.formatToParts(date).map(x=>[x.type,x.value]));
         const key = p.month+'-'+p.day;
         const day = p.year+'-'+key;
-        if(day >= '2026-12-27' && day <= '2027-01-31') return 'gratitude';
+        if(day >= '2027-01-01' && day <= '2027-01-31') return 'harvest';
+        if(day >= '2026-12-27' && day <= '2026-12-31') return 'gratitude';
         if(key >= '12-01' && key <= '12-28') return 'christmas';
         if(key >= '12-29' && key <= '12-31') return 'crossover';
         if(key >= '01-01' && key <= '01-31') return 'newyear';
@@ -249,6 +262,7 @@
       const regular=[big.textContent,script.textContent,name.textContent,greet.textContent,invite.textContent];
       const configs={
         regular,
+        harvest:['Welcome to 2027','Our Year of Great Harvest','Beacon of Light Christian Fellowship Center Vienna','Anchor Scripture · Psalm 65:11',''],
         gratitude:['Grateful for 2026.','Looking to 2027 with joy.','Beacon of Light Christian Fellowship Center Vienna','','We thank God for all He has done for us. May each day of 2027 bear witness to the amazing things He will do. And we rejoice!'],
         christmas:['JOY TO THE WORLD','Merry Christmas','Welcome to Beacon of Light Christian Fellowship Center Vienna',"We’re so glad you’re here.",'Join us as we celebrate the birth of Jesus Christ.'],
         crossover:['CROSS OVER NIGHT','Into a New Year','Beacon of Light Christian Fellowship Center Vienna','','Join us in worship, prayer and thanksgiving.'],
@@ -266,16 +280,22 @@
         year.textContent=currentYear;
         stage.dataset.season=mode;
         [big,script,name,greet,invite].forEach((el,i)=>el.textContent=configs[mode][i]);
+        if(mode==='harvest'){
+          const emphasis=document.createElement('em');
+          emphasis.textContent='worn down by carts';
+          invite.replaceChildren('You crown the year with a fruitful harvest;',document.createElement('br'),
+            'the paths are ',emphasis,' overflowing with unstoppable growth.');
+        }
         year.hidden=mode!=='newyear';
         art.replaceChildren();art.hidden=mode==='regular';
         // Weather-responsive snow is handled separately by home-vienna-weather.js.
         // Christmas artwork remains festive but cannot simulate snowfall on dry days.
-        const count=mode==='gratitude'?104:(mode==='crossover'||mode==='newyear')?38:0;
+        const count=mode==='harvest'?104:(mode==='crossover'||mode==='newyear')?38:0;
         for(let i=0;i<count;i++){
           const el=document.createElement('span');
           el.className='bol-season-spark';
           const values={'--x':((i*37+5)%100)+'%','--y':((i*23+9)%100)+'%','--s':(mode==='christmas'?8+i%17:2+i%5)+'px','--d':(8+i%11)+'s','--delay':(-i*.71)+'s','--drift':(i%2?65:-60)+'px'};
-          if(mode==='gratitude'){
+          if(mode==='harvest'){
             values['--x']=(i%5===0?(i*37)%100:i%2?68+(i*7)%32:(i*11)%32)+'%';
             values['--y']=(i%5===0?78+(i*13)%22:18+(i*17)%82)+'%';
             values['--d']=(2.6+(i%11)*.19)+'s';
